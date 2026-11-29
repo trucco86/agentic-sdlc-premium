@@ -19,6 +19,12 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Verify repository is private before processing content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY" > "$RUNNER_TEMP/repository.json"
+          python scripts/require_private_repository.py "$RUNNER_TEMP/repository.json"
       - name: Build complete HTML edition
         run: python scripts/build_full_html.py
       - name: Validate all pages
