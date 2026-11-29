@@ -32,10 +32,16 @@ jobs:
         run: python site/scripts/github_review_audit.py --repository "${{ github.repository }}" --pr "${{ github.event.pull_request.number }}" --output site/github-review-audit.json
       - name: Consolidate safe release decision
         run: python site/scripts/release_decision.py --editorial site/editorial-report.json --github site/github-review-audit.json --output site/release-decision.json
+      - name: Verify repository is private before processing content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY" > "$RUNNER_TEMP/repository.json"
+          python scripts/require_private_repository.py "$RUNNER_TEMP/repository.json"
       - name: Render private human review summary
         run: python site/scripts/editorial_summary.py --editorial site/editorial-report.json --github site/github-review-audit.json --release site/release-decision.json --output site/editorial-summary.md
       - name: Upload private editorial report
-        if: always()
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: private-site-editorial-report
