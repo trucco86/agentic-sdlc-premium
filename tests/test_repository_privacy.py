@@ -82,6 +82,7 @@ class RepositoryPrivacyTests(unittest.TestCase):
                 upload_step = "\n".join(lines[step_start:step_end])
                 self.assertNotIn("if: always()", upload_step)
                 self.assertNotIn("if: failure()", upload_step)
+                self.assertIn("if: success()", upload_step)
 
     def test_pages_publication_is_manual_and_explicit(self):
         workflow = (ROOT / ".github/workflows/publish-pages.yml").read_text(encoding="utf-8")
