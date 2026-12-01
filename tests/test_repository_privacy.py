@@ -55,6 +55,34 @@ class RepositoryPrivacyTests(unittest.TestCase):
                     with self.subTest(marker=marker):
                         self.assertLess(guard, workflow.index(marker))
 
+    def test_private_artifact_uploads_are_not_unconditional(self):
+        workflows = (
+            ".github/workflows/editorial.yml",
+            ".github/workflows/full-html.yml",
+            ".github/workflows/site-prototype.yml",
+        )
+        for relative_path in workflows:
+            with self.subTest(path=relative_path):
+                lines = (ROOT / relative_path).read_text(encoding="utf-8").splitlines()
+                upload_line = next(
+                    index for index, line in enumerate(lines)
+                    if "uses: actions/upload-artifact@v4" in line
+                )
+                step_start = max(
+                    index for index in range(upload_line)
+                    if lines[index].startswith("      - ")
+                )
+                step_end = next(
+                    (
+                        index for index in range(upload_line + 1, len(lines))
+                        if lines[index].startswith("      - ")
+                    ),
+                    len(lines),
+                )
+                upload_step = "\n".join(lines[step_start:step_end])
+                self.assertNotIn("if: always()", upload_step)
+                self.assertNotIn("if: failure()", upload_step)
+
     def test_pages_publication_is_manual_and_explicit(self):
         workflow = (ROOT / ".github/workflows/publish-pages.yml").read_text(encoding="utf-8")
         self.assertIn("workflow_dispatch:", workflow)
