@@ -157,3 +157,16 @@ All timestamps are UTC. Digest is the SHA-256 value reported by GitHub Actions. 
 - [ ] Owner-approved deletion list prepared
 - [ ] Post-privacy workflow and artifact-access checks completed
 
+
+
+## Subsequent observation (2026-12-06, later check)
+
+A later repository-wide Actions API query returned **93 active artifacts** totaling **353,971,290 bytes (337.6 MiB)**. This is a newer point-in-time count; it supersedes the earlier 91-artifact snapshot for current totals. The repository remained public.
+
+One newly observed artifact from the scheduled run on `main`:
+
+| Artifact ID | Name | Run ID | Bytes | Created (UTC) | Expires (UTC) | SHA-256 |
+|---:|---|---:|---:|---|---|---|
+| 16006090396 | `private-editorial-preview` | 47692678985 | 3.161.026 | 2026-12-06T19:38:38Z | 2026-12-20T19:38:36Z | `8c5e83e2b9dc0f6fc2955cbbfc0d1dec869a33d9d6d67ecac396939d651fcac9` |
+
+The repository-wide total may change as artifacts expire automatically or new workflow runs upload artifacts. The 91-row register above remains the original enumerated snapshot; the two PR-validation artifacts are documented in the PR description, and the scheduled artifact above is recorded here. Do not treat this document as a live inventory.
