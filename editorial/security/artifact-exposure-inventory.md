@@ -170,3 +170,19 @@ One newly observed artifact from the scheduled run on `main`:
 | 16006090396 | `private-editorial-preview` | 47692678985 | 3.161.026 | 2026-12-06T19:38:38Z | 2026-12-20T19:38:36Z | `8c5e83e2b9dc0f6fc2955cbbfc0d1dec869a33d9d6d67ecac396939d651fcac9` |
 
 The repository-wide total may change as artifacts expire automatically or new workflow runs upload artifacts. The 91-row register above remains the original enumerated snapshot; the two PR-validation artifacts are documented in the PR description, and the scheduled artifact above is recorded here. Do not treat this document as a live inventory.
+
+
+## Subsequent observation (2026-12-06, 21:04 UTC)
+
+A fresh repository-wide query to the GitHub Actions artifacts API returned **94 active artifacts** (94 returned), totaling **359,154,597 bytes (342.52 MiB)**. This supersedes the earlier 93-artifact snapshot for current totals. Repository metadata still reports `visibility=public`.
+
+Two additional artifacts were created by successful `pull_request` workflows for PR #18 on commit `e4af9b48cf100d0eb9f2d1cb474bd47acc8b0388`:
+
+| Artifact ID | Name | Run ID | Bytes | Created (UTC) | Expires (UTC) | SHA-256 |
+|---:|---|---:|---:|---|---|---|
+| 16009616738 | `private-editorial-preview` | 47701465725 | 3,161,026 | 2026-12-06T21:03:53Z | 2026-12-20T21:03:52Z | `e13fa2baac562027540f93f02571cd9c5b55d572ce09e5d57879f1b6d693aa91` |
+| 16009556999 | `complete-html-book-private-preview` | 47701465818 | 5,183,307 | 2026-12-06T21:03:47Z | 2026-12-20T21:03:45Z | `ad36e88a6ebd5ce939d060489deb554812713bc8cdfb20d4176ac6ebfa23c744` |
+
+Both runs completed with `success`, but neither workflow had the fail-closed privacy gate from PR #16. This demonstrates that the open PR #18 itself continued to run the unprotected workflow definitions from its branch and create artifacts while the repository was public. This does not prove that the artifact ZIPs were downloaded by anyone; no download or content inspection was performed.
+
+The artifact count and total size are point-in-time values. Automatic expiry and new workflow runs can change them. No artifacts were downloaded or deleted. No merge, publication, deployment, or visibility change was performed.
