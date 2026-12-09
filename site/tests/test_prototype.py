@@ -57,7 +57,7 @@ class PrototypeTests(unittest.TestCase):
         self.assertIn("setLocale(locale === \"pt-BR\" ? \"en\" : \"pt-BR\")", self.content)
         self.assertIn("document.documentElement.lang = next", self.content)
         self.assertIn("The 323-page V0.6 handbook has not yet been migrated", self.content)
-        self.assertIn("a apostila V0.6, com 323 páginas", self.content)
+        self.assertIn("A apostila V0.6, com 323 páginas", self.content)
 
     def test_demo_content_is_not_misrepresented_as_canonical(self):
         self.assertIn("demonstracao_nao_publicada", self.content)
