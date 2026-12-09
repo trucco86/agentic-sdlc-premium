@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "translation_scope": "Canonical V0.6 handbook, 323 pages",
+  "source_manifest": "editorial/source_manifest.json",
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "status": "not_started",
+  "source_content_language": "pt-BR",
+  "target_content_language": "en",
+  "translation_policy": {
+    "preserve_meaning_and_technical_claims": true,
+    "preserve_code_and_protocol_identifiers": true,
+    "maintain_glossary": true,
+    "require_independent_technical_review": true,
+    "require_independent_editorial_review": true,
+    "publish_only_after_explicit_human_approval": true
+  },
+  "chapters": [],
+  "notes": [
+    "The bilingual prototype interface is not a translation of the canonical handbook.",
+    "No canonical chapter has been translated, reviewed, approved, or incorporated yet.",
+    "Chapter IDs and source page ranges must be mapped from the canonical PDF before translation work begins."
+  ]
+}
