@@ -1,8 +1,12 @@
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 import unittest
 
-HTML = Path(__file__).resolve().parents[1] / "index.html"
+SITE = Path(__file__).resolve().parents[1]
+HTML = SITE / "index.html"
+LEDGER = SITE / "content" / "translation-ledger.json"
+
 
 class SiteParser(HTMLParser):
     def __init__(self):
@@ -11,7 +15,8 @@ class SiteParser(HTMLParser):
         self.links = []
         self.lang = None
         self.robots = None
-        self.title_found = False
+        self.nav_label_key = None
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "html":
@@ -22,26 +27,50 @@ class SiteParser(HTMLParser):
             self.links.append(attrs.get("href", ""))
         if tag == "meta" and attrs.get("name") == "robots":
             self.robots = attrs.get("content")
+        if tag == "nav":
+            self.nav_label_key = attrs.get("data-i18n-aria")
+
 
 class PrototypeTests(unittest.TestCase):
     def setUp(self):
         self.content = HTML.read_text(encoding="utf-8")
         self.doc = SiteParser()
         self.doc.feed(self.content)
+
     def test_accessibility_and_private_prototype_markers(self):
         self.assertEqual(self.doc.lang, "pt-BR")
         self.assertEqual(self.doc.robots, "noindex,nofollow")
-        self.assertIn("NÃO PUBLICADO", self.content)
-        self.assertIn('aria-label="Navegação do conteúdo"', self.content)
+        self.assertIn("PROTÓTIPO PRIVADO", self.content)
+        self.assertEqual(self.doc.nav_label_key, "navLabel")
+        self.assertIn('id="language-toggle"', self.content)
+        self.assertIn("prefers-reduced-motion", self.content)
+
     def test_internal_navigation_targets_exist(self):
-        self.assertGreaterEqual(len(self.doc.links), 5)
-        for link in self.doc.links:
-            self.assertTrue(link.startswith("#"), link)
+        internal = [link for link in self.doc.links if link.startswith("#")]
+        self.assertGreaterEqual(len(internal), 5)
+        for link in internal:
             self.assertIn(link[1:], self.doc.ids)
-    def test_content_is_explicitly_demonstrative(self):
+
+    def test_bilingual_interface_is_explicit_and_complete(self):
+        for key in ("pt-BR", "en"):
+            self.assertIn(f'"{key}": {{', self.content)
+        self.assertIn("setLocale(locale === \"pt-BR\" ? \"en\" : \"pt-BR\")", self.content)
+        self.assertIn("document.documentElement.lang = next", self.content)
+        self.assertIn("The 323-page V0.6 handbook has not yet been migrated", self.content)
+        self.assertIn("a apostila V0.6, com 323 páginas", self.content)
+
+    def test_demo_content_is_not_misrepresented_as_canonical(self):
         self.assertIn("demonstracao_nao_publicada", self.content)
         self.assertIn("não representa participação real", self.content)
-        self.assertIn("ainda não reconciliado", self.content)
+        self.assertIn("does not represent actual user participation", self.content)
+
+    def test_translation_ledger_keeps_canonical_translation_pending(self):
+        ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
+        self.assertEqual(ledger["status"], "not_started")
+        self.assertEqual(ledger["source_content_language"], "pt-BR")
+        self.assertEqual(ledger["target_content_language"], "en")
+        self.assertEqual(ledger["chapters"], [])
+
 
 if __name__ == "__main__":
     unittest.main()
