@@ -1,23 +1,143 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Protótipo privado da trilha de aprendizagem Agentic SDLC Premium.">
 <title>Agentic SDLC Premium | Protótipo privado</title>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;background:#0b1220;color:#e5edf9}*{box-sizing:border-box}body{margin:0}header{padding:28px max(22px,calc((100vw - 1100px)/2));background:#101e34;border-bottom:1px solid #263851}header small{color:#91b8e8}h1{margin:8px 0;font-size:clamp(28px,4vw,44px)}.subtitle{color:#a9bbd4;max-width:70ch}main{max-width:1100px;margin:auto;padding:28px 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px}nav{border-right:1px solid #263851;padding-right:18px}nav a{display:block;color:#b7d5fa;padding:11px;border-radius:8px;text-decoration:none}nav a:hover,nav a:focus{background:#203b5d}article{line-height:1.75;max-width:75ch}h2{margin-top:0}h3{margin-top:26px}code{background:#203047;padding:2px 5px;border-radius:4px}pre{background:#14253c;padding:16px;overflow:auto;border-radius:10px}.notice{border:1px solid #3d6389;border-radius:10px;padding:14px;margin:20px 0;background:#132740}footer{max-width:1100px;margin:20px auto;padding:20px;color:#94a9c2;font-size:14px}@media(max-width:720px){main{display:block}nav{border:0;border-bottom:1px solid #263851;margin-bottom:22px;padding-bottom:12px}nav a{display:inline-block}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#101e34;--line:#263851;--text:#e5edf9;--muted:#a9bbd4;--link:#b7d5fa;--accent:#f59e0b;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--text);line-height:1.65}
+header{padding:28px max(22px,calc((100vw - 1100px)/2));background:var(--panel);border-bottom:1px solid var(--line)}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+header small,.eyebrow{color:#91b8e8;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
+h1{margin:8px 0;font-size:clamp(28px,4vw,44px);line-height:1.15}.subtitle{color:var(--muted);max-width:72ch}
+button{font:inherit;border:1px solid #54749a;border-radius:8px;background:#203b5d;color:white;padding:9px 13px;cursor:pointer}
+button:hover{background:#294c73}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main{max-width:1100px;margin:auto;padding:28px 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px}
+nav{border-right:1px solid var(--line);padding-right:18px}nav a{display:block;color:var(--link);padding:10px;border-radius:8px;text-decoration:none}
+nav a:hover{background:#203b5d}article{line-height:1.75;max-width:78ch}section{scroll-margin-top:20px;margin-bottom:34px}
+h2{margin-top:0}h3{margin-top:26px}code{background:#203047;padding:2px 5px;border-radius:4px}
+pre{background:#14253c;padding:16px;overflow:auto;border-radius:10px}
+.notice{border:1px solid #8b6b2d;border-radius:10px;padding:14px;margin:20px 0;background:#2b2518}
+.about{border-top:1px solid var(--line);padding-top:20px}.profile-links{display:flex;gap:18px;flex-wrap:wrap}.profile-links a{color:var(--link)}
+footer{max-width:1100px;margin:20px auto;padding:20px;color:#94a9c2;font-size:14px}
+@media(max-width:720px){main{display:block}nav{border:0;border-bottom:1px solid var(--line);margin-bottom:22px;padding:0 0 12px}nav a{display:inline-block;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><small>PROTÓTIPO LOCAL • NÃO PUBLICADO</small><h1>Agentic SDLC Premium</h1><p class="subtitle">Uma trilha versionada para estudar engenharia de software com agentes, verificação e governança.</p></header>
-<main><nav aria-label="Navegação do conteúdo"><strong>Trilha de aprendizado</strong><a href="#visao">Visão geral</a><a href="#aula">Aula piloto</a><a href="#exemplo">Exemplo prático</a><a href="#rastreabilidade">Rastreabilidade</a><a href="#proximos">Próximos passos</a></nav>
-<article><section id="visao"><h2>Visão geral</h2><p>Agentic SDLC é a aplicação de agentes de IA em etapas do ciclo de desenvolvimento, com critérios de aceite, validação automatizada e revisão humana proporcional ao risco.</p><div class="notice"><strong>Estado editorial:</strong> conteúdo demonstrativo, ainda não reconciliado com a edição V0.6 de 323 páginas. Este site não substitui a fonte canônica.</div></section>
-<section id="aula"><h2>Aula piloto: especificações verificáveis</h2><p><strong>Objetivo:</strong> transformar uma solicitação vaga em critérios testáveis antes de permitir alterações por agentes.</p><h3>Conceito</h3><p>Uma especificação verificável descreve entradas, saídas, invariantes e cenários de falha. O agente propõe a implementação; testes e revisão independente verificam o resultado.</p><h3>Para fixar</h3><p>Qual evidência demonstraria que um agente corrigiu um fluxo sem introduzir regressões?</p></section>
-<section id="exemplo"><h2>Exemplo: checkout idempotente</h2><p>Um cliente pode reenviar a mesma solicitação por timeout. O sistema deve evitar pedidos duplicados quando recebe a mesma chave de idempotência.</p><pre><code>Given uma chave de idempotência válida
+<header>
+  <div class="topline">
+    <small data-i18n="status">PROTÓTIPO PRIVADO • NÃO PUBLICADO</small>
+    <button id="language-toggle" type="button" aria-label="Switch language" aria-pressed="false">English</button>
+  </div>
+  <h1>Agentic SDLC Premium</h1>
+  <p class="subtitle" data-i18n="subtitle">Uma trilha versionada para estudar engenharia de software com agentes, verificação e governança.</p>
+</header>
+<main>
+  <nav aria-label="Navegação do conteúdo" data-i18n-aria="navLabel">
+    <strong data-i18n="track">Trilha de aprendizado</strong>
+    <a href="#overview" data-i18n="overviewNav">Visão geral</a>
+    <a href="#lesson" data-i18n="lessonNav">Aula piloto</a>
+    <a href="#example" data-i18n="exampleNav">Exemplo prático</a>
+    <a href="#traceability" data-i18n="traceNav">Rastreabilidade</a>
+    <a href="#next" data-i18n="nextNav">Próximos passos</a>
+  </nav>
+  <article>
+    <section id="overview">
+      <h2 data-i18n="overviewTitle">Visão geral</h2>
+      <p data-i18n="overviewBody">Agentic SDLC é a aplicação de agentes de IA em etapas do ciclo de desenvolvimento, com critérios de aceite, validação automatizada e revisão humana proporcional ao risco.</p>
+      <div class="notice"><strong data-i18n="editorialState">Estado editorial:</strong> <span data-i18n="noticeBody">este conteúdo é demonstrativo. A apostila V0.6, com 323 páginas, ainda não foi migrada para esta experiência nem traduzida integralmente. Este protótipo não substitui a fonte canônica.</span></div>
+    </section>
+    <section id="lesson">
+      <h2 data-i18n="lessonTitle">Aula piloto: especificações verificáveis</h2>
+      <p><strong data-i18n="objective">Objetivo:</strong> <span data-i18n="objectiveBody">transformar uma solicitação vaga em critérios testáveis antes de permitir alterações por agentes.</span></p>
+      <h3 data-i18n="concept">Conceito</h3>
+      <p data-i18n="conceptBody">Uma especificação verificável descreve entradas, saídas, invariantes e cenários de falha. O agente propõe a implementação; testes e revisão independente verificam o resultado.</p>
+      <h3 data-i18n="practice">Para fixar</h3>
+      <p data-i18n="practiceBody">Qual evidência demonstraria que um agente corrigiu um fluxo sem introduzir regressões?</p>
+    </section>
+    <section id="example">
+      <h2 data-i18n="exampleTitle">Exemplo: checkout idempotente</h2>
+      <p data-i18n="exampleBody">Um cliente pode reenviar a mesma solicitação por timeout. O sistema deve evitar pedidos duplicados quando recebe a mesma chave de idempotência.</p>
+      <pre><code data-i18n="gherkin">Given uma chave de idempotência válida
 When a mesma operação é enviada duas vezes
 Then existe no máximo um pedido confirmado
-And ambas as respostas apontam para o mesmo pedido</code></pre><p><strong>Critério de aceite:</strong> teste automatizado cobrindo repetição e concorrência, acompanhado de evidências de execução.</p></section>
-<section id="rastreabilidade"><h2>Rastreabilidade da aprendizagem</h2><p>Uma aula só será marcada como incorporada ao material principal quando houver identificador, resumo revisado, capítulo de destino e PR aprovado. Esta aula é apenas um exemplo e não representa participação real do usuário.</p><p><code>lesson_id: demo-verifiable-specs-001</code><br><code>status: demonstracao_nao_publicada</code></p></section>
-<section id="proximos"><h2>Próximos passos</h2><p>Comparar o documento mestre e o PDF V0.6; estruturar capítulos em Markdown; adicionar busca, acessibilidade e testes de integridade; habilitar publicação somente com aprovação explícita.</p></section></article></main>
-<footer>Protótipo de navegação. Sem telemetria, autenticação ou publicação automática.</footer>
-</body></html>
+And ambas as respostas apontam para o mesmo pedido</code></pre>
+      <p><strong data-i18n="acceptance">Critério de aceite:</strong> <span data-i18n="acceptanceBody">teste automatizado cobrindo repetição e concorrência, acompanhado de evidências de execução.</span></p>
+    </section>
+    <section id="traceability">
+      <h2 data-i18n="traceTitle">Rastreabilidade da aprendizagem</h2>
+      <p data-i18n="traceBody">Uma aula só será marcada como incorporada ao material principal quando houver identificador, resumo revisado, capítulo de destino e PR aprovado. Esta aula é apenas um exemplo e não representa participação real do usuário.</p>
+      <p><code>lesson_id: demo-verifiable-specs-001</code><br><code>status: demonstracao_nao_publicada</code></p>
+    </section>
+    <section id="next">
+      <h2 data-i18n="nextTitle">Próximos passos</h2>
+      <p data-i18n="nextBody">Mapear o documento mestre e o PDF V0.6; estruturar capítulos em conteúdo versionado; adicionar busca, acessibilidade e testes de integridade; habilitar publicação somente com aprovação explícita.</p>
+    </section>
+    <section class="about" id="about">
+      <h2 data-i18n="aboutTitle">Sobre mim</h2>
+      <p data-i18n="aboutBody">Sou Cristian Trucco, líder de tecnologia com atuação em canais digitais, plataformas de vendas e jornadas de checkout e ativação. Meu trabalho conecta engenharia de software, digital commerce, transformação digital e aplicação de IA, incluindo sistemas agentic.</p>
+      <div class="profile-links"><a href="https://linkedin.com/in/cristiantrucco" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://medium.com/@cristianvitortrucco" target="_blank" rel="noopener noreferrer">Medium</a></div>
+    </section>
+  </article>
+</main>
+<footer data-i18n="footer">Protótipo privado de navegação. Sem telemetria, autenticação ou publicação automática.</footer>
+<script>
+const copy = {
+  "pt-BR": {
+    status:"PROTÓTIPO PRIVADO • NÃO PUBLICADO",subtitle:"Uma trilha versionada para estudar engenharia de software com agentes, verificação e governança.",
+    navLabel:"Navegação do conteúdo",track:"Trilha de aprendizado",overviewNav:"Visão geral",lessonNav:"Aula piloto",exampleNav:"Exemplo prático",traceNav:"Rastreabilidade",nextNav:"Próximos passos",
+    overviewTitle:"Visão geral",overviewBody:"Agentic SDLC é a aplicação de agentes de IA em etapas do ciclo de desenvolvimento, com critérios de aceite, validação automatizada e revisão humana proporcional ao risco.",
+    editorialState:"Estado editorial:",noticeBody:"este conteúdo é demonstrativo. A apostila V0.6, com 323 páginas, ainda não foi migrada para esta experiência nem traduzida integralmente. Este protótipo não substitui a fonte canônica.",
+    lessonTitle:"Aula piloto: especificações verificáveis",objective:"Objetivo:",objectiveBody:"transformar uma solicitação vaga em critérios testáveis antes de permitir alterações por agentes.",
+    concept:"Conceito",conceptBody:"Uma especificação verificável descreve entradas, saídas, invariantes e cenários de falha. O agente propõe a implementação; testes e revisão independente verificam o resultado.",
+    practice:"Para fixar",practiceBody:"Qual evidência demonstraria que um agente corrigiu um fluxo sem introduzir regressões?",
+    exampleTitle:"Exemplo: checkout idempotente",exampleBody:"Um cliente pode reenviar a mesma solicitação por timeout. O sistema deve evitar pedidos duplicados quando recebe a mesma chave de idempotência.",
+    gherkin:"Given uma chave de idempotência válida\nWhen a mesma operação é enviada duas vezes\nThen existe no máximo um pedido confirmado\nAnd ambas as respostas apontam para o mesmo pedido",
+    acceptance:"Critério de aceite:",acceptanceBody:"teste automatizado cobrindo repetição e concorrência, acompanhado de evidências de execução.",
+    traceTitle:"Rastreabilidade da aprendizagem",traceBody:"Uma aula só será marcada como incorporada ao material principal quando houver identificador, resumo revisado, capítulo de destino e PR aprovado. Esta aula é apenas um exemplo e não representa participação real do usuário.",
+    nextTitle:"Próximos passos",nextBody:"Mapear o documento mestre e o PDF V0.6; estruturar capítulos em conteúdo versionado; adicionar busca, acessibilidade e testes de integridade; habilitar publicação somente com aprovação explícita.",
+    aboutTitle:"Sobre mim",aboutBody:"Sou Cristian Trucco, líder de tecnologia com atuação em canais digitais, plataformas de vendas e jornadas de checkout e ativação. Meu trabalho conecta engenharia de software, digital commerce, transformação digital e aplicação de IA, incluindo sistemas agentic.",
+    footer:"Protótipo privado de navegação. Sem telemetria, autenticação ou publicação automática."
+  },
+  "en": {
+    status:"PRIVATE PROTOTYPE • NOT PUBLISHED",subtitle:"A versioned learning path for software engineering with agents, verification, and governance.",
+    navLabel:"Content navigation",track:"Learning path",overviewNav:"Overview",lessonNav:"Pilot lesson",exampleNav:"Practical example",traceNav:"Traceability",nextNav:"Next steps",
+    overviewTitle:"Overview",overviewBody:"Agentic SDLC applies AI agents to stages of the software development lifecycle, with acceptance criteria, automated validation, and human review proportional to risk.",
+    editorialState:"Editorial status:",noticeBody:"this is demonstration content. The 323-page V0.6 handbook has not yet been migrated into this experience or fully translated. This prototype does not replace the canonical source.",
+    lessonTitle:"Pilot lesson: verifiable specifications",objective:"Objective:",objectiveBody:"turn a vague request into testable criteria before allowing agents to make changes.",
+    concept:"Concept",conceptBody:"A verifiable specification describes inputs, outputs, invariants, and failure scenarios. The agent proposes an implementation; tests and independent review verify the result.",
+    practice:"Knowledge check",practiceBody:"What evidence would demonstrate that an agent fixed a workflow without introducing regressions?",
+    exampleTitle:"Example: idempotent checkout",exampleBody:"A customer may retry the same request after a timeout. The system must prevent duplicate orders when it receives the same idempotency key.",
+    gherkin:"Given a valid idempotency key\nWhen the same operation is submitted twice\nThen at most one order is confirmed\nAnd both responses point to the same order",
+    acceptance:"Acceptance criterion:",acceptanceBody:"an automated test covering retries and concurrency, accompanied by execution evidence.",
+    traceTitle:"Learning traceability",traceBody:"A lesson will only be marked as incorporated into the core material when it has an ID, a reviewed summary, a target chapter, and an approved PR. This lesson is a demonstration only and does not represent actual user participation.",
+    nextTitle:"Next steps",nextBody:"Map the master document and V0.6 PDF; structure chapters as versioned content; add search, accessibility, and integrity tests; enable publication only after explicit approval.",
+    aboutTitle:"About me",aboutBody:"I am Cristian Trucco, a technology leader working with digital channels, sales platforms, and checkout and activation journeys. My work connects software engineering, digital commerce, digital transformation, and AI, including agentic systems.",
+    footer:"Private navigation prototype. No telemetry, authentication, or automatic publishing."
+  }
+};
+let locale = "pt-BR";
+function setLocale(next) {
+  locale = next;
+  document.documentElement.lang = next;
+  document.querySelectorAll("[data-i18n]").forEach(node => {
+    const value = copy[next][node.dataset.i18n];
+    if (value !== undefined) node.textContent = value;
+  });
+  document.querySelectorAll("[data-i18n-aria]").forEach(node => {
+    const value = copy[next][node.dataset.i18nAria];
+    if (value !== undefined) node.setAttribute("aria-label", value);
+  });
+  const toggle = document.getElementById("language-toggle");
+  toggle.textContent = next === "pt-BR" ? "English" : "Português";
+  toggle.setAttribute("aria-pressed", String(next === "en"));
+}
+document.getElementById("language-toggle").addEventListener("click", () => setLocale(locale === "pt-BR" ? "en" : "pt-BR"));
+setLocale("pt-BR");
+</script>
+</body>
+</html>
