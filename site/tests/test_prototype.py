@@ -69,7 +69,7 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(ledger["status"], "pilot_in_progress")
         self.assertEqual(ledger["source_content_language"], "pt-BR")
         self.assertEqual(ledger["target_content_language"], "en")
-        self.assertEqual(len(ledger["chapters"]), 6)
+        self.assertEqual(len(ledger["chapters"]), 7)
         self.assertEqual(ledger["chapters"][0]["status"], "draft_translation")
         self.assertFalse(ledger["chapters"][0]["approved"])
 
@@ -175,6 +175,27 @@ class PrototypeTests(unittest.TestCase):
         self.assertIn("not a scientific", " ".join(economics["paragraphs"]["en"]))
         self.assertIn("chapter-06-economics-operating-model-and-reference-architecture", self.content)
         self.assertIn('href="#chapter-06"', self.content)
+
+
+    def test_seventh_bilingual_chapter_is_versioned_and_unapproved(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-07-knowledge-identity-finops-production-lab.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        self.assertEqual(chapter["source"]["pdf_pages"], [62, 63, 64, 65, 66])
+        self.assertEqual(chapter["source"]["visual_companion_pdf_page"], 66)
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+        self.assertEqual(len(chapter["sections"]), 4)
+        for section in chapter["sections"]:
+            self.assertEqual(len(section["paragraphs"]["pt-BR"]), len(section["paragraphs"]["en"]))
+        knowledge = chapter["sections"][0]
+        self.assertIn("Permission-aware", " ".join(knowledge["paragraphs"]["en"]))
+        identity = chapter["sections"][1]
+        self.assertIn("policy decision point", " ".join(identity["paragraphs"]["en"]).lower())
+        capstone = chapter["sections"][3]
+        self.assertIn("rollback", " ".join(capstone["paragraphs"]["en"]).lower())
+        self.assertIn("chapter-07-knowledge-identity-finops-production-lab", self.content)
+        self.assertIn('href="#chapter-07"', self.content)
 
 
     def test_controlled_glossary_has_bilingual_terms_and_usage_rules(self):
