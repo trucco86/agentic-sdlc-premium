@@ -80,5 +80,19 @@ class PrototypeTests(unittest.TestCase):
         self.assertIn('position:fixed', self.content)
 
 
+    def test_first_bilingual_chapter_is_versioned_and_unapproved(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-01-ai-assisted-to-agentic-sdlc.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        self.assertEqual(chapter["source"]["pdf_pages"], [10, 11, 12])
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+        self.assertIn("pt-BR", chapter["title"])
+        self.assertIn("en", chapter["title"])
+        self.assertIn('fetch("content/chapters/chapter-01-ai-assisted-to-agentic-sdlc.json")', self.content)
+        self.assertIn('href="#chapter-01"', self.content)
+
+
+
 if __name__ == "__main__":
     unittest.main()
