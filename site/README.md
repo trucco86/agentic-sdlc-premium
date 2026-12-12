@@ -33,9 +33,9 @@ Abra http://localhost:8000.
 1. **Inventário inicial dos 54 bookmarks criado** em `../editorial/source-structure-inventory.json`. A extração identificou sete destinos na página 1. A inspeção visual confirmou que a capa está correta, corrigiu cinco destinos de aulas (67, 68, 75, 76 e 77) no inventário e deixou apenas o destino da Parte VII pendente. O PDF original não foi alterado.
 2. **Reconciliação provisória do sumário criada** em `../editorial/toc-reconciliation-draft.json`. A extração identificou 35 títulos candidatos, enquanto o sumário declara 33 itens numerados. A hierarquia dos quatro primeiros itens e a diferença de contagem seguem sem resolução; os intervalos são provisórios e exigem revisão visual.
 3. **Glossário inicial criado:** `content/glossary.json` reúne 32 entradas PT-BR/EN, definições e orientações de uso. O conteúdo segue como draft e precisa de revisão técnica/editorial.
-4. **Rascunhos produzidos:** capítulo 1 (páginas 10–12), capítulo 2 (páginas 28–30), capítulo 3 (páginas 37–48) e capítulo 4 (página 49), todos com conteúdo PT-BR/EN versionado e proveniência registrada.
-5. O capítulo 3 cobre AGENTS.md, Harness Engineering, Skills, Tools, MCP/A2A, observabilidade, auditabilidade, supervisão humana, multi-agent, estado durável e reliability patterns. O capítulo 4 cobre Agent Platform, control plane, execution plane e capacidades compartilhadas, preservando a ressalva de que são padrões ilustrativos, não componentes obrigatórios de um standard.
-6. Revisar tecnicamente e editorialmente os quatro capítulos; somente depois marcar traduções como aprovadas.
+4. **Rascunhos produzidos:** capítulo 1 (páginas 10–12), capítulo 2 (páginas 28–30), capítulo 3 (páginas 37–48) e capítulo 4 (página 49) e capítulo 5 (páginas 54–57), todos com conteúdo PT-BR/EN versionado e proveniência registrada.
+5. O capítulo 3 cobre AGENTS.md, Harness Engineering, Skills, Tools, MCP/A2A, observabilidade, auditabilidade, supervisão humana, multi-agent, estado durável e reliability patterns. O capítulo 4 cobre Agent Platform, control plane, execution plane e capacidades compartilhadas. O capítulo 5 cobre segurança e governança em escala, rollout progressivo, maturidade de autonomia e métricas DORA, SPACE, DevEx e diagnósticos agentic, sem confundir estes últimos com métricas ou standards universais.
+6. Revisar tecnicamente e editorialmente os cinco capítulos; somente depois marcar traduções como aprovadas.
 7. Medir cobertura e qualidade antes de escalar a tradução para os demais capítulos.
 
 ## Publicação
