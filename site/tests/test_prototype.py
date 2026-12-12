@@ -69,7 +69,7 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(ledger["status"], "pilot_in_progress")
         self.assertEqual(ledger["source_content_language"], "pt-BR")
         self.assertEqual(ledger["target_content_language"], "en")
-        self.assertEqual(len(ledger["chapters"]), 1)
+        self.assertEqual(len(ledger["chapters"]), 2)
         self.assertEqual(ledger["chapters"][0]["status"], "draft_translation")
         self.assertFalse(ledger["chapters"][0]["approved"])
 
@@ -91,9 +91,25 @@ class PrototypeTests(unittest.TestCase):
         self.assertFalse(chapter["review"]["incorporated"])
         self.assertIn("pt-BR", chapter["title"])
         self.assertIn("en", chapter["title"])
-        self.assertIn('fetch("content/chapters/chapter-01-ai-assisted-to-agentic-sdlc.json")', self.content)
+        self.assertIn('"chapter-01-ai-assisted-to-agentic-sdlc"', self.content)
+        self.assertIn('"chapter-02-verification-and-security-controls"', self.content)
         self.assertIn('href="#chapter-01"', self.content)
+        self.assertIn('href="#chapter-02"', self.content)
 
+    def test_second_bilingual_chapter_is_versioned_and_unapproved(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-02-verification-and-security-controls.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        self.assertEqual(chapter["source"]["pdf_pages"], [28, 29, 30])
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+        self.assertEqual(len(chapter["sections"]), 3)
+        for section in chapter["sections"]:
+            self.assertIn("pt-BR", section["title"])
+            self.assertIn("en", section["title"])
+            self.assertIn("pt-BR", section["paragraphs"])
+            self.assertIn("en", section["paragraphs"])
+            self.assertEqual(len(section["paragraphs"]["pt-BR"]), len(section["paragraphs"]["en"]))
 
 
 if __name__ == "__main__":
