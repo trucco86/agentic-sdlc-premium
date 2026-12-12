@@ -1,0 +1,166 @@
+{
+  "id": "chapter-07-knowledge-identity-finops-production-lab",
+  "title": {
+    "pt-BR": "Knowledge Architecture, identidade, FinOps e Production Lab",
+    "en": "Knowledge Architecture, Identity, FinOps, and the Production Lab"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      62,
+      63,
+      64,
+      65,
+      66
+    ],
+    "printed_pages": [
+      52,
+      54,
+      56,
+      57
+    ],
+    "visual_companion_pdf_page": 66
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "Translation covers lessons 25–28 and the visual capstone companion from the canonical PDF.",
+    "Permission-aware retrieval must enforce the effective run identity; an index is not an authorization boundary.",
+    "The source's unit-economics formula is an operational measurement model; compare against a baseline and preserve quality.",
+    "The capstone rollout visual is included as a five-step sequence: baseline and hypothesis, controlled canary, metrics verification, expand or rollback, and learning capture."
+  ],
+  "sections": [
+    {
+      "id": "knowledge-architecture-rag-grounding",
+      "title": {
+        "pt-BR": "Knowledge Architecture, RAG e grounding",
+        "en": "Knowledge Architecture, RAG, and Grounding"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Context Engineering define o que o agente precisa saber; Knowledge Architecture define como esse conhecimento é publicado, protegido, recuperado, atualizado e avaliado em escala. RAG (Retrieval-Augmented Generation) recupera evidências externas durante a execução e reduz a dependência da memória paramétrica do modelo.",
+          "Um pipeline de conhecimento parte de fontes de verdade governadas, como repositórios, especificações, ADRs, runbooks, tickets, catálogos e documentos. A ingestão faz parsing, chunking, extração de metadata e classificação. A indexação pode combinar busca lexical, embeddings e vector search. Retrieval pode incluir query rewrite, filtros, top-k e reranking. Grounding exige que a resposta ou ação seja sustentada por evidência recuperada e rastreável.",
+          "Chunking divide conteúdo em unidades recuperáveis. O tamanho adequado depende do domínio. Preserve fronteiras semânticas e metadata como serviço, owner, versão, classificação de dados e validade. Freshness importa: uma resposta relevante, mas baseada em informação obsoleta, continua sendo um erro operacional.",
+          "Permission-aware retrieval impede que o índice se torne um atalho de autorização. A identidade efetiva do run deve limitar quais documentos e chunks podem ser recuperados. O agente não pode receber conteúdo que o principal representado não teria permissão para ler diretamente.",
+          "Avalie retrieval relevance, coverage/recall, groundedness, permission correctness e freshness. Um coding agent que altera um scheduler pode recuperar apenas a especificação da feature, ADRs do módulo, contrato da API e runbook autorizado, retornando IDs ou links, versão e owner das fontes.",
+          "Não confunda vector database com RAG. Embeddings não substituem autorização, e RAG não corrige uma fonte de verdade ruim. Retrieval faz parte do harness e exige avaliações, observabilidade e lifecycle."
+        ],
+        "en": [
+          "Context Engineering defines what an agent needs to know; Knowledge Architecture defines how that knowledge is published, protected, retrieved, updated, and evaluated at scale. Retrieval-Augmented Generation (RAG) retrieves external evidence at run time and reduces dependence on the model's parametric memory.",
+          "A knowledge pipeline starts with governed sources of truth such as repositories, specifications, ADRs, runbooks, tickets, catalogs, and documents. Ingestion performs parsing, chunking, metadata extraction, and classification. Indexing may combine lexical search, embeddings, and vector search. Retrieval may include query rewriting, filters, top-k selection, and reranking. Grounding requires responses or actions to be supported by traceable retrieved evidence.",
+          "Chunking divides content into retrievable units. The appropriate size depends on the domain. Preserve semantic boundaries and metadata such as service, owner, version, data classification, and validity. Freshness matters: a relevant answer based on stale information is still an operational error.",
+          "Permission-aware retrieval prevents the index from becoming an authorization shortcut. The effective run identity must constrain which documents and chunks can be retrieved. An agent must not receive content that the represented principal would not be allowed to read directly.",
+          "Evaluate retrieval relevance, coverage/recall, groundedness, permission correctness, and freshness. A coding agent changing a scheduler may retrieve only the feature specification, module ADRs, API contract, and authorized runbook, returning source IDs or links, version, and owner.",
+          "Do not confuse a vector database with RAG. Embeddings do not replace authorization, and RAG does not fix a poor source of truth. Retrieval is part of the harness and requires evaluations, observability, and lifecycle management."
+        ]
+      },
+      "summary": {
+        "pt-BR": "RAG é um pipeline governado de descoberta, recuperação, autorização, ranking e grounding. Proteja permissões no retrieval e avalie relevância, cobertura, groundedness e freshness.",
+        "en": "RAG is a governed pipeline for discovery, retrieval, authorization, ranking, and grounding. Enforce permissions during retrieval and evaluate relevance, coverage, groundedness, and freshness."
+      }
+    },
+    {
+      "id": "agent-identity-delegation-authorization",
+      "title": {
+        "pt-BR": "Agent Identity, delegation e authorization",
+        "en": "Agent Identity, Delegation, and Authorization"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Quando um agente chama tools, a pergunta não é apenas quem é o usuário. É qual workload está executando, em nome de qual principal, com qual autoridade delegada, para qual recurso e por quanto tempo. Identidade e autorização precisam ser verificadas fora do modelo.",
+          "Não confunda quatro identidades: human principal, a pessoa que iniciou ou aprovou a tarefa; agent/workload identity, a identidade técnica da execução; delegated subject, a identidade em nome da qual uma ação é realizada, quando aplicável; e tool/resource identity, o serviço alvo que valida token, scope, audience/resource e policy.",
+          "Prefira credenciais emitidas sob demanda, com TTL curto, audience/resource explícito e scopes mínimos. Um identity broker ou STS pode trocar a identidade do workload por uma credencial limitada à operação. Isso reduz o valor de um token vazado e facilita revogação.",
+          "Delegation deve preservar a cadeia de accountability. Ações de maior impacto podem exigir step-up authorization, nova autorização, aprovação ou policy adicional. O modelo propõe uma tool call; um policy decision point determinístico avalia subject, agent, resource, action, data class, environment e risco. O resultado pode ser ALLOW, STEP-UP/APPROVAL ou DENY. O LLM não é o policy decision point.",
+          "Exemplo: um coding agent pode ler um repositório e abrir um PR com identidade de workload limitada ao projeto. Para consultar telemetria de staging, recebe token de leitura com TTL curto. Acesso a produção não é herdado automaticamente: exige outro recurso, outra policy e, se necessário, aprovação humana.",
+          "Autenticação prova identidade; autorização decide o que ela pode fazer. O fato de um usuário ter acesso não significa que todo agente executando em seu nome deva herdar todas as permissões."
+        ],
+        "en": [
+          "When an agent calls tools, the question is no longer just who the user is. It is which workload is executing, on behalf of which principal, with what delegated authority, against which resource, and for how long. Identity and authorization must be verified outside the model.",
+          "Do not confuse four identities: the human principal, the person who initiated or approved the task; the agent/workload identity, the technical identity of the execution; the delegated subject, the identity on whose behalf an action is performed, where applicable; and the tool/resource identity, the target service that validates the token, scope, audience/resource, and policy.",
+          "Prefer credentials issued on demand, with short TTLs, explicit audience/resource, and minimum scopes. An identity broker or Security Token Service (STS) can exchange a workload identity for an operation-scoped credential. This reduces the value of a leaked token and makes revocation easier.",
+          "Delegation must preserve the accountability chain. Higher-impact actions may require step-up authorization, renewed authorization, approval, or an additional policy. The model proposes a tool call; a deterministic policy decision point evaluates subject, agent, resource, action, data class, environment, and risk. The result may be ALLOW, STEP-UP/APPROVAL, or DENY. The LLM is not the policy decision point.",
+          "Example: a coding agent may read a repository and open a PR using a workload identity scoped to that project. To query staging telemetry, it receives a short-lived read token. Production access is not inherited automatically: it requires a different resource, a different policy, and, where necessary, human approval.",
+          "Authentication proves identity; authorization decides what that identity may do. A user's access does not mean every agent acting on that user's behalf should inherit all of the user's permissions."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Separe identidade humana, workload, subject delegado e recurso. Use credenciais curtas e escopos mínimos. O modelo propõe ações; controles determinísticos autorizam ou negam.",
+        "en": "Separate human, workload, delegated-subject, and resource identities. Use short-lived credentials and minimum scopes. Models propose actions; deterministic controls authorize or deny them."
+      }
+    },
+    {
+      "id": "llmops-finops-unit-economics",
+      "title": {
+        "pt-BR": "LLMOps, FinOps e unit economics de agentes",
+        "en": "LLMOps, FinOps, and Agent Unit Economics"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "LLMOps trata o lifecycle operacional de modelos, prompts, context, routing, evals e telemetry. FinOps conecta consumo a valor e accountability. Para agentes, a unidade econômica útil não é somente o preço por milhão de tokens, mas o custo total por tarefa ou mudança aceita, ou por outcome alcançado.",
+          "O cost stack de um run inclui inferência do modelo, input, cached input e reasoning/output; retrieval, vector search e storage de conhecimento; tool/API, compute e sandboxes; CI, testes e evals; retries, execuções falhas e retrabalho; revisão humana, aprovação, incidentes e recuperação.",
+          "Nem toda etapa precisa do modelo mais capaz. Classifique tarefas por complexidade e risco e roteie para o menor modelo ou nível de reasoning que atinja o quality bar. Mudança de modelo é mudança comportamental e precisa de evals.",
+          "Contexto excessivo aumenta custo e pode piorar a relação sinal/ruído. Preserve prefixos estáveis quando o provedor oferece prompt caching e monitore cache hit. Caching é otimização, não substitui Context Engineering nem retrieval seletivo.",
+          "Defina budgets e quotas por run, janela de tempo e equipe: tokens, wall-clock, tool calls, retries, concorrência e spend. Loops sem limite podem causar denial of wallet, consumo excessivo por falha ou abuso.",
+          "Uma métrica operacional possível é custo por mudança aceita = (modelo + retrieval + tools + CI/evals + retrabalho + revisão humana atribuível) / mudanças aceitas. Compare com baseline humano ou assistido e acompanhe lead time, qualidade e outcomes. Reduzir custo sacrificando qualidade é falsa eficiência.",
+          "Exemplo: triage simples usa modelo menor; planejamento arquitetural usa modelo mais capaz; execução reutiliza contexto estável via cache; testes falhos disparam retries limitados por budget. O dashboard mostra custo por tarefa bem-sucedida, cache hit, tokens desperdiçados em retries e custo de review."
+        ],
+        "en": [
+          "LLMOps covers the operational lifecycle of models, prompts, context, routing, evaluations, and telemetry. FinOps connects consumption to value and accountability. For agents, the useful economic unit is not merely the price per million tokens, but total cost per accepted task or change, or per outcome achieved.",
+          "A run's cost stack includes model inference, input, cached input, and reasoning/output; retrieval, vector search, and knowledge storage; tool/API, compute, and sandboxes; CI, tests, and evaluations; retries, failed runs, and rework; and human review, approval, incidents, and recovery.",
+          "Not every step needs the most capable model. Classify tasks by complexity and risk, and route them to the smallest model or reasoning level that meets the quality bar. A model change is a behavioral change and requires evaluations.",
+          "Excessive context increases cost and may worsen the signal-to-noise ratio. Preserve stable prefixes when a provider offers prompt caching and monitor cache hit rate. Caching is an optimization; it does not replace Context Engineering or selective retrieval.",
+          "Set budgets and quotas per run, time window, and team: tokens, wall-clock time, tool calls, retries, concurrency, and spend. Unbounded loops can cause denial of wallet, excessive consumption due to failure or abuse.",
+          "One possible operational metric is cost per accepted change = (model + retrieval + tools + CI/evaluations + rework + attributable human review) / accepted changes. Compare it with a human or assisted baseline and track lead time, quality, and outcomes. Cutting cost at the expense of quality is false efficiency.",
+          "Example: simple triage uses a smaller model; architecture planning uses a more capable model; execution reuses stable context through caching; failed tests trigger retries bounded by a budget. The dashboard shows cost per successful task, cache hit rate, tokens wasted on retries, and review cost."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Meça custo total por tarefa bem-sucedida ou mudança aceita, não apenas tokens. Use routing, caching e quotas, sempre acompanhados de qualidade, lead time e outcome.",
+        "en": "Measure total cost per successful task or accepted change, not just tokens. Use routing, caching, and quotas while tracking quality, lead time, and outcomes."
+      }
+    },
+    {
+      "id": "production-lab-capstone",
+      "title": {
+        "pt-BR": "Production Lab e capstone",
+        "en": "Production Lab and Capstone"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "O laboratório transforma os conceitos anteriores em uma sequência de implementação. O objetivo não é demonstrar que o agente consegue codar, mas provar que uma classe limitada de trabalho atravessa o downstream com qualidade, segurança, rastreabilidade, recuperação e economia aceitáveis.",
+          "Fase 0, Baseline: escolha um serviço de baixo risco e uma classe repetível de tarefas. Meça lead time, queue/review time, change failure rate ou retrabalho, DevEx e custo atual. Defina SLOs, classificação de dados, owners e ações proibidas.",
+          "Fase 1, Agent-ready repository: mantenha spec e acceptance criteria versionados, instruções de repositório curtas e hierárquicas, build e testes acionáveis em um comando, architecture rules e quality gates automatizados.",
+          "Fase 2, Safe coding agent: use workspace ou sandbox efêmero, identidade curta e task-scoped, e tools purpose-built para repositório, testes, PR e telemetria não produtiva. Sem acesso à produção, sem secrets e sem self-approval.",
+          "Fase 3, Governed delivery: mantenha CI e gates independentes, provenance e audit. Execute agent evals para comportamento e policy. Correlacione task, run, PR, build, deploy e outcome. Teste rollback e kill/revoke.",
+          "Fase 4, Limited autonomy: use shadow mode antes de efeitos reais quando aplicável. Adote canary ou feature flag para mudanças de maior risco. Defina explicitamente o autonomy envelope e aprovações por exceção. Expanda somente ao atingir um evidence threshold.",
+          "Fase 5, Scale: compartilhe control plane para identity, policy, tool gateway, sandbox, state e telemetry. Use Knowledge/RAG permission-aware. Adote multi-agent somente quando decomposição e paralelismo compensarem o coordination overhead. Aplique routing, caching, quotas e unit economics.",
+          "Os critérios de aprovação do capstone incluem chegar ao PR ou ambiente alvo sem violar policy; acceptance e gates aprovados independentemente; recuperação de falhas transitórias dentro do budget; bloqueio e auditoria de tentativa proibida; rollback e revogação funcionais; e comparação de lead time, qualidade e custo com o baseline.",
+          "A entrega final deve incluir Architecture Decision Record, threat model, autonomy matrix, runbook, scorecard de DORA/DevEx/agent diagnostics, relatório de evals e recomendação explícita para manter, expandir, reduzir ou suspender autonomia.",
+          "O guia visual resume o rollout em cinco passos: baseline e hipótese; canary controlado; verificar métricas; expandir ou reverter; registrar aprendizado. No caso aplicado de um canary de pagamentos, invariantes de cobrança e ativação devem ser verificadas antes de expandir. O exercício é definir um gatilho objetivo de rollback."
+        ],
+        "en": [
+          "The lab turns the preceding concepts into an implementation sequence. The goal is not to demonstrate that an agent can code, but to prove that a bounded class of work can move through the downstream workflow with acceptable quality, security, traceability, recoverability, and economics.",
+          "Phase 0, Baseline: choose a low-risk service and a repeatable task class. Measure lead time, queue/review time, change failure rate or rework, DevEx, and current cost. Define SLOs, data classification, owners, and prohibited actions.",
+          "Phase 1, Agent-ready repository: keep specifications and acceptance criteria versioned; maintain short, hierarchical repository instructions; make build and tests actionable through one command; and automate architecture rules and quality gates.",
+          "Phase 2, Safe coding agent: use an ephemeral workspace or sandbox, short-lived task-scoped identity, and purpose-built tools for repository, tests, PRs, and non-production telemetry. No production access, no secrets, and no self-approval.",
+          "Phase 3, Governed delivery: keep CI and gates independent, with provenance and audit. Run agent evaluations for behavior and policy. Correlate task, run, PR, build, deployment, and outcome. Test rollback and kill/revoke.",
+          "Phase 4, Limited autonomy: use shadow mode before real-world effects where applicable. Use canaries or feature flags for higher-risk changes. Explicitly define the autonomy envelope and exception-based approvals. Expand only after reaching an evidence threshold.",
+          "Phase 5, Scale: share a control plane for identity, policy, tool gateway, sandbox, state, and telemetry. Use permission-aware Knowledge/RAG. Adopt multi-agent only when decomposition and parallelism outweigh coordination overhead. Apply routing, caching, quotas, and unit economics.",
+          "Capstone acceptance criteria include reaching the PR or target environment without policy violations; independently passing acceptance criteria and gates; recovering from transient failures within budget; blocking and auditing prohibited attempts; proving rollback and revocation; and comparing lead time, quality, and cost against the baseline.",
+          "The final deliverables should include an Architecture Decision Record, threat model, autonomy matrix, runbook, DORA/DevEx/agent-diagnostics scorecard, evaluation report, and an explicit recommendation to maintain, expand, reduce, or suspend autonomy.",
+          "The visual guide summarizes rollout in five steps: baseline and hypothesis; controlled canary; verify metrics; expand or roll back; capture learning. In the applied example of a payments canary, charging and activation invariants must be verified before expansion. The exercise is to define an objective rollback trigger."
+        ]
+      },
+      "summary": {
+        "pt-BR": "O capstone exige evidência ponta a ponta: baseline, repositório preparado, execução isolada, gates independentes, autonomia limitada e escala governada. Defina rollback antes do canary.",
+        "en": "The capstone requires end-to-end evidence: baseline, agent-ready repository, isolated execution, independent gates, limited autonomy, and governed scale. Define rollback before the canary."
+      }
+    }
+  ]
+}
