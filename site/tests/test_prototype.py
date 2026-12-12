@@ -66,10 +66,12 @@ class PrototypeTests(unittest.TestCase):
 
     def test_translation_ledger_keeps_canonical_translation_pending(self):
         ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
-        self.assertEqual(ledger["status"], "not_started")
+        self.assertEqual(ledger["status"], "pilot_in_progress")
         self.assertEqual(ledger["source_content_language"], "pt-BR")
         self.assertEqual(ledger["target_content_language"], "en")
-        self.assertEqual(ledger["chapters"], [])
+        self.assertEqual(len(ledger["chapters"]), 1)
+        self.assertEqual(ledger["chapters"][0]["status"], "draft_translation")
+        self.assertFalse(ledger["chapters"][0]["approved"])
 
 
     def test_floating_return_to_index_is_available_in_both_languages(self):
