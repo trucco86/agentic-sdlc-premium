@@ -6,7 +6,7 @@
     "pdf_pages": 323,
     "bookmark_count": 54
   },
-  "status": "structural_inventory_draft",
+  "status": "partial_visual_validation",
   "extraction": {
     "method": "PyMuPDF Document.get_toc()",
     "validated_native_bookmark_count": 54
@@ -24,14 +24,16 @@
       "level": 1,
       "pdf_page": 1,
       "title": "Parte VII · Integração, métricas e governança",
-      "destination_status": "needs_manual_destination_validation"
+      "destination_status": "needs_manual_destination_validation",
+      "validation_note": "The PDF table of contents places Part VII around the printed page 148, but the exact PDF destination requires visual confirmation."
     },
     {
       "index": 2,
       "level": 1,
       "pdf_page": 1,
       "title": "Capa e mapa mental",
-      "destination_status": "needs_manual_destination_validation"
+      "destination_status": "visually_validated_destination",
+      "validation_note": "Visual inspection confirms this bookmark correctly targets the cover on PDF page 1."
     },
     {
       "index": 3,
@@ -183,9 +185,10 @@
     {
       "index": 24,
       "level": 2,
-      "pdf_page": 1,
+      "pdf_page": 240,
       "title": "Aula 67 | Evidence Freshness e TOCTOU",
-      "destination_status": "needs_manual_destination_validation"
+      "destination_status": "visually_validated_destination",
+      "validation_note": "Visual page inspection confirms the Aula 67 title and content on PDF page 240."
     },
     {
       "index": 25,
@@ -197,9 +200,10 @@
     {
       "index": 26,
       "level": 2,
-      "pdf_page": 1,
+      "pdf_page": 248,
       "title": "Aula 68 | Combinatorial Interaction Testing",
-      "destination_status": "needs_manual_destination_validation"
+      "destination_status": "visually_validated_destination",
+      "validation_note": "Visual page inspection confirms the Aula 68 title and content on PDF page 248."
     },
     {
       "index": 27,
@@ -309,9 +313,10 @@
     {
       "index": 42,
       "level": 2,
-      "pdf_page": 1,
+      "pdf_page": 300,
       "title": "Aula 75 | Evidence Freshness & Approval Invalidation",
-      "destination_status": "needs_manual_destination_validation"
+      "destination_status": "visually_validated_destination",
+      "validation_note": "Visual page inspection confirms the Aula 75 title and content on PDF page 300."
     },
     {
       "index": 43,
@@ -323,9 +328,10 @@
     {
       "index": 44,
       "level": 2,
-      "pdf_page": 1,
+      "pdf_page": 305,
       "title": "Aula 76 | Consumer-Driven Contract Testing",
-      "destination_status": "needs_manual_destination_validation"
+      "destination_status": "visually_validated_destination",
+      "validation_note": "Visual page inspection confirms the Aula 76 title and content on PDF page 305."
     },
     {
       "index": 45,
@@ -337,9 +343,10 @@
     {
       "index": 46,
       "level": 2,
-      "pdf_page": 1,
+      "pdf_page": 311,
       "title": "Aula 77 | Supply Chain Risk Gates",
-      "destination_status": "needs_manual_destination_validation"
+      "destination_status": "visually_validated_destination",
+      "validation_note": "Visual page inspection confirms the Aula 77 title and content on PDF page 311."
     },
     {
       "index": 47,
@@ -397,5 +404,12 @@
       "title": "Resumo rápido final",
       "destination_status": "needs_visual_confirmation"
     }
-  ]
+  ],
+  "validation_summary": {
+    "visually_validated_correct": 1,
+    "visually_corrected_destination_records": 5,
+    "unresolved_page_one_destinations": 1,
+    "other_destinations_pending_visual_review": 47,
+    "note": "Five page-1 destinations were matched to their actual chapter opening pages by visual inspection. The cover bookmark is correct. Part VII remains unresolved; no changes were made to the source PDF."
+  }
 }
