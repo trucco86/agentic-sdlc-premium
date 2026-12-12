@@ -127,5 +127,22 @@ class PrototypeTests(unittest.TestCase):
             self.assertEqual(len(section["paragraphs"]["pt-BR"]), len(section["paragraphs"]["en"]))
 
 
+    def test_controlled_glossary_has_bilingual_terms_and_usage_rules(self):
+        glossary_path = SITE / "content" / "glossary.json"
+        glossary = json.loads(glossary_path.read_text(encoding="utf-8"))
+        self.assertEqual(glossary["status"], "draft_for_review")
+        self.assertGreaterEqual(len(glossary["terms"]), 25)
+        ids = set()
+        for term in glossary["terms"]:
+            self.assertNotIn(term["id"], ids)
+            ids.add(term["id"])
+            self.assertIn("pt-BR", term["term"])
+            self.assertIn("en", term["term"])
+            self.assertTrue(term.get("usage"))
+        self.assertIn("agentic-sdlc", ids)
+        self.assertIn("human-in-the-loop", ids)
+        self.assertIn("model-context-protocol", ids)
+
+
 if __name__ == "__main__":
     unittest.main()
