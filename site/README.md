@@ -32,9 +32,9 @@ Abra http://localhost:8000.
 
 1. Mapear os 54 bookmarks e seus intervalos de páginas para IDs de capítulo.
 2. Definir glossário PT-BR/EN para Agentic SDLC, SDLC, SDD, PRD, ADR, harness, guardrails, evaluation e observability.
-3. **Rascunhos produzidos:** capítulo 1 “Da IA assistiva ao Agentic SDLC” (páginas 10–12) e capítulo 2 “Verificação e controles de segurança” (páginas 28–30), ambos com conteúdo PT-BR/EN versionado e proveniência registrada.
-4. O capítulo 2 cobre testes de software versus agent evals, feedback loops, quality gates, policy as code, sandbox, identidade e prompt injection.
-5. Revisar tecnicamente e editorialmente os dois capítulos; somente depois marcar traduções como aprovadas.
+3. **Rascunhos produzidos:** capítulo 1 (páginas 10–12), capítulo 2 (páginas 28–30) e capítulo 3 (páginas 37–48), todos com conteúdo PT-BR/EN versionado e proveniência registrada.
+4. O capítulo 3 cobre AGENTS.md, Harness Engineering, Skills, Tools, MCP/A2A, observabilidade, auditabilidade, supervisão humana, multi-agent, estado durável e reliability patterns.
+5. Revisar tecnicamente e editorialmente os três capítulos; somente depois marcar traduções como aprovadas.
 6. Medir cobertura e qualidade antes de escalar a tradução para os demais capítulos.
 
 ## Publicação
