@@ -195,17 +195,43 @@
         "The source's unit-economics formula is an operational measurement model; compare against a baseline and preserve quality.",
         "The capstone rollout visual is included as a five-step sequence: baseline and hypothesis, controlled canary, metrics verification, expand or rollback, and learning capture."
       ]
+    },
+    {
+      "chapter_id": "chapter-08-end-to-end-worked-example-agent-validation",
+      "source_pdf_pages": [
+        67,
+        68,
+        69,
+        70
+      ],
+      "printed_pages": [
+        58,
+        59,
+        60,
+        61
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "The source presents lesson 29 as a vendor- and language-neutral worked example using a task-management service.",
+        "Pages 68–70 depict steps 9–11 of the implementation loop: agent evaluation, quality-gate enforcement, and tests before or alongside changes.",
+        "Software tests and agent evaluations are complementary: one validates software properties, the other evaluates agent behavior."
+      ]
     }
   ],
   "notes": [
     "The PT-BR/EN interface is not itself a translation of the canonical handbook.",
-    "Seven chapter-level bilingual translation drafts have been prepared from the source PDF; all remain pending independent technical and editorial review.",
+    "Eight chapter-level bilingual translation drafts have been prepared from the source PDF; all remain pending independent technical and editorial review.",
     "The source PDF and master document remain unchanged.",
     "A second bilingual draft now covers software tests and agent evals, quality gates and policy enforcement, and agent security boundaries. It remains pending independent review.",
     "A third bilingual draft covers the agentic engineering operating model across PDF pages 37-48. Independent technical and editorial review remain pending.",
     "A fourth bilingual draft covers Agent Platform and control-plane patterns from canonical PDF page 49. It remains pending independent technical and editorial review.",
     "A fifth bilingual draft covers source lessons 19–21 and the DORA/SPACE/DevEx visual companion (PDF pages 54–57). Technical and editorial review remain pending.",
     "A sixth bilingual draft covers agent economics, operating-model responsibilities, and reference architecture/maturity (PDF pages 58–61). Technical and editorial review remain pending.",
-    "A seventh bilingual draft covers Knowledge Architecture/RAG, agent identity/delegation, LLMOps/FinOps, and Production Lab/capstone (PDF pages 62–66)."
+    "A seventh bilingual draft covers Knowledge Architecture/RAG, agent identity/delegation, LLMOps/FinOps, and Production Lab/capstone (PDF pages 62–66).",
+    "An eighth bilingual draft covers a vendor-neutral end-to-end example, software tests vs. agent evaluations, independent quality gates, and least-privilege sandboxing (PDF pages 67–70)."
   ]
 }
