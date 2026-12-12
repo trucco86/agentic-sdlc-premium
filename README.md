@@ -27,3 +27,8 @@ GitHub Actions usa a franquia e as regras de cobranca da conta GitHub. As execuc
 ## Governanca
 
 Apostila e relatorios permanecem privados. Sem GitHub Pages, releases publicas, deploy, auto-merge ou publicação automatica. Edicoes de conteudo devem ser propostas por PR, com QA, revisao humana e aprovacao antes de qualquer publicacao.
+
+
+## Conteúdo bilíngue
+
+Onze capítulos em rascunho PT-BR/EN, todos pendentes de revisão técnica e editorial independente. O conteúdo permanece não aprovado e não publicado.
