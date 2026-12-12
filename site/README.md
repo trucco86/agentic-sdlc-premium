@@ -17,7 +17,7 @@ Abra http://localhost:8000.
 1. **Shell de navegação:** cabeçalho, seletor de idioma, navegação por capítulos, estado editorial e acessibilidade.
 2. **Conteúdo versionado:** capítulos fora do HTML, com IDs estáveis, metadados de origem e referências às páginas do PDF.
 3. **Paridade linguística:** cada capítulo terá versão PT-BR e EN vinculadas ao mesmo ID. A ausência de tradução deve ser explícita, nunca preenchida por conteúdo inventado.
-4. **Glossário controlado:** termos técnicos, tradução preferencial, alternativas proibidas e contexto de uso.
+4. **Glossário controlado:** `content/glossary.json` registra termos PT-BR/EN, definições e regras de uso para manter consistência entre capítulos.
 5. **Rastreabilidade:** `content/translation-ledger.json` registra escopo, status, origem e revisões.
 6. **Qualidade:** testes de links/IDs, cobertura por idioma, acessibilidade, responsividade e comparação semântica com a fonte.
 
@@ -31,7 +31,7 @@ Abra http://localhost:8000.
 ## Próxima sequência
 
 1. Mapear os 54 bookmarks e seus intervalos de páginas para IDs de capítulo.
-2. Definir glossário PT-BR/EN para Agentic SDLC, SDLC, SDD, PRD, ADR, harness, guardrails, evaluation e observability.
+2. **Glossário inicial criado:** `content/glossary.json` reúne 32 entradas PT-BR/EN, definições e orientações de uso. O conteúdo segue como draft e precisa de revisão técnica/editorial.
 3. **Rascunhos produzidos:** capítulo 1 (páginas 10–12), capítulo 2 (páginas 28–30) e capítulo 3 (páginas 37–48), todos com conteúdo PT-BR/EN versionado e proveniência registrada.
 4. O capítulo 3 cobre AGENTS.md, Harness Engineering, Skills, Tools, MCP/A2A, observabilidade, auditabilidade, supervisão humana, multi-agent, estado durável e reliability patterns.
 5. Revisar tecnicamente e editorialmente os três capítulos; somente depois marcar traduções como aprovadas.
