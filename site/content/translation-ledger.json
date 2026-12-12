@@ -249,6 +249,33 @@
         "Decision Boundary and Autonomy Budget are guide-specific design terms, not universal standards.",
         "Exactly-once external effects are rare; the source recommends idempotent effects and reconciliation."
       ]
+    },
+    {
+      "chapter_id": "chapter-10-requirements-and-context-engineering",
+      "source_pdf_pages": [
+        86,
+        87,
+        88,
+        89
+      ],
+      "printed_pages": [
+        77,
+        78,
+        79,
+        80
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Translation covers source lessons 3 and 4: requirements/specification traceability and Context Engineering.",
+        "BRD, PRD, and FRD are organizational artifacts, not a universal mandatory taxonomy.",
+        "Spec Kit is presented as an implementation of an emerging SDD practice, not a replacement for requirements engineering.",
+        "The source's ISO/IEC/IEEE 29148 publication-status statement is time-sensitive and must be revalidated against the official source.",
+        "Context Engineering emphasizes progressive disclosure and versioned sources of truth rather than maximizing prompt size."
+      ]
     }
   ],
   "notes": [
@@ -262,6 +289,7 @@
     "A sixth bilingual draft covers agent economics, operating-model responsibilities, and reference architecture/maturity (PDF pages 58–61). Technical and editorial review remain pending.",
     "A seventh bilingual draft covers Knowledge Architecture/RAG, agent identity/delegation, LLMOps/FinOps, and Production Lab/capstone (PDF pages 62–66).",
     "An eighth bilingual draft covers a vendor-neutral end-to-end example, software tests vs. agent evaluations, independent quality gates, and least-privilege sandboxing (PDF pages 67–70).",
-    "A ninth bilingual draft covers agentic CI/CD, agent-native observability/Task Trace, human oversight, multi-agent coordination, and durable execution/state/memory (PDF pages 71–75)."
+    "A ninth bilingual draft covers agentic CI/CD, agent-native observability/Task Trace, human oversight, multi-agent coordination, and durable execution/state/memory (PDF pages 71–75).",
+    "A tenth bilingual draft covers requirements engineering, intent-to-outcome traceability, Spec-Driven Development, and Context Engineering (PDF pages 86–89)."
   ]
 }
