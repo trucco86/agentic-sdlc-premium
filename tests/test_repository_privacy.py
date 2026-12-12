@@ -90,10 +90,10 @@ class RepositoryPrivacyTests(unittest.TestCase):
         self.assertIn("confirm_publication:", workflow)
         self.assertIn("if: inputs.confirm_publication == true", workflow)
         self.assertNotIn("\n  push:\n", workflow)
-        self.assertLess(
-            workflow.index("python scripts/require_private_repository.py"),
-            workflow.index("actions/deploy-pages@v4"),
-        )
+        privacy_gate = workflow.index("python scripts/require_private_repository.py")
+        self.assertLess(privacy_gate, workflow.index("Build complete HTML edition"))
+        self.assertLess(privacy_gate, workflow.index("actions/upload-pages-artifact@v3"))
+        self.assertLess(privacy_gate, workflow.index("actions/deploy-pages@v4"))
 
 
 if __name__ == "__main__":
