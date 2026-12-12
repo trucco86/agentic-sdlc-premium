@@ -59,12 +59,53 @@
         "Feedback, quality gates, and policy remain separate control layers.",
         "The security section treats external content as untrusted and does not present sandboxing as a substitute for approval."
       ]
+    },
+    {
+      "chapter_id": "chapter-03-agentic-engineering-operating-model",
+      "source_pdf_pages": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "printed_pages": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Covers persistent repository instructions and Harness Engineering; Skills, Tools, MCP and A2A; observability and audit; risk-based human oversight; multi-agent coordination, durable state and reliability patterns.",
+        "Source diagrams contain extraction/layout defects; translation normalizes intended relationships without changing the concepts."
+      ]
     }
   ],
   "notes": [
     "The PT-BR/EN interface is not itself a translation of the canonical handbook.",
     "One chapter-level translation draft has been prepared from the source PDF and remains pending independent technical and editorial review.",
     "The source PDF and master document remain unchanged.",
-    "A second bilingual draft now covers software tests and agent evals, quality gates and policy enforcement, and agent security boundaries. It remains pending independent review."
+    "A second bilingual draft now covers software tests and agent evals, quality gates and policy enforcement, and agent security boundaries. It remains pending independent review.",
+    "A third bilingual draft covers the agentic engineering operating model across PDF pages 37-48. Independent technical and editorial review remain pending."
   ]
 }
