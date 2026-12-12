@@ -1,0 +1,122 @@
+{
+  "id": "chapter-06-economics-operating-model-and-reference-architecture",
+  "title": {
+    "pt-BR": "Economia, operating model e arquitetura de referência",
+    "en": "Agent Economics, Operating Model, and Reference Architecture"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      58,
+      59,
+      60,
+      61
+    ],
+    "printed_pages": [
+      48,
+      49,
+      50,
+      51
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "Translation covers lessons 22–24 from the canonical PDF.",
+    "The effective-capacity expression is explicitly described by the source as a mental model, not a scientific or financial formula.",
+    "The reference architecture is a capability map, not a mandatory blueprint; maturity levels require evidence and operational controls."
+  ],
+  "sections": [
+    {
+      "id": "agent-economics-capacity-and-efficiency",
+      "title": {
+        "pt-BR": "Economia, capacidade e eficiência",
+        "en": "Economics, Capacity, and Efficiency"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "O argumento econômico para agentes não é gerar mais código. É movimentar mais mudanças úteis pelo sistema, com qualidade aceitável, menos espera humana e custo total controlado. Se review, CI, segurança ou deployment não escalam, a IA apenas desloca o gargalo.",
+          "As unidades de análise devem incluir lead time end-to-end, com filas e handoffs; throughput de mudanças aceitas e entregues, não linhas de código; retrabalho e defeitos que escapam; espera humana e carga de review; custo de compute, modelos e ferramentas por tarefa bem-sucedida; custo de incidentes e recuperação; e outcomes de produto, negócio ou missão.",
+          "DORA descreve IA como amplificadora do sistema sociotécnico existente. Organizações com boas fundações tendem a extrair mais valor; sistemas frágeis podem ter suas fragilidades amplificadas.",
+          "Capacidade efetiva ≈ capacidade humana × leverage dos agentes × qualidade do engineering system. Esta expressão é um modelo mental, não uma fórmula científica ou financeira. Ela destaca que um fator fraco pode limitar o resultado total.",
+          "Exemplo: agentes dobram a quantidade de PRs, mas a capacidade de review permanece igual. O tempo em fila aumenta e o lead time piora. A resposta pode ser melhorar especificações, gates, tamanho dos lotes e políticas de review, não simplesmente adicionar mais agentes."
+        ],
+        "en": [
+          "The economic case for agents is not about generating more code. It is about moving more valuable changes through the system, at acceptable quality, with less human waiting and controlled total cost. If review, CI, security, or deployment cannot scale, AI merely shifts the bottleneck.",
+          "Units of analysis should include end-to-end lead time, including queues and handoffs; throughput of accepted and delivered changes, not lines of code; rework and escaped defects; human waiting and review load; compute, model, and tool cost per successful task; incident and recovery cost; and product, business, or mission outcomes.",
+          "DORA describes AI as an amplifier of the existing sociotechnical system. Organizations with strong foundations tend to extract more value; fragile systems may have their weaknesses amplified.",
+          "Effective capacity ≈ human capacity × agent leverage × engineering-system quality. This expression is a mental model, not a scientific or financial formula. It highlights how one weak factor can constrain the overall result.",
+          "Example: agents double the number of pull requests, but review capacity remains unchanged. Queue time increases and lead time worsens. The answer may be better specifications, gates, batch size, and review policies, not simply adding more agents."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Otimize o fluxo completo, não a produção local de código. Inclua custos de retrabalho, review, CI e incidentes. IA amplifica a qualidade do sistema em que é introduzida.",
+        "en": "Optimize the end-to-end flow, not local code output. Include rework, review, CI, and incident costs. AI amplifies the quality of the system into which it is introduced."
+      }
+    },
+    {
+      "id": "operating-model-and-accountability",
+      "title": {
+        "pt-BR": "Operating model e responsabilidades",
+        "en": "Operating Model and Responsibilities"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "A adoção de coding agents tende a deslocar responsabilidades antes de criar uma taxonomia estável de novos cargos. É mais útil observar quais atividades ganham ou perdem peso do que prever que um papel específico desaparecerá.",
+          "Product e PO passam a dedicar menos esforço à produção mecânica de backlog e mais à definição de intent, hipóteses, outcomes, contexto e critérios de sucesso. Business Analysis e especialistas de domínio estruturam regras implícitas em conhecimento rastreável. Tech Leads e Architects definem boundaries, invariants, ADRs, constraints e arquitetura verificável.",
+          "Developers, além de implementar, passam a decompor tarefas, orientar agentes, revisar, validar e melhorar o ambiente de execução. QA e Quality Engineering ampliam o foco em estratégia de testes, evals, evidências de aceite e qualidade sistêmica. Platform e DevEx oferecem harness, tools, sandbox, observabilidade e paved roads. Engineering Managers observam o fluxo combinado de humanos e agentes, autonomia, risco, qualidade, capacidade e outcomes.",
+          "Mudança de responsabilidade não significa desaparecimento automático de cargos. Operating models ainda estão evoluindo. O objetivo não é remover humanos do SDLC, mas redesenhar a divisão de trabalho entre julgamento, contexto, execução e verificação.",
+          "Agentic engineering muda tarefas, não elimina accountability. Deve ficar explícito quem responde por intent e outcomes, arquitetura e saúde do código, plataforma de agentes, identidade e policy, segurança, confiabilidade e SLOs, comportamento dos modelos e evals, auditoria e compliance, e comando de incidentes.",
+          "Mesmo com human oversight, a organização continua responsável por definir objetivos, limites e respostas a falhas. Delegar execução não delega accountability. Um service owner ou SRE pode bloquear rollout quando um SLO é violado, mesmo que a avaliação do agente esteja verde. Security mantém autoridade para negar ações quando a policy de dados falha."
+        ],
+        "en": [
+          "Adopting coding agents tends to shift responsibilities before creating a stable taxonomy of new job titles. It is more useful to observe which activities gain or lose weight than to predict that a specific role will disappear.",
+          "Product Managers and Product Owners spend less effort mechanically producing backlog items and more on intent, hypotheses, outcomes, context, and success criteria. Business Analysts and domain experts turn implicit rules into structured, traceable knowledge. Tech Leads and Architects define boundaries, invariants, ADRs, constraints, and verifiable architecture.",
+          "Developers do more than implement: they decompose tasks, guide agents, review, validate, and improve the execution environment. QA and Quality Engineering put greater emphasis on test strategy, evaluations, acceptance evidence, and system quality. Platform and DevEx provide harnesses, tools, sandboxes, observability, and paved roads. Engineering Managers observe the combined human-and-agent flow, autonomy, risk, quality, capacity, and outcomes.",
+          "A shift in responsibilities does not mean jobs automatically disappear. Operating models are still evolving. The goal is not to remove humans from the SDLC, but to redesign the division of work across judgment, context, execution, and verification.",
+          "Agentic engineering changes tasks; it does not eliminate accountability. Ownership must be explicit for intent and outcomes; architecture and code health; the agent platform; identity, policy, and security; reliability and SLOs; model behavior and evaluations; audit and compliance; and incident command.",
+          "Even with human oversight, the organization remains responsible for objectives, boundaries, and responses to failure. Delegating execution does not delegate accountability. A service owner or SRE may block a rollout when an SLO is violated even if the agent evaluation is green. Security retains deny authority when data policy fails."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Redesenhe tarefas e ownership, não presuma o desaparecimento de cargos. Delegação de execução não delega accountability. Defina responsáveis por intent, capabilities, risco e produção.",
+        "en": "Redesign tasks and ownership; do not assume jobs will disappear. Delegating execution does not delegate accountability. Assign clear owners for intent, capabilities, risk, and production."
+      }
+    },
+    {
+      "id": "reference-architecture-and-maturity",
+      "title": {
+        "pt-BR": "Arquitetura de referência e maturidade",
+        "en": "Reference Architecture and Maturity"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Não existe uma arquitetura universal de Agentic SDLC. A referência organiza capabilities recorrentes em sistemas de produção e na literatura técnica. Adote somente o que risco e escala justificarem.",
+          "As camadas incluem Human Control, responsável por intent, policy, risco e aprovações ou exceções; Orchestration, para decomposição de tarefas, roteamento, estado e handoffs; Context and Knowledge, com specs, repositórios, documentos, schemas e ownership; Tools and MCP, com capabilities tipadas e gateways; Secure Execution, com sandbox, identidade, rede e secrets; Engineering System, com testes, gates, CI/CD, artefatos e provenance; e Observability and Audit, com telemetria de agentes, modelos, engenharia e outcomes.",
+          "Uma escada de maturidade pode começar no nível 0, assistido, em que a IA sugere e o humano executa; avançar ao nível 1, coding agent em tarefas limitadas; nível 2, harnessed delivery com sandbox, tools, gates e CI; nível 3, autonomia governada com ações operacionais limitadas; e nível 4, plataforma agentic em escala, multi-equipe e multiagente.",
+          "Cada avanço exige evidências e controles proporcionais: baseline de qualidade e fluxo; repositório legível e testes; policy, auditoria e rollback; SLOs, evals e identidade; e, no nível de escala, control plane, confiabilidade e governança.",
+          "O foundation transversal não é uma etapa sequencial. Conhecimento e RAG, identidade e policy, sandbox, telemetria e auditoria, e FinOps fornecem contexto, segurança, execução isolada, evidência e controle econômico ao fluxo inteiro.",
+          "Use a arquitetura como mapa, não como blueprint obrigatório. A maturidade deve crescer junto com observabilidade, validação e capacidade de recuperação. Produção em escala exige platform engineering, reliability e governance, não apenas um bom coding agent."
+        ],
+        "en": [
+          "There is no universal Agentic SDLC architecture. This reference organizes capabilities that recur in production systems and technical literature. Adopt only what risk and scale justify.",
+          "The layers include Human Control for intent, policy, risk, approvals, and exceptions; Orchestration for task decomposition, routing, state, and handoffs; Context and Knowledge for specifications, repositories, documents, schemas, and ownership; Tools and MCP for typed capabilities and gateways; Secure Execution for sandboxing, identity, network, and secrets; Engineering System for tests, gates, CI/CD, artifacts, and provenance; and Observability and Audit for agent, model, engineering, and outcome telemetry.",
+          "A maturity ladder may begin at level 0, assisted, where AI suggests and a human executes; progress to level 1, a coding agent working on bounded tasks; level 2, harnessed delivery with sandboxing, tools, gates, and CI; level 3, governed autonomy with limited operational actions; and level 4, a scaled, multi-team, multi-agent platform.",
+          "Each progression requires proportional evidence and controls: a quality and flow baseline; a readable repository and tests; policy, audit, and rollback; SLOs, evaluations, and identity; and, at scale, a control plane, reliability, and governance.",
+          "The cross-cutting foundation is not a sequential stage. Knowledge and RAG, identity and policy, sandboxing, telemetry and audit, and FinOps provide context, security, isolated execution, evidence, and economic control across the entire flow.",
+          "Use the architecture as a map, not a mandatory blueprint. Maturity should grow alongside observability, validation, and recovery capability. Production at scale requires platform engineering, reliability, and governance, not merely a good coding agent."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Arquitetura de referência é um mapa de capabilities, não um blueprint obrigatório. Evolua a maturidade com evidência, observabilidade, validação e recuperação. Escala exige plataforma, confiabilidade e governança.",
+        "en": "A reference architecture is a capability map, not a mandatory blueprint. Increase maturity through evidence, observability, validation, and recovery. Scale requires platform engineering, reliability, and governance."
+      }
+    }
+  ]
+}
