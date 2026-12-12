@@ -26,6 +26,12 @@ jobs:
         run: python -m py_compile scripts/qa_pdf.py scripts/build.py scripts/report.py scripts/review_images.py scripts/semantic_diff.py scripts/visual_review_checklist.py
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Verify repository is private before processing content
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY" > "$RUNNER_TEMP/repository.json"
+          python scripts/require_private_repository.py "$RUNNER_TEMP/repository.json"
       - name: Check source presence
         id: source
         run: |
@@ -44,7 +50,7 @@ jobs:
         run: |
           python scripts/semantic_diff.py source/current.pdf build/agentic-sdlc-preview.pdf --output build/semantic-preservation.json
       - name: Render review images and report
-        if: always() && steps.source.outputs.available == 'true'
+        if: success() && steps.source.outputs.available == 'true'
         run: |
           if [ -f build/qa.json ]; then
             python scripts/report.py
@@ -59,7 +65,7 @@ jobs:
           exit 1
       - name: Upload private QA artifacts
         uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: private-editorial-preview
           path: build/
