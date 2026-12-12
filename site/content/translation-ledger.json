@@ -220,11 +220,40 @@
         "Pages 68–70 depict steps 9–11 of the implementation loop: agent evaluation, quality-gate enforcement, and tests before or alongside changes.",
         "Software tests and agent evaluations are complementary: one validates software properties, the other evaluates agent behavior."
       ]
+    },
+    {
+      "chapter_id": "chapter-09-agentic-cicd-observability-autonomy-multiagent-durability",
+      "source_pdf_pages": [
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "printed_pages": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Translation covers source lessons 12–16.",
+        "Agentic CI/CD is described as adaptive agents around a deterministic pipeline, not a replacement for CI/CD.",
+        "Task Trace is explicitly a didactic end-to-end correlation model, not an OpenTelemetry standard.",
+        "Decision Boundary and Autonomy Budget are guide-specific design terms, not universal standards.",
+        "Exactly-once external effects are rare; the source recommends idempotent effects and reconciliation."
+      ]
     }
   ],
   "notes": [
     "The PT-BR/EN interface is not itself a translation of the canonical handbook.",
-    "Eight chapter-level bilingual translation drafts have been prepared from the source PDF; all remain pending independent technical and editorial review.",
+    "Nine chapter-level bilingual translation drafts have been prepared from the source PDF; all remain pending independent technical and editorial review.",
     "The source PDF and master document remain unchanged.",
     "A second bilingual draft now covers software tests and agent evals, quality gates and policy enforcement, and agent security boundaries. It remains pending independent review.",
     "A third bilingual draft covers the agentic engineering operating model across PDF pages 37-48. Independent technical and editorial review remain pending.",
@@ -232,6 +261,7 @@
     "A fifth bilingual draft covers source lessons 19–21 and the DORA/SPACE/DevEx visual companion (PDF pages 54–57). Technical and editorial review remain pending.",
     "A sixth bilingual draft covers agent economics, operating-model responsibilities, and reference architecture/maturity (PDF pages 58–61). Technical and editorial review remain pending.",
     "A seventh bilingual draft covers Knowledge Architecture/RAG, agent identity/delegation, LLMOps/FinOps, and Production Lab/capstone (PDF pages 62–66).",
-    "An eighth bilingual draft covers a vendor-neutral end-to-end example, software tests vs. agent evaluations, independent quality gates, and least-privilege sandboxing (PDF pages 67–70)."
+    "An eighth bilingual draft covers a vendor-neutral end-to-end example, software tests vs. agent evaluations, independent quality gates, and least-privilege sandboxing (PDF pages 67–70).",
+    "A ninth bilingual draft covers agentic CI/CD, agent-native observability/Task Trace, human oversight, multi-agent coordination, and durable execution/state/memory (PDF pages 71–75)."
   ]
 }
