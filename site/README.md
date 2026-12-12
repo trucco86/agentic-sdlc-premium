@@ -2,7 +2,9 @@
 
 ## Estado atual
 
-Este diretório contém um protótipo privado. A interface de demonstração oferece alternância PT-BR/EN, mas isso **não significa que a apostila V0.6 esteja traduzida**. O PDF canônico continua sendo a referência da migração.
+Este diretório contém um protótipo de aprendizagem com alternância de interface PT-BR/EN e **12 capítulos em rascunho bilíngue**. Isso não significa que a apostila V0.6 de 323 páginas esteja traduzida integralmente.
+
+Os capítulos estão em `draft_translation`, com revisão técnica e editorial independentes pendentes. O glossário contém 32 entradas em estado de rascunho. Nenhum conteúdo está aprovado ou incorporado.
 
 ## Testar localmente
 
@@ -12,32 +14,58 @@ python -m http.server 8000 --directory site
 
 Abra http://localhost:8000.
 
-## Direção de arquitetura
+## Arquitetura
 
 1. **Shell de navegação:** cabeçalho, seletor de idioma, navegação por capítulos, estado editorial e acessibilidade.
-2. **Conteúdo versionado:** capítulos fora do HTML, com IDs estáveis, metadados de origem e referências às páginas do PDF.
-3. **Paridade linguística:** cada capítulo terá versão PT-BR e EN vinculadas ao mesmo ID. A ausência de tradução deve ser explícita, nunca preenchida por conteúdo inventado.
-4. **Glossário controlado:** `content/glossary.json` registra termos PT-BR/EN, definições e regras de uso para manter consistência entre capítulos.
+2. **Conteúdo versionado:** capítulos fora do HTML, com IDs estáveis, metadados de origem e páginas correspondentes do PDF.
+3. **Paridade linguística:** versões PT-BR e EN vinculadas ao mesmo ID. Ausência de tradução deve ser explícita, nunca preenchida com conteúdo inventado.
+4. **Glossário controlado:** `content/glossary.json` registra termos PT-BR/EN, definições e regras de uso.
 5. **Rastreabilidade:** `content/translation-ledger.json` registra escopo, status, origem e revisões.
 6. **Qualidade:** testes de links/IDs, cobertura por idioma, acessibilidade, responsividade e comparação semântica com a fonte.
 
-## Regras de tradução
+## Cobertura atual dos rascunhos
+
+| Capítulo | Páginas PDF | Tema |
+|---|---:|---|
+| 1 | 10–12 | AI-assisted to agentic SDLC |
+| 2 | 28–30 | Verification and security controls |
+| 3 | 37–48 | Agentic engineering operating model |
+| 4 | 49 | Agent Platform and control plane |
+| 5 | 54–57 | Security, rollout and engineering metrics |
+| 6 | 58–61 | Economics, operating model and reference architecture |
+| 7 | 62–66 | Knowledge, identity, FinOps and Production Lab |
+| 8 | 67–70 | End-to-end example and agent validation |
+| 9 | 71–75 | Agentic CI/CD, observability and durable execution |
+| 10 | 86–89 | Requirements and Context Engineering |
+| 11 | 97–99 | Agent evals, quality gates and agent security |
+| 12 | 105–107 | Distributed reliability, platform and governance |
+
+Os intervalos acima são o escopo dos rascunhos, não uma afirmação de cobertura contínua ou integral do PDF. Há sobreposições e lacunas editoriais registradas no ledger.
+
+## Inventário e pendências da fonte
+
+- O inventário dos 54 bookmarks está em `../editorial/source-structure-inventory.json`. O destino da Parte VII continua sem confirmação visual; outros destinos também exigem revisão.
+- A reconciliação provisória do sumário está em `../editorial/toc-reconciliation-draft.json`. A diferença entre 35 títulos candidatos e 33 itens declarados, além da hierarquia inicial, permanece sem resolução.
+- O ledger registra duplicações e sobreposições entre capítulos. Elas precisam de deduplicação editorial, sem apagar diferenças de contexto da fonte.
+- Os 14 pontos de baixa ocupação da revisão editorial do PDF ainda exigem inspeção humana.
+
+## Regras de tradução e revisão
 
 - Traduzir a partir do conteúdo canônico e preservar exemplos, diagramas, ressalvas e referências.
 - Manter nomes de protocolos, APIs, comandos e identificadores de código quando a tradução os tornar ambíguos.
 - Não declarar capítulo como traduzido sem revisão técnica e editorial independentes.
+- Registrar fatos, interpretações e hipóteses separadamente; referências primárias devem sustentar alegações técnicas.
 - Não substituir o PDF, documento mestre ou fonte original nesta etapa.
 
-## Próxima sequência
+## Próximas prioridades
 
-1. **Inventário inicial dos 54 bookmarks criado** em `../editorial/source-structure-inventory.json`. A extração identificou sete destinos na página 1. A inspeção visual confirmou que a capa está correta, corrigiu cinco destinos de aulas (67, 68, 75, 76 e 77) no inventário e deixou apenas o destino da Parte VII pendente. O PDF original não foi alterado.
-2. **Reconciliação provisória do sumário criada** em `../editorial/toc-reconciliation-draft.json`. A extração identificou 35 títulos candidatos, enquanto o sumário declara 33 itens numerados. A hierarquia dos quatro primeiros itens e a diferença de contagem seguem sem resolução; os intervalos são provisórios e exigem revisão visual.
-3. **Glossário inicial criado:** `content/glossary.json` reúne 32 entradas PT-BR/EN, definições e orientações de uso. O conteúdo segue como draft e precisa de revisão técnica/editorial.
-4. **Rascunhos produzidos:** capítulo 1 (páginas 10–12), capítulo 2 (páginas 28–30), capítulo 3 (páginas 37–48) e capítulo 4 (página 49) e capítulo 5 (páginas 54–57) e capítulo 6 (páginas 58–61) e capítulo 7 (páginas 62–66) e capítulo 8 (páginas 67–70) e capítulo 9 (páginas 71–75), todos com conteúdo PT-BR/EN versionado e proveniência registrada.
-5. O capítulo 3 cobre AGENTS.md, Harness Engineering, Skills, Tools, MCP/A2A, observabilidade, auditabilidade, supervisão humana, multi-agent, estado durável e reliability patterns. O capítulo 4 cobre Agent Platform, control plane, execution plane e capacidades compartilhadas. O capítulo 5 cobre segurança e governança em escala, rollout progressivo, maturidade de autonomia e métricas DORA, SPACE, DevEx e diagnósticos agentic, sem confundir estes últimos com métricas ou standards universais. O capítulo 6 cobre economia de agentes, operating model e accountability, arquitetura de referência e maturidade, deixando explícito que a expressão de capacidade efetiva é um modelo mental e que a arquitetura não é um blueprint obrigatório. O capítulo 7 cobre Knowledge Architecture/RAG e permission-aware retrieval, identidade e autorização de agentes, LLMOps/FinOps e unit economics, além de um Production Lab com capstone e rollout em cinco passos. O capítulo 8 apresenta um exemplo end-to-end agnóstico e diferencia software tests de agent evals, feedback de quality gates e sandbox de approval, com least privilege e validação independente. O capítulo 9 cobre Agentic CI/CD ao redor de pipeline determinística, Task Trace como modelo didático (não standard OpenTelemetry), HITL/HOTL/Human-in-Command, coordenação multi-agent e durable execution com state, memory e efeitos idempotentes.
-6. Revisar tecnicamente e editorialmente os nove capítulos; somente depois marcar traduções como aprovadas.
-7. Medir cobertura e qualidade antes de escalar a tradução para os demais capítulos.
+1. Resolver os destinos de bookmarks e a reconciliação do sumário.
+2. Revisar tecnicamente e editorialmente os 12 capítulos piloto, começando pelos riscos de precisão e sobreposição.
+3. Validar afirmações dependentes de versão e atualizar referências primárias.
+4. Executar QA visual desktop/mobile e corrigir acessibilidade e navegação.
+5. Medir cobertura real por página, seção, diagrama e referência antes de escalar a tradução.
+6. Expandir a tradução somente após a qualidade do piloto ser demonstrada.
 
-## Publicação
+## Publicação e privacidade
 
-O site permanece privado e com `noindex,nofollow`. Não habilitar GitHub Pages, domínio, analytics, deploy ou publicação externa sem aprovação humana explícita.
+Não habilitar GitHub Pages, domínio, analytics, deploy ou publicação externa sem aprovação humana explícita. A PR registra um bloqueio de privacidade: o repositório está público e contém o PDF canônico, apesar da decisão anterior de torná-lo privado. Não foi feita alteração de visibilidade nesta execução.
