@@ -69,7 +69,7 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(ledger["status"], "pilot_in_progress")
         self.assertEqual(ledger["source_content_language"], "pt-BR")
         self.assertEqual(ledger["target_content_language"], "en")
-        self.assertEqual(len(ledger["chapters"]), 3)
+        self.assertEqual(len(ledger["chapters"]), 4)
         self.assertEqual(ledger["chapters"][0]["status"], "draft_translation")
         self.assertFalse(ledger["chapters"][0]["approved"])
 
@@ -125,6 +125,22 @@ class PrototypeTests(unittest.TestCase):
             self.assertIn("pt-BR", section["title"])
             self.assertIn("en", section["title"])
             self.assertEqual(len(section["paragraphs"]["pt-BR"]), len(section["paragraphs"]["en"]))
+
+
+    def test_fourth_bilingual_chapter_is_versioned_and_unapproved(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-04-agent-platform-control-plane.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        self.assertEqual(chapter["source"]["pdf_pages"], [49])
+        self.assertEqual(chapter["source"]["printed_pages"], [44])
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+        self.assertEqual(len(chapter["sections"]), 1)
+        section = chapter["sections"][0]
+        self.assertEqual(len(section["paragraphs"]["pt-BR"]), len(section["paragraphs"]["en"]))
+        self.assertIn("not mandatory", " ".join(section["paragraphs"]["en"]).lower())
+        self.assertIn("chapter-04-agent-platform-control-plane", self.content)
+        self.assertIn('href="#chapter-04"', self.content)
 
 
     def test_controlled_glossary_has_bilingual_terms_and_usage_rules(self):
