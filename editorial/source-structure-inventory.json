@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "source": {
+    "filename": "Agentic_SDLC_V06_REVISAO_DIDATICA_3_PAGINAS_NAO_PUBLICAR.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": 323,
+    "bookmark_count": 54
+  },
+  "status": "structural_inventory_draft",
+  "extraction": {
+    "method": "PyMuPDF Document.get_toc()",
+    "validated_native_bookmark_count": 54
+  },
+  "notes": [
+    "Inventário extraído dos bookmarks nativos do PDF. Páginas são destinos 1-based reportados pelo outline.",
+    "Cinco bookmarks de nível 2 apontam para a página 1: aulas 67, 68, 75, 76 e 77. Esses destinos parecem inválidos e precisam de correção na fonte PDF após inspeção visual.",
+    "O primeiro bookmark, Parte VII, também aponta para a página 1; isso pode ser erro de destino ou ordem incorreta do outline e exige confirmação.",
+    "Este inventário não mapeia ainda os 33 itens do sumário textual nem define intervalos completos de capítulos.",
+    "Nenhum bookmark foi corrigido no PDF original. Este arquivo é evidência de diagnóstico, não autorização para alterar a fonte. "
+  ],
+  "bookmarks": [
+    {
+      "index": 1,
+      "level": 1,
+      "pdf_page": 1,
+      "title": "Parte VII · Integração, métricas e governança",
+      "destination_status": "needs_manual_destination_validation"
+    },
+    {
+      "index": 2,
+      "level": 1,
+      "pdf_page": 1,
+      "title": "Capa e mapa mental",
+      "destination_status": "needs_manual_destination_validation"
+    },
+    {
+      "index": 3,
+      "level": 1,
+      "pdf_page": 3,
+      "title": "Sobre o autor",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 4,
+      "level": 1,
+      "pdf_page": 4,
+      "title": "Índice navegável",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 5,
+      "level": 1,
+      "pdf_page": 6,
+      "title": "Fundamentos e introdução",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 6,
+      "level": 1,
+      "pdf_page": 6,
+      "title": "Parte I · Fundamentos, agentes e harness",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 7,
+      "level": 1,
+      "pdf_page": 16,
+      "title": "Laboratório visual · MCP, harness e orquestração",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 8,
+      "level": 1,
+      "pdf_page": 31,
+      "title": "Parte II · Execução, identidade e segurança",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 9,
+      "level": 1,
+      "pdf_page": 50,
+      "title": "V0.6 | Laboratório visual de QA agêntico",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 10,
+      "level": 1,
+      "pdf_page": 54,
+      "title": "Parte III · Verificação, testes e evidência",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 11,
+      "level": 1,
+      "pdf_page": 79,
+      "title": "Parte IV · Contexto, estado e resiliência",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 12,
+      "level": 1,
+      "pdf_page": 106,
+      "title": "Parte V · Plataforma, orquestração e escala",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 13,
+      "level": 1,
+      "pdf_page": 135,
+      "title": "Parte VI · Produção, delivery e evolução",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 14,
+      "level": 1,
+      "pdf_page": 205,
+      "title": "Parte VIII · Engenharia avançada e laboratórios",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 15,
+      "level": 1,
+      "pdf_page": 205,
+      "title": "Aula 63 · Performance Engineering",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 16,
+      "level": 2,
+      "pdf_page": 214,
+      "title": "Aula 63 | Laboratorio visual de performance",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 17,
+      "level": 1,
+      "pdf_page": 216,
+      "title": "Aula 64 · Service Virtualization",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 18,
+      "level": 1,
+      "pdf_page": 219,
+      "title": "Aula 64 | Laboratorio visual de Service Virtualization",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 19,
+      "level": 1,
+      "pdf_page": 221,
+      "title": "Aula 65 · Model Checking",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 20,
+      "level": 1,
+      "pdf_page": 229,
+      "title": "Aula 65 | Laboratorio visual de Model Checking",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 21,
+      "level": 1,
+      "pdf_page": 231,
+      "title": "Aula 66 · Replay determinístico",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 22,
+      "level": 2,
+      "pdf_page": 239,
+      "title": "Aula 66 | Laboratório visual aplicado",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 23,
+      "level": 1,
+      "pdf_page": 240,
+      "title": "Aula 67 · Contratos de execução",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 24,
+      "level": 2,
+      "pdf_page": 1,
+      "title": "Aula 67 | Evidence Freshness e TOCTOU",
+      "destination_status": "needs_manual_destination_validation"
+    },
+    {
+      "index": 25,
+      "level": 1,
+      "pdf_page": 248,
+      "title": "Aula 68 · Engenharia avançada",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 26,
+      "level": 2,
+      "pdf_page": 1,
+      "title": "Aula 68 | Combinatorial Interaction Testing",
+      "destination_status": "needs_manual_destination_validation"
+    },
+    {
+      "index": 27,
+      "level": 1,
+      "pdf_page": 256,
+      "title": "Aula 69 · Continuous Control Assurance",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 28,
+      "level": 2,
+      "pdf_page": 262,
+      "title": "Aula 69 | Laboratório visual aplicado",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 29,
+      "level": 1,
+      "pdf_page": 263,
+      "title": "Aula 70 · Differential Testing",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 30,
+      "level": 2,
+      "pdf_page": 267,
+      "title": "Aula 70 | Laboratório visual aplicado",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 31,
+      "level": 1,
+      "pdf_page": 268,
+      "title": "Aula 71 · Mutation Testing",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 32,
+      "level": 2,
+      "pdf_page": 275,
+      "title": "Aula 71 | Laboratório visual aplicado",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 33,
+      "level": 1,
+      "pdf_page": 276,
+      "title": "Aula 72 · Budget as Code",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 34,
+      "level": 2,
+      "pdf_page": 283,
+      "title": "Aula 72 | Laboratório visual aplicado",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 35,
+      "level": 1,
+      "pdf_page": 284,
+      "title": "FinOps, governança e model routing",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 36,
+      "level": 1,
+      "pdf_page": 288,
+      "title": "Aula 73 · Selective Verification",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 37,
+      "level": 2,
+      "pdf_page": 292,
+      "title": "Aula 73 | Laboratório visual aplicado",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 38,
+      "level": 1,
+      "pdf_page": 293,
+      "title": "Aula 74 · Release Integrity Contracts",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 39,
+      "level": 2,
+      "pdf_page": 298,
+      "title": "Aula 74 | Laboratório visual aplicado",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 40,
+      "level": 1,
+      "pdf_page": 299,
+      "title": "Aulas 75–77 · Caderno de integração",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 41,
+      "level": 1,
+      "pdf_page": 300,
+      "title": "Aula 75",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 42,
+      "level": 2,
+      "pdf_page": 1,
+      "title": "Aula 75 | Evidence Freshness & Approval Invalidation",
+      "destination_status": "needs_manual_destination_validation"
+    },
+    {
+      "index": 43,
+      "level": 1,
+      "pdf_page": 305,
+      "title": "Aula 76",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 44,
+      "level": 2,
+      "pdf_page": 1,
+      "title": "Aula 76 | Consumer-Driven Contract Testing",
+      "destination_status": "needs_manual_destination_validation"
+    },
+    {
+      "index": 45,
+      "level": 1,
+      "pdf_page": 310,
+      "title": "Aula 77",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 46,
+      "level": 2,
+      "pdf_page": 1,
+      "title": "Aula 77 | Supply Chain Risk Gates",
+      "destination_status": "needs_manual_destination_validation"
+    },
+    {
+      "index": 47,
+      "level": 1,
+      "pdf_page": 314,
+      "title": "V0.6 | Caderno visual: HLD, Java e QA",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 48,
+      "level": 1,
+      "pdf_page": 317,
+      "title": "V0.6 | Atlas visual: HLD e código Java",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 49,
+      "level": 2,
+      "pdf_page": 317,
+      "title": "HLD de agentes e QA",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 50,
+      "level": 2,
+      "pdf_page": 318,
+      "title": "Sequência de pagamento",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 51,
+      "level": 2,
+      "pdf_page": 319,
+      "title": "Contrato Java e testes",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 52,
+      "level": 2,
+      "pdf_page": 320,
+      "title": "Release Decision Graph",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 53,
+      "level": 1,
+      "pdf_page": 321,
+      "title": "V0.6 | Laboratorio de orquestracao e evidencias",
+      "destination_status": "needs_visual_confirmation"
+    },
+    {
+      "index": 54,
+      "level": 1,
+      "pdf_page": 323,
+      "title": "Resumo rápido final",
+      "destination_status": "needs_visual_confirmation"
+    }
+  ]
+}
