@@ -1,0 +1,198 @@
+{
+  "id": "chapter-03-agentic-engineering-operating-model",
+  "title": {
+    "pt-BR": "Modelo operacional de engenharia agentic",
+    "en": "Agentic Engineering Operating Model"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48
+    ],
+    "printed_pages": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "The source presents AGENTS.md as an emerging convention, not a formal universal standard.",
+    "Harness Engineering is described as an operational discipline, not a formal standard.",
+    "The source distinguishes Skills, Tools, MCP, A2A, internal orchestration, observability, audit, and evals.",
+    "Task Trace, Decision Boundary, and Autonomy Budget are instructional terms in the source, not universal standards.",
+    "The source's diagrams contain extraction/layout defects; the translation normalizes their intended relationships without changing the underlying concepts."
+  ],
+  "sections": [
+    {
+      "id": "persistent-instructions-and-harness",
+      "title": {
+        "pt-BR": "Instruções persistentes e Harness Engineering",
+        "en": "Persistent Instructions and Harness Engineering"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Chats são efêmeros, mas regras estáveis de engenharia não podem depender da memória de quem abriu a sessão. Coding agents precisam encontrar, em um ponto versionado, como navegar, buildar, testar, quais limites respeitar e onde consultar a documentação.",
+          "AGENTS.md é uma convenção emergente para esse papel. O valor não está no nome do arquivo, mas em transformar conhecimento operacional estável em um artefato versionado e descobrível. Trate-o como mapa, não como manual enciclopédico: propósito do repositório, comandos canônicos, Definition of Done, regras de segurança e links para arquitetura, specs e ADRs.",
+          "Instrução não é enforcement. Escrever 'não acesse produção' em Markdown orienta o agente, mas remover credenciais de produção, restringir rede e aplicar permissões é o que impõe o limite tecnicamente. Instruções também precisam de ownership e revisão para evitar instruction drift.",
+          "Harness Engineering é o desenho do ambiente que transforma a capacidade do modelo em trabalho de engenharia controlado. Combina contexto, capabilities, boundaries, feedback, validação, policy e telemetria. Prompt diz o que esperamos; harness cria condições para executar, observar, corrigir e provar o resultado.",
+          "Duas camadas se complementam: o codebase harness reúne instruções, documentação, specs, scripts, testes, linters, build e CI versionados no repositório. O runtime harness controla sandbox, tools, identidade, credenciais, estado, approvals, budgets, network policy, telemetria e execução.",
+          "Ao diagnosticar uma falha, pergunte se faltou inteligência ao agente ou capacidade ao ambiente: arquitetura descobrível, ferramenta adequada, sistema executável, erro observável, teste representativo e critério claro de parada."
+        ],
+        "en": [
+          "Chats are ephemeral, but stable engineering rules cannot depend on the memory of whoever opened the session. Coding agents need a versioned place that explains how to navigate, build, test, which boundaries to respect, and where to find documentation.",
+          "AGENTS.md is an emerging convention for this purpose. Its value is not the filename, but turning stable operational knowledge into a discoverable, versioned artifact. Treat it as a map, not an encyclopedia: repository purpose, canonical commands, Definition of Done, security rules, and links to architecture, specs, and ADRs.",
+          "Instructions are not enforcement. Writing 'do not access production' in Markdown guides the agent, but removing production credentials, restricting network access, and enforcing permissions are what technically impose the boundary. Instructions also need ownership and review to prevent instruction drift.",
+          "Harness Engineering is the design of the environment that turns model capability into controlled engineering work. It combines context, capabilities, boundaries, feedback, validation, policy, and telemetry. A prompt states what we expect; a harness creates the conditions to execute, observe, correct, and prove the result.",
+          "Two layers complement each other: the codebase harness contains repository-versioned instructions, documentation, specs, scripts, tests, linters, build tooling, and CI. The runtime harness controls sandboxing, tools, identity, credentials, state, approvals, budgets, network policy, telemetry, and execution.",
+          "When diagnosing a failure, ask whether the agent lacked intelligence or the environment lacked a capability: discoverable architecture, a suitable tool, an executable system, observable errors, representative tests, or a clear stopping criterion."
+        ]
+      },
+      "summary": {
+        "pt-BR": "AGENTS.md é um mapa operacional, não uma enciclopédia. Harness vai além de prompt: conecta contexto, capacidades, limites, feedback, validação e telemetria. Instructions tell; mechanisms enforce.",
+        "en": "AGENTS.md is an operational map, not an encyclopedia. A harness goes beyond prompting: it connects context, capabilities, boundaries, feedback, validation, and telemetry. Instructions tell; mechanisms enforce."
+      }
+    },
+    {
+      "id": "skills-tools-mcp-a2a",
+      "title": {
+        "pt-BR": "Skills, Tools, MCP e A2A",
+        "en": "Skills, Tools, MCP, and A2A"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Uma Skill encapsula um procedimento ou conhecimento reutilizável que o agente pode descobrir e carregar quando necessário. Uma Tool é uma capacidade de ação, como executar testes, consultar logs, abrir uma PR ou chamar uma API. Skill ensina como realizar uma classe de tarefa; Tool executa uma operação.",
+          "Uma Skill deve ter fronteira clara, metadata curta, workflow acionável, exemplos, edge cases e critérios de saída. Scripts, referências e assets podem ser carregados sob demanda. Isso aplica progressive disclosure e evita despejar uma biblioteca inteira de procedimentos em todo prompt.",
+          "AGENTS.md orienta o comportamento geral do repositório; Skills encapsulam procedimentos reutilizáveis; specs descrevem uma mudança ou requisito; documentação de domínio preserva a fonte de verdade; gates executáveis impõem regras críticas. Não transforme toda regra em uma Skill.",
+          "MCP, ou Model Context Protocol, padroniza a conexão entre aplicações de IA e capabilities/contexto, incluindo tools e resources. A2A, ou Agent2Agent, trata da comunicação e colaboração entre sistemas de agentes independentes, com descoberta de capabilities, tasks e troca de artifacts.",
+          "MCP e A2A são complementares, não concorrentes: MCP atua principalmente no eixo agente-ferramenta/dados; A2A no eixo agente-agente entre sistemas independentes. Dentro de um único runtime ou orchestrator, chamadas internas tipadas podem ser mais simples do que introduzir um protocolo de interoperabilidade.",
+          "Prefira tools pequenas, tipadas e purpose-built a shell irrestrito. Separe operações de leitura, escrita e alto impacto; valide schemas e autorização fora do modelo; instrumente latência, falhas, negações e custo por tool. Mais tools ampliam o action space e também a attack surface."
+        ],
+        "en": [
+          "A Skill packages reusable knowledge or a procedure that an agent can discover and load when needed. A Tool is an action capability, such as running tests, querying logs, opening a pull request, or calling an API. A Skill teaches how to perform a class of task; a Tool performs an operation.",
+          "A Skill should have a clear boundary, concise metadata, an actionable workflow, examples, edge cases, and exit criteria. Scripts, references, and assets can be loaded on demand. This applies progressive disclosure and avoids injecting an entire procedure library into every prompt.",
+          "AGENTS.md guides general repository behavior; Skills package reusable procedures; specs describe a change or requirement; domain documentation preserves the source of truth; executable gates enforce critical rules. Do not turn every rule into a Skill.",
+          "MCP, or Model Context Protocol, standardizes connections between AI applications and capabilities/context, including tools and resources. A2A, or Agent2Agent, addresses communication and collaboration between independent agent systems, including capability discovery, tasks, and artifact exchange.",
+          "MCP and A2A are complementary, not competing: MCP primarily operates on the agent-to-tool/data axis; A2A operates on the agent-to-agent axis between independent systems. Within a single runtime or orchestrator, typed internal calls may be simpler than introducing an interoperability protocol.",
+          "Prefer small, typed, purpose-built tools over unrestricted shell access. Separate read, write, and high-impact operations; validate schemas and authorization outside the model; instrument latency, failures, denials, and cost per tool. More tools expand the action space and the attack surface."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Skill é procedimento reutilizável; Tool é ação; MCP conecta agentes a tools/resources; A2A conecta sistemas de agentes independentes. Escolha protocolos pela fronteira arquitetural real.",
+        "en": "A Skill is a reusable procedure; a Tool is an action; MCP connects agents to tools/resources; A2A connects independent agent systems. Choose protocols based on real architectural boundaries."
+      }
+    },
+    {
+      "id": "observability-and-audit",
+      "title": {
+        "pt-BR": "Observabilidade e auditabilidade",
+        "en": "Observability and Auditability"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Logs de infraestrutura continuam necessários, mas não explicam sozinhos a intenção, a trajetória do agente, as chamadas de ferramentas e as decisões de autorização. Sistemas agentic precisam correlacionar a execução do agente com artefatos de engenharia e outcomes.",
+          "Uma visão operacional pode combinar quatro planos: execução do agente (run, step, tool call, retry, handoff, approval e stop reason); modelo (versão, latência, tokens e finish reason); engenharia (commit, PR, build, teste, gate, artifact e deploy); e resultado (erros, SLO, retrabalho, lead time e métricas de negócio/produto).",
+          "Task Trace é um nome didático para uma cadeia de correlação: intent/task → agent run → tool calls → PR → CI → deploy → production outcome. Não é um padrão OpenTelemetry. A implementação pode usar trace IDs, span IDs e atributos internos.",
+          "Observability e audit não são sinônimos. Observability ajuda a explicar comportamento e estado. Audit trail registra identidade, ação, recurso, decisão de policy e resultado para investigação e compliance. Evals acrescentam avaliação sistemática do comportamento.",
+          "Correlacione uma tarefa a seus runs, chamadas, PR, pipeline, deploy e métrica de resultado. Evite registrar indiscriminadamente prompts e contexto sensível: telemetria precisa equilibrar diagnóstico, privacidade, retenção e controle de acesso."
+        ],
+        "en": [
+          "Infrastructure logs remain necessary, but they do not explain an agent's intent, trajectory, tool calls, and authorization decisions on their own. Agentic systems need to correlate agent execution with engineering artifacts and outcomes.",
+          "An operational view can combine four planes: agent execution (run, step, tool call, retry, handoff, approval, and stop reason); model (version, latency, tokens, and finish reason); engineering (commit, PR, build, test, gate, artifact, and deployment); and outcome (errors, SLOs, rework, lead time, and business/product metrics).",
+          "Task Trace is an instructional name for a correlation chain: intent/task → agent run → tool calls → PR → CI → deployment → production outcome. It is not an OpenTelemetry standard. An implementation may use trace IDs, span IDs, and internal attributes.",
+          "Observability and audit are not synonyms. Observability helps explain behavior and state. An audit trail records identity, action, resource, policy decision, and outcome for investigation and compliance. Evals add systematic behavior assessment.",
+          "Correlate a task with its runs, calls, PR, pipeline, deployment, and outcome metric. Avoid indiscriminately recording prompts and sensitive context: telemetry must balance diagnostics, privacy, retention, and access control."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Correlacione intent, agente, artefatos de engenharia e outcome. Observability explica; audit registra evidência; evals avaliam comportamento. Proteja contexto sensível.",
+        "en": "Correlate intent, agent, engineering artifacts, and outcomes. Observability explains; audit records evidence; evals assess behavior. Protect sensitive context."
+      }
+    },
+    {
+      "id": "human-oversight-and-autonomy",
+      "title": {
+        "pt-BR": "Supervisão humana e autonomia baseada em risco",
+        "en": "Human Oversight and Risk-Based Autonomy"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Autonomia não é um interruptor on/off nem deve ser atribuída apenas à capacidade do modelo. Ela depende de escopo, permissões, reversibilidade, validação, observabilidade e capacidade de recuperação.",
+          "Human-in-the-Loop (HITL) coloca a pessoa no caminho crítico de uma decisão ou ação. Human-on-the-Loop (HOTL) descreve supervisão de um sistema que opera autonomamente dentro de limites e escala exceções. Human-in-Command enfatiza que pessoas e organização mantêm objetivos, políticas, accountability e poder de interrupção.",
+          "Decision Boundary é o ponto em que uma ação deixa de ser automática e passa a exigir policy, aprovação ou escalonamento. Autonomy Budget representa limites explícitos de tempo, custo, retries, tools, ambientes, classe de dados e blast radius. São conceitos didáticos, não padrões universais.",
+          "A aprovação deve ser proporcional ao risco. Exigir aprovação para toda ação de baixo impacto gera approval fatigue. Uma arquitetura mais robusta combina allow/deny técnico, sandbox, least privilege e escalonamento para exceções e ações de alto impacto.",
+          "Exemplo: um coding agent pode editar uma branch, executar testes e abrir uma PR automaticamente, mas não pode ler secrets de produção. Uma alteração destrutiva de schema exige processo humano explícito."
+        ],
+        "en": [
+          "Autonomy is not an on/off switch and should not be assigned based solely on model capability. It depends on scope, permissions, reversibility, validation, observability, and recovery capability.",
+          "Human-in-the-Loop (HITL) places a person in the critical path of a decision or action. Human-on-the-Loop (HOTL) describes supervision of a system that operates autonomously within boundaries and escalates exceptions. Human-in-Command emphasizes that people and the organization retain objectives, policies, accountability, and the power to stop the system.",
+          "A Decision Boundary is the point where an action stops being automatic and requires policy enforcement, approval, or escalation. An Autonomy Budget represents explicit limits on time, cost, retries, tools, environments, data classes, and blast radius. These are instructional concepts, not universal standards.",
+          "Approval should be proportionate to risk. Requiring approval for every low-impact action creates approval fatigue. A stronger architecture combines technical allow/deny controls, sandboxing, least privilege, and escalation for exceptions and high-impact actions.",
+          "Example: a coding agent may edit a branch, run tests, and open a pull request automatically, but it cannot read production secrets. A destructive schema change requires an explicit human process."
+        ]
+      },
+      "summary": {
+        "pt-BR": "A meta não é autonomia máxima, mas autonomia segura e útil. Automatize o repetível; escale julgamento e alto impacto. Aumente autonomia com evidência, reversibilidade e controles.",
+        "en": "The goal is not maximum autonomy, but safe and useful autonomy. Automate repeatable work; escalate judgment and high impact. Increase autonomy through evidence, reversibility, and controls."
+      }
+    },
+    {
+      "id": "multi-agent-state-and-reliability",
+      "title": {
+        "pt-BR": "Multi-agent, estado durável e confiabilidade",
+        "en": "Multi-Agent Systems, Durable State, and Reliability"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Multi-agent decompõe o trabalho entre agentes ou contextos especializados. Pode aumentar paralelismo e reduzir context overload, mas também introduz custo de coordenação, inconsistência de estado, conflitos e maior superfície de segurança.",
+          "Padrões comuns incluem supervisor/orchestrator, pipeline sequencial, workers paralelos e handoff de contexto/ownership. Paralelize tarefas independentes; serialize dependências e ações de risco. Mais agentes não significam automaticamente mais throughput: se review, CI, merge ou integração forem gargalos, o paralelismo apenas desloca a fila.",
+          "Execuções longas precisam sobreviver a timeout, eviction, falha de container e troca de worker. O progresso lógico deve ser externalizado por meio de estado persistente e checkpoints, para permitir snapshot e rehydration em outro ambiente de execução. Compute efêmero não pode ser a única cópia do progresso.",
+          "State não é Memory. State é o que uma execução precisa para continuar corretamente. Memory é informação preservada para apoiar decisões futuras, possivelmente entre runs. Memory exige isolamento, expiração, redaction e regras de confiança para reduzir poisoning e vazamento.",
+          "Exactly-once é difícil quando uma falha ocorre depois de um efeito externo, mas antes de registrar a conclusão. Prefira efeitos idempotentes, operation IDs e idempotency keys para consultar, repetir com segurança ou reconciliar a operação sem duplicar o efeito.",
+          "Falhas de rede, APIs, model providers, filas, repositórios e CI exigem timeout, retry limitado, exponential backoff e jitter. Não repita erros permanentes. Retry é carga adicional e pode amplificar overload; use retry budgets, rate limiting, bounded queues, admission control, load shedding e graceful degradation quando aplicável.",
+          "Exemplo: um worker envia um lembrete e cai antes de marcar a etapa como concluída. Ao reidratar, o sistema consulta o operation ID ou a idempotency key antes de repetir. Se o provider estiver degradado, o retry budget e o backoff impedem uma tempestade de tentativas."
+        ],
+        "en": [
+          "Multi-agent systems decompose work across specialized agents or contexts. They can increase parallelism and reduce context overload, but they also introduce coordination overhead, inconsistent state, conflicts, and a larger security surface.",
+          "Common patterns include a supervisor/orchestrator, a sequential pipeline, parallel workers, and context/ownership handoffs. Parallelize independent tasks; serialize dependencies and risky actions. More agents do not automatically mean more throughput: if review, CI, merge, or integration are bottlenecks, parallelism merely moves the queue.",
+          "Long-running executions must survive timeouts, eviction, container failures, and worker changes. Logical progress should be externalized through persistent state and checkpoints, enabling snapshots and rehydration in another execution environment. Ephemeral compute cannot be the only copy of progress.",
+          "State is not Memory. State is what an execution needs to continue correctly. Memory is information preserved to support future decisions, potentially across runs. Memory requires isolation, expiration, redaction, and trust rules to reduce poisoning and leakage.",
+          "Exactly-once behavior is difficult when a failure occurs after an external side effect but before completion is recorded. Prefer idempotent effects, operation IDs, and idempotency keys to query, safely retry, or reconcile an operation without duplicating its effect.",
+          "Failures across networks, APIs, model providers, queues, repositories, and CI require timeouts, bounded retries, exponential backoff, and jitter. Do not retry permanent errors. A retry is additional load and can amplify overload; use retry budgets, rate limiting, bounded queues, admission control, load shedding, and graceful degradation where appropriate.",
+          "Example: a worker sends a reminder and crashes before marking the step complete. After rehydration, the system checks the operation ID or idempotency key before retrying. If the provider is degraded, retry budgets and backoff prevent a retry storm."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Paralelize independência, serialize dependência e risco. Externalize state, diferencie-o de memory e projete efeitos idempotentes. Retries precisam de limites para não amplificar falhas.",
+        "en": "Parallelize independence; serialize dependencies and risk. Externalize state, distinguish it from memory, and design idempotent effects. Retries need limits so they do not amplify failures."
+      }
+    }
+  ]
+}

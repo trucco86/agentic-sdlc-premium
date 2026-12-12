@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "translation_scope": "Canonical V0.6 handbook, 323 pages",
+  "source_manifest": "editorial/source_manifest.json",
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "status": "pilot_in_progress",
+  "source_content_language": "pt-BR",
+  "target_content_language": "en",
+  "translation_policy": {
+    "preserve_meaning_and_technical_claims": true,
+    "preserve_code_and_protocol_identifiers": true,
+    "maintain_glossary": true,
+    "require_independent_technical_review": true,
+    "require_independent_editorial_review": true,
+    "publish_only_after_explicit_human_approval": true
+  },
+  "chapters": [
+    {
+      "chapter_id": "chapter-01-ai-assisted-to-agentic-sdlc",
+      "source_pdf_pages": [
+        10,
+        11,
+        12
+      ],
+      "printed_pages": [
+        7,
+        8,
+        9
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "PDF page 11 repeats substantial text from PDF page 10. The pilot preserves the meaning once and records the duplication for independent editorial review; no source PDF content was changed.",
+        "The source heading 'Base técnica e fontes deste capítulo' appears without references in the extracted page range. References must be reconciled against the canonical source before approval."
+      ]
+    },
+    {
+      "chapter_id": "chapter-02-verification-and-security-controls",
+      "source_pdf_pages": [
+        28,
+        29,
+        30
+      ],
+      "printed_pages": [
+        23,
+        24,
+        25
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "The source distinguishes software tests from agent evaluations; the translation preserves that distinction.",
+        "Feedback, quality gates, and policy remain separate control layers.",
+        "The security section treats external content as untrusted and does not present sandboxing as a substitute for approval."
+      ]
+    },
+    {
+      "chapter_id": "chapter-03-agentic-engineering-operating-model",
+      "source_pdf_pages": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "printed_pages": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Covers persistent repository instructions and Harness Engineering; Skills, Tools, MCP and A2A; observability and audit; risk-based human oversight; multi-agent coordination, durable state and reliability patterns.",
+        "Source diagrams contain extraction/layout defects; translation normalizes intended relationships without changing the concepts."
+      ]
+    },
+    {
+      "chapter_id": "chapter-04-agent-platform-control-plane",
+      "source_pdf_pages": [
+        49
+      ],
+      "printed_pages": [
+        44
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Bilingual draft covers the control plane/execution plane distinction and shared agent-platform capabilities.",
+        "The source explicitly frames model gateways, agent registries, and the proposed composition as illustrative patterns rather than mandatory standard components.",
+        "Independent technical and editorial review are pending."
+      ]
+    },
+    {
+      "chapter_id": "chapter-05-security-rollout-and-engineering-metrics",
+      "source_pdf_pages": [
+        54,
+        55,
+        56,
+        57
+      ],
+      "printed_pages": [
+        45,
+        46,
+        47,
+        48
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Translation covers source lessons 19, 20, and 21 plus the visual companion on DORA, SPACE, and DevEx.",
+        "Agentic diagnostics are explicitly not presented as DORA, SPACE, or DevEx metrics or universal standards.",
+        "Progressive autonomy is evidence-gated; a model, prompt, tool, policy, or provider change is treated as a behavioral dependency."
+      ]
+    },
+    {
+      "chapter_id": "chapter-06-economics-operating-model-and-reference-architecture",
+      "source_pdf_pages": [
+        58,
+        59,
+        60,
+        61
+      ],
+      "printed_pages": [
+        48,
+        49,
+        50,
+        51
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Translation covers lessons 22–24 from the canonical PDF.",
+        "The effective-capacity expression is explicitly described by the source as a mental model, not a scientific or financial formula.",
+        "The reference architecture is a capability map, not a mandatory blueprint; maturity levels require evidence and operational controls."
+      ]
+    },
+    {
+      "chapter_id": "chapter-07-knowledge-identity-finops-production-lab",
+      "source_pdf_pages": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "printed_pages": [
+        52,
+        54,
+        56,
+        57
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Translation covers lessons 25–28 and the visual capstone companion from the canonical PDF.",
+        "Permission-aware retrieval must enforce the effective run identity; an index is not an authorization boundary.",
+        "The source's unit-economics formula is an operational measurement model; compare against a baseline and preserve quality.",
+        "The capstone rollout visual is included as a five-step sequence: baseline and hypothesis, controlled canary, metrics verification, expand or rollback, and learning capture."
+      ]
+    },
+    {
+      "chapter_id": "chapter-08-end-to-end-worked-example-agent-validation",
+      "source_pdf_pages": [
+        67,
+        68,
+        69,
+        70
+      ],
+      "printed_pages": [
+        58,
+        59,
+        60,
+        61
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "The source presents lesson 29 as a vendor- and language-neutral worked example using a task-management service.",
+        "Pages 68–70 depict steps 9–11 of the implementation loop: agent evaluation, quality-gate enforcement, and tests before or alongside changes.",
+        "Software tests and agent evaluations are complementary: one validates software properties, the other evaluates agent behavior."
+      ]
+    },
+    {
+      "chapter_id": "chapter-09-agentic-cicd-observability-autonomy-multiagent-durability",
+      "source_pdf_pages": [
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "printed_pages": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Translation covers source lessons 12–16.",
+        "Agentic CI/CD is described as adaptive agents around a deterministic pipeline, not a replacement for CI/CD.",
+        "Task Trace is explicitly a didactic end-to-end correlation model, not an OpenTelemetry standard.",
+        "Decision Boundary and Autonomy Budget are guide-specific design terms, not universal standards.",
+        "Exactly-once external effects are rare; the source recommends idempotent effects and reconciliation."
+      ]
+    }
+  ],
+  "notes": [
+    "The PT-BR/EN interface is not itself a translation of the canonical handbook.",
+    "Nine chapter-level bilingual translation drafts have been prepared from the source PDF; all remain pending independent technical and editorial review.",
+    "The source PDF and master document remain unchanged.",
+    "A second bilingual draft now covers software tests and agent evals, quality gates and policy enforcement, and agent security boundaries. It remains pending independent review.",
+    "A third bilingual draft covers the agentic engineering operating model across PDF pages 37-48. Independent technical and editorial review remain pending.",
+    "A fourth bilingual draft covers Agent Platform and control-plane patterns from canonical PDF page 49. It remains pending independent technical and editorial review.",
+    "A fifth bilingual draft covers source lessons 19–21 and the DORA/SPACE/DevEx visual companion (PDF pages 54–57). Technical and editorial review remain pending.",
+    "A sixth bilingual draft covers agent economics, operating-model responsibilities, and reference architecture/maturity (PDF pages 58–61). Technical and editorial review remain pending.",
+    "A seventh bilingual draft covers Knowledge Architecture/RAG, agent identity/delegation, LLMOps/FinOps, and Production Lab/capstone (PDF pages 62–66).",
+    "An eighth bilingual draft covers a vendor-neutral end-to-end example, software tests vs. agent evaluations, independent quality gates, and least-privilege sandboxing (PDF pages 67–70).",
+    "A ninth bilingual draft covers agentic CI/CD, agent-native observability/Task Trace, human oversight, multi-agent coordination, and durable execution/state/memory (PDF pages 71–75)."
+  ]
+}

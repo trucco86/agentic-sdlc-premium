@@ -1,0 +1,176 @@
+{
+  "id": "chapter-09-agentic-cicd-observability-autonomy-multiagent-durability",
+  "title": {
+    "pt-BR": "Agentic CI/CD, observabilidade, autonomia e execução durável",
+    "en": "Agentic CI/CD, Observability, Autonomy, and Durable Execution"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      71,
+      72,
+      73,
+      74,
+      75
+    ],
+    "printed_pages": [
+      62,
+      63,
+      64,
+      65,
+      66
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "Translation covers source lessons 12–16.",
+    "Agentic CI/CD is described as adaptive agents around a deterministic pipeline, not a replacement for CI/CD.",
+    "Task Trace is explicitly a didactic end-to-end correlation model, not an OpenTelemetry standard.",
+    "Decision Boundary and Autonomy Budget are guide-specific design terms, not universal standards.",
+    "Exactly-once external effects are rare; the source recommends idempotent effects and reconciliation."
+  ],
+  "sections": [
+    {
+      "id": "agentic-cicd-progressive-delivery",
+      "title": {
+        "pt-BR": "Agentic CI/CD e progressive delivery",
+        "en": "Agentic CI/CD and Progressive Delivery"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Agentic CI/CD é melhor entendido como agentes adaptativos ao redor de uma pipeline determinística, não como substituição da pipeline. O agente pode observar falhas, diagnosticar e propor ou corrigir mudanças; a CI continua executando checks independentes.",
+          "O agente pode trabalhar em workspace isolado, reagir a falhas e preparar correções, mas testes, quality gates, build, provenance e deployment continuam sob mecanismos controlados e verificáveis. A autonomia do agente não deve incluir a capacidade de redefinir os critérios da pipeline.",
+          "Progressive delivery limita o blast radius das mudanças. Feature flags, canaries, critérios objetivos de expansão e rollback permitem observar o comportamento antes de ampliar a exposição. O fluxo deve correlacionar a mudança com métricas e outcomes de produção."
+        ],
+        "en": [
+          "Agentic CI/CD is best understood as adaptive agents operating around a deterministic pipeline, not as a replacement for the pipeline. An agent may observe failures, diagnose them, and propose or implement fixes; CI continues to run independent checks.",
+          "An agent may work in an isolated workspace, react to failures, and prepare fixes, but tests, quality gates, builds, provenance, and deployment remain under controlled and verifiable mechanisms. Agent autonomy must not include the ability to redefine pipeline criteria.",
+          "Progressive delivery limits the blast radius of changes. Feature flags, canaries, objective expansion criteria, and rollback make it possible to observe behavior before increasing exposure. The workflow should correlate each change with production metrics and outcomes."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Agentes podem adaptar e reparar o fluxo; a pipeline determinística continua sendo a autoridade de validação e entrega. Use canary, métricas e rollback para limitar risco.",
+        "en": "Agents may adapt and repair the workflow; the deterministic pipeline remains the authority for validation and delivery. Use canaries, metrics, and rollback to constrain risk."
+      }
+    },
+    {
+      "id": "agent-native-observability-task-trace",
+      "title": {
+        "pt-BR": "Observabilidade agent-native e Task Trace",
+        "en": "Agent-Native Observability and Task Trace"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Em sistemas agentic, logs de infraestrutura continuam necessários, mas não explicam sozinhos a intenção, a trajetória, as tool calls e as decisões de autorização. É preciso correlacionar a execução do agente com artefatos de engenharia e outcomes.",
+          "Organize sinais em quatro planos. Agent run: step, tool call, retry, handoff, approval e stop reason. Model: model/version, latency, token usage e finish reason. Engineering: commit, PR, build, test, gate, artifact e deployment. Outcome: errors, SLO, rework, lead time e métricas de negócio ou produto.",
+          "Neste guia, Task Trace é um nome didático para uma cadeia de correlação: intent/task, agent run, tool calls, PR, CI, deploy e production outcome. Não é um standard OpenTelemetry. A implementação pode usar trace/span IDs e atributos internos.",
+          "OpenTelemetry possui semantic conventions versionadas. Verifique o status e a versão das convenções adotadas, especialmente para CI/CD e GenAI, antes de tratar atributos como estáveis.",
+          "Observability ajuda a explicar comportamento e estado. Audit trail registra identidade, ação, recurso, policy decision e resultado para investigação e compliance. Evals complementam ambas ao avaliar comportamento em cenários definidos.",
+          "Exemplo: TASK-42 -> RUN-901 -> PR-88 -> BUILD-173 -> DEPLOY-61 -> reminder_delivery_rate. A cadeia permite investigar se uma regressão operacional veio de uma mudança agentic específica. Evite registrar indiscriminadamente prompts e contexto sensível."
+        ],
+        "en": [
+          "In agentic systems, infrastructure logs remain necessary, but they do not by themselves explain intent, trajectory, tool calls, or authorization decisions. Agent execution must be correlated with engineering artifacts and outcomes.",
+          "Organize signals into four planes. Agent run: step, tool call, retry, handoff, approval, and stop reason. Model: model/version, latency, token usage, and finish reason. Engineering: commit, PR, build, test, gate, artifact, and deployment. Outcome: errors, SLOs, rework, lead time, and business or product metrics.",
+          "In this guide, Task Trace is a didactic name for a correlation chain: intent/task, agent run, tool calls, PR, CI, deployment, and production outcome. It is not an OpenTelemetry standard. An implementation may use trace/span IDs and internal attributes.",
+          "OpenTelemetry has versioned semantic conventions. Verify the status and version of the conventions you adopt, especially for CI/CD and GenAI, before treating attributes as stable.",
+          "Observability helps explain behavior and state. An audit trail records identity, action, resource, policy decision, and result for investigation and compliance. Evaluations complement both by assessing behavior in defined scenarios.",
+          "Example: TASK-42 -> RUN-901 -> PR-88 -> BUILD-173 -> DEPLOY-61 -> reminder_delivery_rate. This chain helps investigate whether an operational regression came from a specific agentic change. Avoid indiscriminately logging prompts and sensitive context."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Correlacione intent, execução, artefatos de engenharia e outcome. Observability explica; audit preserva evidência; evals verificam comportamento. Task Trace é um modelo didático, não um standard OTel.",
+        "en": "Correlate intent, execution, engineering artifacts, and outcomes. Observability explains; audit preserves evidence; evaluations verify behavior. Task Trace is a didactic model, not an OTel standard."
+      }
+    },
+    {
+      "id": "human-oversight-decision-boundary-autonomy-budget",
+      "title": {
+        "pt-BR": "Human oversight, Decision Boundary e Autonomy Budget",
+        "en": "Human Oversight, Decision Boundaries, and Autonomy Budgets"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Autonomia não é um interruptor on/off nem deve ser atribuída apenas pela capacidade do modelo. Ela depende de escopo, permissões, reversibilidade, validação, observabilidade e recuperação.",
+          "Human-in-the-Loop (HITL) significa participação humana no caminho crítico de uma decisão ou ação. Human-on-the-Loop (HOTL) descreve supervisão de um sistema que opera autonomamente dentro de limites e escala exceções. Human-in-Command enfatiza que pessoas e organização mantêm objetivos, policy, accountability e poder de interromper.",
+          "O guia usa Decision Boundary para marcar onde uma ação passa de automática para policy, approval ou escalation. Autonomy Budget representa limites explícitos de tempo, custo, retries, tools, environments, data class e blast radius. Esses nomes ajudam o design, mas não são standards universais.",
+          "Risk-based approval evita dois extremos: liberar ações de alto impacto sem supervisão e exigir aprovação para toda ação de baixo risco, o que gera approval fatigue. Combine allow/deny técnico, sandbox, least privilege e escalation para exceções.",
+          "Exemplo: o coding agent pode editar uma branch, executar testes e abrir PR automaticamente. Não pode ler secrets de produção. Uma alteração destrutiva de schema exige processo humano explícito. A meta não é 100% de autonomia, mas autonomia segura e útil."
+        ],
+        "en": [
+          "Autonomy is not an on/off switch and should not be granted solely based on model capability. It depends on scope, permissions, reversibility, validation, observability, and recovery.",
+          "Human-in-the-Loop (HITL) means human participation in the critical path of a decision or action. Human-on-the-Loop (HOTL) describes supervision of a system operating autonomously within limits and escalating exceptions. Human-in-Command emphasizes that people and the organization retain objectives, policy, accountability, and the power to interrupt.",
+          "This guide uses Decision Boundary to mark where an action moves from automatic execution to policy, approval, or escalation. Autonomy Budget represents explicit limits for time, cost, retries, tools, environments, data class, and blast radius. These terms help with design, but they are not universal standards.",
+          "Risk-based approval avoids two extremes: allowing high-impact actions without oversight and requiring approval for every low-risk action, which creates approval fatigue. Combine technical allow/deny controls, sandboxing, least privilege, and escalation for exceptions.",
+          "Example: a coding agent may edit a branch, run tests, and open a PR automatically. It cannot read production secrets. A destructive schema change requires an explicit human process. The goal is not 100% autonomy, but safe and useful autonomy."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Autonomia cresce com evidência, reversibilidade e controles independentes. Automatize o repetível e escale julgamento e alto impacto. HITL, HOTL e Human-in-Command têm papéis distintos.",
+        "en": "Autonomy grows through evidence, reversibility, and independent controls. Automate repeatable work and escalate judgment and high-impact actions. HITL, HOTL, and Human-in-Command serve distinct roles."
+      }
+    },
+    {
+      "id": "multi-agent-coordination",
+      "title": {
+        "pt-BR": "Multi-agent engineering: paralelismo e coordenação",
+        "en": "Multi-Agent Engineering: Parallelism and Coordination"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Multi-agent decompõe trabalho entre agentes ou contextos especializados. Isso pode aumentar paralelismo e reduzir context overload, mas introduz coordination overhead, inconsistência de estado, conflitos e maior superfície de segurança.",
+          "Padrões úteis incluem supervisor/orchestrator, que delega e integra resultados; pipeline, com responsabilidades sequenciais e contratos claros; parallel workers, para tarefas independentes simultâneas; e handoff, em que um agente transfere contexto e ownership a outro.",
+          "Regra de ouro: paralelize independência; serialize dependência e risco. Mais agentes não significam automaticamente mais throughput. Se review, CI, merge ou integração forem o gargalo, paralelismo apenas move a fila.",
+          "Exemplo: um agente implementa scheduling, outro cria testes de contrato e um terceiro revisa documentação, todos a partir da mesma spec. Mudanças que competem pelo mesmo arquivo ou estado devem ser serializadas ou usar workspaces isolados.",
+          "Multi-agent é uma arquitetura de coordenação, não uma meta. Workspaces isolados reduzem conflito. Meça throughput end-to-end, não quantidade de agentes."
+        ],
+        "en": [
+          "Multi-agent systems decompose work across multiple agents or specialized contexts. This can increase parallelism and reduce context overload, but introduces coordination overhead, state inconsistency, conflicts, and a larger security surface.",
+          "Useful patterns include a supervisor/orchestrator that delegates and integrates results; a pipeline with sequential responsibilities and clear contracts; parallel workers for independent tasks running simultaneously; and handoff, where one agent transfers context and ownership to another.",
+          "The rule of thumb is: parallelize independent work; serialize dependencies and risk. More agents do not automatically mean more throughput. If review, CI, merge, or integration is the bottleneck, parallelism merely moves the queue.",
+          "Example: one agent implements scheduling, another creates contract tests, and a third reviews documentation, all based on the same specification. Changes competing for the same file or state should be serialized or use isolated workspaces.",
+          "Multi-agent is a coordination architecture, not a goal. Isolated workspaces reduce conflict. Measure end-to-end throughput, not the number of agents."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Paralelize trabalho independente e serialize dependências e risco. Multi-agent só compensa quando o ganho supera o custo de coordenação e integração.",
+        "en": "Parallelize independent work and serialize dependencies and risk. Multi-agent is worthwhile only when gains outweigh coordination and integration costs."
+      }
+    },
+    {
+      "id": "durable-execution-state-and-memory",
+      "title": {
+        "pt-BR": "Durable execution, state e memory",
+        "en": "Durable Execution, State, and Memory"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Protótipos podem manter tudo em um processo. Sistemas de produção complexos precisam sobreviver a timeout, eviction, falha de container, troca de worker e tarefas que duram horas. State management torna-se requisito de primeira classe.",
+          "Externalize state e checkpoints. O harness deve ser separado do compute, e o estado pode ser externalizado com snapshot e rehydration para recuperar execuções em novos sandboxes. Compute efêmero não deve ser a única cópia do progresso lógico.",
+          "Memory não é state. State é o que a execução precisa para continuar corretamente. Memory é informação preservada para ajudar decisões futuras, possivelmente entre runs. Memory exige isolamento, expiry, redaction e regras de confiança para evitar poisoning e vazamento.",
+          "Exactly-once para efeitos externos é raro. Prefira efeitos idempotentes. Idempotency keys, operation IDs e registros de resultado permitem repetir com segurança ou reconciliar quando o sistema não sabe se um efeito externo ocorreu antes da falha.",
+          "Exemplo: o worker envia um lembrete e cai antes de marcar o passo como concluído. Ao reidratar, o agente não deve enviar outro lembrete. Operation ID ou idempotency key permite consultar ou repetir sem duplicar o efeito.",
+          "Durabilidade exige semântica de efeitos, não apenas persistir mensagens. Externalize state quando a execução precisar sobreviver ao compute e trate memory e execution state com lifecycles e controles diferentes."
+        ],
+        "en": [
+          "Prototypes may keep everything in one process. Complex production systems must survive timeouts, eviction, container failures, worker replacement, and tasks lasting hours. State management becomes a first-class requirement.",
+          "Externalize state and checkpoints. The harness should be separated from compute, and state can be externalized with snapshots and rehydration to recover runs in new sandboxes. Ephemeral compute must not be the only copy of logical progress.",
+          "Memory is not state. State is what an execution needs to continue correctly. Memory is information retained to support future decisions, possibly across runs. Memory requires isolation, expiry, redaction, and trust rules to prevent poisoning and leakage.",
+          "Exactly-once external effects are rare. Prefer idempotent effects. Idempotency keys, operation IDs, and result records allow safe retries or reconciliation when the system cannot tell whether an external effect occurred before a failure.",
+          "Example: a worker sends a reminder and crashes before marking the step complete. After rehydration, the agent must not send another reminder. An operation ID or idempotency key allows the system to query or retry without duplicating the effect.",
+          "Durability requires effect semantics, not merely message persistence. Externalize state when execution must survive compute, and give memory and execution state different lifecycles and controls."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Separe harness de compute, externalize checkpoints e diferencie state de memory. Como exactly-once é raro, projete efeitos idempotentes e reconciliação.",
+        "en": "Separate the harness from compute, externalize checkpoints, and distinguish state from memory. Since exactly-once is rare, design for idempotent effects and reconciliation."
+      }
+    }
+  ]
+}
