@@ -168,7 +168,7 @@ async function renderChapter() {
       }
       if (item.flow) {
         const flow = document.createElement("pre");
-        flow.textContent = item.flow[locale].join("\\n");
+        flow.textContent = item.flow[locale].join("\n");
         host.append(flow);
       }
       if (item.summary) {
