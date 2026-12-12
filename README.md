@@ -1,39 +1,37 @@
-# Agentic SDLC Premium | Esteira editorial privada
+# Agentic SDLC Premium | Esteira editorial
 
-**Sem OpenAI API e sem publicacao automatica.**
+**Sem OpenAI API e sem publicação automática.**
 
 ## Como funciona
 
-- `source/current.pdf`: documento V0.6 de 323 paginas, importado do Google Drive com hash fixado no manifesto.
-- `editorial/source_manifest.json`: origem e SHA-256 verificados antes de gerar a previa.
-- `editorial/policy.json`: gates minimos de integridade (paginas, marcadores, links, vazio fisico).
-- `scripts/qa_pdf.py`: verifica a baseline e sinaliza paginas pouco preenchidas para revisao humana.
-- `scripts/report.py`: gera `build/EDITORIAL_REPORT.md` sem LLM.
-- `scripts/review_images.py`: cria PNGs de paginas sinalizadas para revisao visual.
-- `.github/workflows/editorial.yml`: executa em PRs, main, manualmente e diariamente as 12:00 UTC (09:00 Brasilia).
+- `source/current.pdf`: documento V0.6 de 323 páginas, referência canônica da migração.
+- `editorial/source_manifest.json`: origem e SHA-256 da fonte.
+- `editorial/policy.json`: gates mínimos de integridade.
+- `scripts/qa_pdf.py`: baseline estrutural e sinalização de páginas para revisão humana.
+- `scripts/report.py`: relatório editorial sem LLM.
+- `scripts/review_images.py`: imagens de páginas sinalizadas para revisão visual.
+- `.github/workflows/editorial.yml`: validações automatizadas e artefatos de QA.
 
 ## Onde acompanhar
 
-- GitHub Actions: execucoes, resultados e artefatos privados (14 dias)
-- `editorial/backlog.md`: prioridades e criterios para evolucao
-- Automacao do ChatGPT: resumo diario as 18:00, independente do GitHub Actions
+- GitHub Actions: execuções, resultados e artefatos.
+- `editorial/backlog.md`: prioridades e critérios de evolução.
+- `site/content/translation-ledger.json`: escopo, proveniência e estado das traduções.
 
-## Limitacoes reais
+## Limitações
 
-Esta esteira **valida e gera previas**. Ela nao escreve autonomamente novos capitulos nem aplica correcoes editoriais via IA. Para isso seria necessaria integracao adicional, que esta explicitamente descartada neste momento por custo.
+A esteira valida e gera prévias. Ela não escreve autonomamente capítulos nem aplica correções editoriais via IA. Não há integração com OpenAI API.
 
-GitHub Actions usa a franquia e as regras de cobranca da conta GitHub. As execucoes devem ser monitoradas para permanecer dentro do limite do plano. Nao existem secrets de API OpenAI exigidos.
-
-## Governanca
-
-Apostila e relatorios permanecem privados. Sem GitHub Pages, releases publicas, deploy, auto-merge ou publicação automatica. Edicoes de conteudo devem ser propostas por PR, com QA, revisao humana e aprovacao antes de qualquer publicacao.
-
+GitHub Actions usa a franquia e as regras de cobrança da conta GitHub. As execuções devem ser monitoradas.
 
 ## Conteúdo bilíngue
 
-Onze capítulos em rascunho PT-BR/EN, todos pendentes de revisão técnica e editorial independente. O conteúdo permanece não aprovado e não publicado.
+A PR de arquitetura bilíngue contém **12 capítulos em rascunho PT-BR/EN**, vinculados a páginas da fonte V0.6, e um glossário com 32 entradas. Todos os capítulos permanecem em `draft_translation`; as revisões técnica e editorial independentes estão pendentes. Nenhum capítulo está aprovado ou incorporado.
 
+A interface PT-BR/EN e os rascunhos de capítulos não equivalem à tradução integral da apostila de 323 páginas. A cobertura continua parcial.
 
-## Conteúdo bilíngue
+## Governança e publicação
 
-Doze capítulos em rascunho PT-BR/EN, todos pendentes de revisão técnica e editorial independente. O conteúdo permanece não aprovado e não publicado.
+Trabalhar em branches e PRs Draft. Não alterar a fonte PDF nem o documento mestre durante a migração. Não fazer merge, deploy, ativar GitHub Pages, alterar visibilidade ou publicar externamente sem aprovação humana explícita. Conteúdo gerado é rascunho, não evidência; revisão técnica e editorial devem ser independentes.
+
+**Bloqueio de privacidade:** a PR registra que o repositório está público e contém `source/current.pdf`, apesar da decisão anterior de torná-lo privado. A visibilidade não foi alterada nesta execução. Tratar isso como bloqueio prioritário antes de qualquer publicação ou compartilhamento adicional.
