@@ -39,6 +39,8 @@ class FullHtmlTests(unittest.TestCase):
             self.assertIn('href="#p1"><span>Capítulo inicial', reader)
             self.assertIn('href="#p2"><span>Seção seguinte', reader)
             self.assertIn('href="#sumario"', reader)
+            self.assertIn('class="back-to-index" href="#sumario"', reader)
+            self.assertIn("position:fixed", reader)
             self.assertIn("Primeira página", html.unescape(reader))
             self.assertIn("Segunda página", html.unescape(reader))
             self.assertNotIn('href="pagina-', reader)
