@@ -36,11 +36,35 @@
         "PDF page 11 repeats substantial text from PDF page 10. The pilot preserves the meaning once and records the duplication for independent editorial review; no source PDF content was changed.",
         "The source heading 'Base técnica e fontes deste capítulo' appears without references in the extracted page range. References must be reconciled against the canonical source before approval."
       ]
+    },
+    {
+      "chapter_id": "chapter-02-verification-and-security-controls",
+      "source_pdf_pages": [
+        28,
+        29,
+        30
+      ],
+      "printed_pages": [
+        23,
+        24,
+        25
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "The source distinguishes software tests from agent evaluations; the translation preserves that distinction.",
+        "Feedback, quality gates, and policy remain separate control layers.",
+        "The security section treats external content as untrusted and does not present sandboxing as a substitute for approval."
+      ]
     }
   ],
   "notes": [
     "The PT-BR/EN interface is not itself a translation of the canonical handbook.",
     "One chapter-level translation draft has been prepared from the source PDF and remains pending independent technical and editorial review.",
-    "The source PDF and master document remain unchanged."
+    "The source PDF and master document remain unchanged.",
+    "A second bilingual draft now covers software tests and agent evals, quality gates and policy enforcement, and agent security boundaries. It remains pending independent review."
   ]
 }
