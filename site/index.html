@@ -15,6 +15,7 @@ header small,.eyebrow{color:#91b8e8;letter-spacing:.04em;text-transform:uppercas
 h1{margin:8px 0;font-size:clamp(28px,4vw,44px);line-height:1.15}.subtitle{color:var(--muted);max-width:72ch}
 button{font:inherit;border:1px solid #54749a;border-radius:8px;background:#203b5d;color:white;padding:9px 13px;cursor:pointer}
 button:hover{background:#294c73}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.back-to-index{position:fixed;right:20px;bottom:20px;z-index:10;display:inline-flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid #54749a;border-radius:999px;background:#203b5d;color:#fff;text-decoration:none;box-shadow:0 8px 24px #0006}.back-to-index:hover{background:#294c73}.back-to-index:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 main{max-width:1100px;margin:auto;padding:28px 22px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px}
 nav{border-right:1px solid var(--line);padding-right:18px}nav a{display:block;color:var(--link);padding:10px;border-radius:8px;text-decoration:none}
 nav a:hover{background:#203b5d}article{line-height:1.75;max-width:78ch}section{scroll-margin-top:20px;margin-bottom:34px}
@@ -28,7 +29,7 @@ footer{max-width:1100px;margin:20px auto;padding:20px;color:#94a9c2;font-size:14
 </style>
 </head>
 <body>
-<header>
+<header id="page-top">
   <div class="topline">
     <small data-i18n="status">PROTÓTIPO PRIVADO • NÃO PUBLICADO</small>
     <button id="language-toggle" type="button" aria-label="Switch language" aria-pressed="false">English</button>
@@ -37,7 +38,7 @@ footer{max-width:1100px;margin:20px auto;padding:20px;color:#94a9c2;font-size:14
   <p class="subtitle" data-i18n="subtitle">Uma trilha versionada para estudar engenharia de software com agentes, verificação e governança.</p>
 </header>
 <main>
-  <nav aria-label="Navegação do conteúdo" data-i18n-aria="navLabel">
+  <nav id="content-index" aria-label="Navegação do conteúdo" data-i18n-aria="navLabel">
     <strong data-i18n="track">Trilha de aprendizado</strong>
     <a href="#overview" data-i18n="overviewNav">Visão geral</a>
     <a href="#lesson" data-i18n="lessonNav">Aula piloto</a>
@@ -84,6 +85,7 @@ And ambas as respostas apontam para o mesmo pedido</code></pre>
     </section>
   </article>
 </main>
+<a class="back-to-index" href="#content-index" data-i18n="backToIndex">Voltar ao índice</a>
 <footer data-i18n="footer">Protótipo privado de navegação. Sem telemetria, autenticação ou publicação automática.</footer>
 <script>
 const copy = {
@@ -101,6 +103,7 @@ const copy = {
     traceTitle:"Rastreabilidade da aprendizagem",traceBody:"Uma aula só será marcada como incorporada ao material principal quando houver identificador, resumo revisado, capítulo de destino e PR aprovado. Esta aula é apenas um exemplo e não representa participação real do usuário.",
     nextTitle:"Próximos passos",nextBody:"Mapear o documento mestre e o PDF V0.6; estruturar capítulos em conteúdo versionado; adicionar busca, acessibilidade e testes de integridade; habilitar publicação somente com aprovação explícita.",
     aboutTitle:"Sobre mim",aboutBody:"Sou Cristian Trucco, líder de tecnologia com atuação em canais digitais, plataformas de vendas e jornadas de checkout e ativação. Meu trabalho conecta engenharia de software, digital commerce, transformação digital e aplicação de IA, incluindo sistemas agentic.",
+    backToIndex:"Voltar ao índice",
     footer:"Protótipo privado de navegação. Sem telemetria, autenticação ou publicação automática."
   },
   "en": {
@@ -117,6 +120,7 @@ const copy = {
     traceTitle:"Learning traceability",traceBody:"A lesson will only be marked as incorporated into the core material when it has an ID, a reviewed summary, a target chapter, and an approved PR. This lesson is a demonstration only and does not represent actual user participation.",
     nextTitle:"Next steps",nextBody:"Map the master document and V0.6 PDF; structure chapters as versioned content; add search, accessibility, and integrity tests; enable publication only after explicit approval.",
     aboutTitle:"About me",aboutBody:"I am Cristian Trucco, a technology leader working with digital channels, sales platforms, and checkout and activation journeys. My work connects software engineering, digital commerce, digital transformation, and AI, including agentic systems.",
+    backToIndex:"Back to contents",
     footer:"Private navigation prototype. No telemetry, authentication, or automatic publishing."
   }
 };
