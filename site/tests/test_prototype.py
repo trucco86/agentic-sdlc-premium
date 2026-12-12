@@ -69,7 +69,7 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(ledger["status"], "pilot_in_progress")
         self.assertEqual(ledger["source_content_language"], "pt-BR")
         self.assertEqual(ledger["target_content_language"], "en")
-        self.assertEqual(len(ledger["chapters"]), 11)
+        self.assertEqual(len(ledger["chapters"]), 12)
         self.assertEqual(ledger["chapters"][0]["status"], "draft_translation")
         self.assertFalse(ledger["chapters"][0]["approved"])
 
@@ -278,6 +278,28 @@ class PrototypeTests(unittest.TestCase):
         self.assertIn("untrusted data", " ".join(security["paragraphs"]["en"]).lower())
         self.assertIn("chapter-11-agent-evals-quality-gates-and-agent-security", self.content)
         self.assertIn('href="#chapter-11"', self.content)
+
+
+
+    def test_twelfth_bilingual_chapter_is_versioned_and_unapproved(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-12-distributed-reliability-platform-and-governance.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        self.assertEqual(chapter["source"]["pdf_pages"], [105, 106, 107])
+        self.assertEqual(chapter["source"]["printed_pages"], [97, 98, 99])
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+        self.assertEqual(len(chapter["sections"]), 3)
+        for section in chapter["sections"]:
+            self.assertEqual(len(section["paragraphs"]["pt-BR"]), len(section["paragraphs"]["en"]))
+        reliability = chapter["sections"][0]
+        self.assertIn("retry budget", " ".join(reliability["paragraphs"]["en"]).lower())
+        platform = chapter["sections"][1]
+        self.assertIn("control plane", " ".join(platform["paragraphs"]["en"]).lower())
+        governance = chapter["sections"][2]
+        self.assertIn("SLSA provenance", " ".join(governance["paragraphs"]["en"]))
+        self.assertIn("chapter-12-distributed-reliability-platform-and-governance", self.content)
+        self.assertIn('href="#chapter-12"', self.content)
 
 
 
