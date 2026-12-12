@@ -1,0 +1,58 @@
+{
+  "id": "chapter-04-agent-platform-control-plane",
+  "title": {
+    "pt-BR": "Agent Platform e control plane em escala",
+    "en": "Agent Platforms and Control Planes at Scale"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      49
+    ],
+    "printed_pages": [
+      44
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "Translation is based on canonical V0.6 PDF page 49 (printed page 44).",
+    "The source explicitly describes model gateways, agent registries, and the listed platform composition as illustrative architectural patterns, not mandatory standard components.",
+    "The source uses the distinction between control plane and execution plane; the translation preserves that distinction."
+  ],
+  "sections": [
+    {
+      "id": "shared-agent-platform-and-control-plane",
+      "title": {
+        "pt-BR": "Plataforma compartilhada de agentes: control plane e execution plane",
+        "en": "Shared Agent Platforms: Control Plane and Execution Plane"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Quando dezenas ou centenas de equipes usam agentes, cada repositório não deveria reinventar identidade, sandbox, telemetria, políticas e integração com ferramentas. Surge a necessidade de capacidades compartilhadas de plataforma, preservando a autonomia dos serviços quando o contexto de domínio exigir.",
+          "Control plane e execution plane têm responsabilidades diferentes. O control plane decide e coordena: identidade, políticas, roteamento, estado, quotas, catálogo e ciclo de vida. O execution plane executa o trabalho: sandboxes e workers nos quais código e ferramentas rodam. Separar essas responsabilidades pode reduzir a exposição de credenciais e facilitar escala e durabilidade.",
+          "As capacidades compartilhadas podem incluir: identity broker e credenciais de curta duração; policy engine ou serviço de autorização; gateway e catálogo de tools/MCP; frota de sandboxes e gerenciamento do ciclo de vida dos workspaces; gateway de modelos e provedores quando necessário para roteamento, quotas e governança; armazenamento de estado de execução e checkpoints; infraestrutura de telemetria e auditoria; integração com artefatos e proveniência.",
+          "Atenção: model gateway, agent registry e a composição apresentada são padrões arquiteturais didáticos, não componentes obrigatórios de um padrão formal. A implementação deve depender do risco, da escala e da stack tecnológica.",
+          "Exemplo multi-equipe e independente de fornecedor: várias equipes compartilham um serviço de sandbox e um identity broker. Cada repositório mantém suas próprias especificações, testes e instruções locais. A plataforma padroniza os controles compartilhados; o conhecimento e as decisões de domínio continuam nos repositórios."
+        ],
+        "en": [
+          "When dozens or hundreds of teams use agents, each repository should not have to reinvent identity, sandboxing, telemetry, policy, and tool integration. This creates a need for shared platform capabilities while preserving service autonomy wherever domain context requires it.",
+          "The control plane and execution plane have different responsibilities. The control plane decides and coordinates: identity, policy, routing, state, quotas, catalog, and lifecycle. The execution plane performs the work: sandboxes and workers where code and tools run. Separating these responsibilities can reduce credential exposure and improve scalability and durability.",
+          "Shared capabilities may include an identity broker and short-lived credentials; a policy engine or authorization service; a tool/MCP gateway and catalog; a sandbox fleet and workspace lifecycle management; a model/provider gateway when needed for routing, quotas, and governance; run-state and checkpoint storage; a telemetry and audit backbone; and artifact/provenance integration.",
+          "Important: a model gateway, an agent registry, and the composition shown here are instructional architectural patterns, not mandatory components of a formal standard. Implementation should depend on risk, scale, and the technology stack.",
+          "Vendor-neutral multi-team example: several teams share a sandbox service and an identity broker. Each repository retains its own specifications, tests, and local instructions. The platform standardizes shared controls; domain knowledge and decisions remain in the repositories."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Em escala, compartilhe controles de identidade, policy, sandbox, tools, estado, telemetria e auditoria. Separe coordenação de execução quando segurança e durabilidade justificarem. Platform engineering deve habilitar as equipes, não centralizar o conhecimento de domínio.",
+        "en": "At scale, share identity, policy, sandboxing, tool, state, telemetry, and audit capabilities. Separate coordination from execution when security and durability justify it. Platform engineering should enable teams, not centralize domain knowledge."
+      }
+    }
+  ]
+}
