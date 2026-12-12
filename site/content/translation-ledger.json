@@ -168,16 +168,44 @@
         "The effective-capacity expression is explicitly described by the source as a mental model, not a scientific or financial formula.",
         "The reference architecture is a capability map, not a mandatory blueprint; maturity levels require evidence and operational controls."
       ]
+    },
+    {
+      "chapter_id": "chapter-07-knowledge-identity-finops-production-lab",
+      "source_pdf_pages": [
+        62,
+        63,
+        64,
+        65,
+        66
+      ],
+      "printed_pages": [
+        52,
+        54,
+        56,
+        57
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Translation covers lessons 25–28 and the visual capstone companion from the canonical PDF.",
+        "Permission-aware retrieval must enforce the effective run identity; an index is not an authorization boundary.",
+        "The source's unit-economics formula is an operational measurement model; compare against a baseline and preserve quality.",
+        "The capstone rollout visual is included as a five-step sequence: baseline and hypothesis, controlled canary, metrics verification, expand or rollback, and learning capture."
+      ]
     }
   ],
   "notes": [
     "The PT-BR/EN interface is not itself a translation of the canonical handbook.",
-    "Six chapter-level bilingual translation drafts have been prepared from the source PDF; all remain pending independent technical and editorial review.",
+    "Seven chapter-level bilingual translation drafts have been prepared from the source PDF; all remain pending independent technical and editorial review.",
     "The source PDF and master document remain unchanged.",
     "A second bilingual draft now covers software tests and agent evals, quality gates and policy enforcement, and agent security boundaries. It remains pending independent review.",
     "A third bilingual draft covers the agentic engineering operating model across PDF pages 37-48. Independent technical and editorial review remain pending.",
     "A fourth bilingual draft covers Agent Platform and control-plane patterns from canonical PDF page 49. It remains pending independent technical and editorial review.",
     "A fifth bilingual draft covers source lessons 19–21 and the DORA/SPACE/DevEx visual companion (PDF pages 54–57). Technical and editorial review remain pending.",
-    "A sixth bilingual draft covers agent economics, operating-model responsibilities, and reference architecture/maturity (PDF pages 58–61). Technical and editorial review remain pending."
+    "A sixth bilingual draft covers agent economics, operating-model responsibilities, and reference architecture/maturity (PDF pages 58–61). Technical and editorial review remain pending.",
+    "A seventh bilingual draft covers Knowledge Architecture/RAG, agent identity/delegation, LLMOps/FinOps, and Production Lab/capstone (PDF pages 62–66)."
   ]
 }
