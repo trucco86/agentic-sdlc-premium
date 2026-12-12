@@ -151,8 +151,17 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(inventory["source"]["bookmark_count"], 54)
         self.assertEqual(len(inventory["bookmarks"]), 54)
         unresolved = [item for item in inventory["bookmarks"] if item["pdf_page"] == 1]
-        self.assertEqual(len(unresolved), 7)
-        self.assertEqual(inventory["status"], "structural_inventory_draft")
+        self.assertEqual(len(unresolved), 2)
+        self.assertEqual(inventory["status"], "partial_visual_validation")
+        validated = [item for item in inventory["bookmarks"] if item["destination_status"] == "visually_validated_destination"]
+        self.assertEqual(len(validated), 6)
+        self.assertEqual(inventory["validation_summary"]["visually_corrected_destination_records"], 5)
+        self.assertEqual(inventory["validation_summary"]["unresolved_page_one_destinations"], 1)
+        self.assertEqual(inventory["bookmarks"][23]["pdf_page"], 240)
+        self.assertEqual(inventory["bookmarks"][25]["pdf_page"], 248)
+        self.assertEqual(inventory["bookmarks"][41]["pdf_page"], 300)
+        self.assertEqual(inventory["bookmarks"][43]["pdf_page"], 305)
+        self.assertEqual(inventory["bookmarks"][45]["pdf_page"], 311)
 
 
 if __name__ == "__main__":
