@@ -32,8 +32,9 @@ Abra http://localhost:8000.
 
 1. Mapear os 54 bookmarks e seus intervalos de páginas para IDs de capítulo.
 2. Definir glossário PT-BR/EN para Agentic SDLC, SDLC, SDD, PRD, ADR, harness, guardrails, evaluation e observability.
-3. Produzir um capítulo-piloto com referência de origem e revisão independente.
-4. Medir cobertura e qualidade antes de escalar a tradução para os demais capítulos.
+3. **Rascunho produzido:** capítulo piloto “Da IA assistiva ao Agentic SDLC”, com tradução EN versionada para as páginas 10–12 do PDF. A página 11 repete conteúdo da página 10 e essa divergência está registrada para revisão editorial.
+4. Revisar tecnicamente e editorialmente o capítulo piloto; somente depois marcar a tradução como aprovada.
+5. Medir cobertura e qualidade antes de escalar a tradução para os demais capítulos.
 
 ## Publicação
 
