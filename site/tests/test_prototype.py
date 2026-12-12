@@ -72,5 +72,13 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(ledger["chapters"], [])
 
 
+    def test_floating_return_to_index_is_available_in_both_languages(self):
+        self.assertIn('id="content-index"', self.content)
+        self.assertIn('class="back-to-index" href="#content-index"', self.content)
+        self.assertIn('backToIndex:"Voltar ao índice"', self.content)
+        self.assertIn('backToIndex:"Back to contents"', self.content)
+        self.assertIn('position:fixed', self.content)
+
+
 if __name__ == "__main__":
     unittest.main()
