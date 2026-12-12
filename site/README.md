@@ -30,7 +30,7 @@ Abra http://localhost:8000.
 
 ## Próxima sequência
 
-1. Mapear os 54 bookmarks e seus intervalos de páginas para IDs de capítulo.
+1. **Inventário inicial dos 54 bookmarks criado** em `../editorial/source-structure-inventory.json`. A extração identificou sete destinos na página 1, incluindo cinco bookmarks de nível 2 claramente suspeitos; validar visualmente antes de corrigir.
 2. **Glossário inicial criado:** `content/glossary.json` reúne 32 entradas PT-BR/EN, definições e orientações de uso. O conteúdo segue como draft e precisa de revisão técnica/editorial.
 3. **Rascunhos produzidos:** capítulo 1 (páginas 10–12), capítulo 2 (páginas 28–30) e capítulo 3 (páginas 37–48), todos com conteúdo PT-BR/EN versionado e proveniência registrada.
 4. O capítulo 3 cobre AGENTS.md, Harness Engineering, Skills, Tools, MCP/A2A, observabilidade, auditabilidade, supervisão humana, multi-agent, estado durável e reliability patterns.
