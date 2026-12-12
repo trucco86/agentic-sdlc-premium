@@ -1,0 +1,126 @@
+{
+  "id": "chapter-01-ai-assisted-to-agentic-sdlc",
+  "title": {
+    "pt-BR": "Da IA assistiva ao Agentic SDLC",
+    "en": "From AI-Assisted Development to Agentic SDLC"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      10,
+      11,
+      12
+    ],
+    "printed_pages": [
+      7,
+      8,
+      9
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "PDF page 11 repeats substantial text from PDF page 10. The pilot preserves the meaning once and records the duplication for independent editorial review; no source PDF content was changed.",
+    "The source heading 'Base técnica e fontes deste capítulo' appears without references in the extracted page range. References must be reconciled against the canonical source before approval."
+  ],
+  "sections": [
+    {
+      "id": "context-before-concept",
+      "title": {
+        "pt-BR": "Contexto antes do conceito",
+        "en": "Context Before the Concept"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Este capítulo parte do SDLC apresentado na introdução. Agentic SDLC não substitui engenharia de software: ele altera quem executa certas etapas e quais controles precisam existir ao redor dessa execução."
+        ],
+        "en": [
+          "This chapter builds on the SDLC introduced earlier. Agentic SDLC does not replace software engineering. It changes who performs certain stages and which controls must surround that execution."
+        ]
+      }
+    },
+    {
+      "id": "operational-difference",
+      "title": {
+        "pt-BR": "Da IA assistiva à execução agêntica",
+        "en": "From AI Assistance to Agentic Execution"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "“Agentic SDLC” é um rótulo emergente para sistemas de engenharia em que agentes executam partes significativas do ciclo de desenvolvimento. Não existe uma definição normativa única. A distinção mais importante é operacional: em AI-assisted development, o humano continua executando o fluxo e a IA auxilia; em agentic work, o sistema delega objetivos e o agente escolhe passos, usa ferramentas, observa resultados e itera dentro de limites.",
+          "Workflow não é a mesma coisa que agent. A Anthropic usa uma distinção útil: workflows orquestram modelos e tools por caminhos predefinidos; agents deixam o modelo dirigir dinamicamente o processo e a escolha das tools. Na prática, bons sistemas combinam os dois: determinismo onde o caminho precisa ser controlado e comportamento agêntico onde a adaptação agrega valor.",
+          "Quando a execução é parcialmente delegada, o trabalho humano migra para a definição de intent, o design de constraints, a arquitetura, o contexto, os quality gates, a observabilidade e a avaliação de outcomes. O case de Harness Engineering da OpenAI é evidência de uma implementação real, não uma norma universal."
+        ],
+        "en": [
+          "“Agentic SDLC” is an emerging label for engineering systems in which agents perform significant parts of the software development lifecycle. There is no single normative definition. The most important distinction is operational: in AI-assisted development, humans still execute the workflow and AI provides assistance; in agentic work, the system delegates goals and the agent chooses steps, uses tools, observes results, and iterates within defined boundaries.",
+          "A workflow is not the same as an agent. Anthropic offers a useful distinction: workflows orchestrate models and tools along predefined paths, while agents let the model dynamically direct the process and choose tools. In practice, strong systems combine both: determinism where the path must be controlled, and agentic behavior where adaptation adds value.",
+          "When execution is partially delegated, human work shifts toward defining intent, designing constraints, shaping architecture and context, establishing quality gates, improving observability, and evaluating outcomes. OpenAI’s Harness Engineering case is evidence of a real implementation, not a universal standard."
+        ]
+      }
+    },
+    {
+      "id": "reminder-example",
+      "title": {
+        "pt-BR": "Exemplo agnóstico: lembrete de tarefa",
+        "en": "Technology-Agnostic Example: Task Reminder"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Um serviço genérico de gestão de tarefas recebe uma nova capacidade: enviar um lembrete 24 horas antes do vencimento. A regra precisa respeitar o fuso horário e a preferência do usuário, evitar lembretes duplicados, tolerar falhas transitórias do provedor de notificação e produzir telemetria suficiente para provar se o lembrete foi entregue.",
+          "No modo assistivo, a IA sugere a implementação. No modo agêntico, recebe a spec, explora o repositório, faz mudanças, executa testes, corrige falhas e prepara a alteração para revisão."
+        ],
+        "en": [
+          "A generic task-management service receives a new capability: send a reminder 24 hours before a task is due. The rule must respect the user’s time zone and preferences, prevent duplicate reminders, tolerate transient failures from the notification provider, and produce enough telemetry to prove whether the reminder was delivered.",
+          "In assisted mode, AI suggests the implementation. In agentic mode, the agent receives the specification, explores the repository, makes changes, runs tests, fixes failures, and prepares the change for review."
+        ]
+      }
+    },
+    {
+      "id": "autonomy-and-system-safety",
+      "title": {
+        "pt-BR": "Por que mais autonomia do modelo não significa mais segurança do sistema",
+        "en": "Why Greater Model Autonomy Does Not Mean Greater System Safety"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Um agente útil não é apenas um prompt longo. Ele opera em ciclos: interpreta objetivo e estado, escolhe uma ação, usa uma tool, observa o resultado e decide o próximo passo. Esse ciclo pode ser limitado por número de turnos, tempo, custo, política ou condição de término.",
+          "Um closed feedback loop transforma o resultado em nova informação para a próxima decisão. Em engenharia, erros de compilação, testes, logs, respostas HTTP, scanners e métricas funcionam como sensores. Sem feedback acionável, o agente tende a repetir hipóteses ou declarar sucesso cedo demais.",
+          "O estado de execução inclui objetivo, artefatos já produzidos, decisões, resultados de tools, tentativas e checkpoints. Para tarefas longas, esse estado não deve depender apenas da memória do processo; separar estado de compute é uma base para durabilidade e recuperação.",
+          "No exemplo do lembrete, o agente implementa a regra, executa o teste de não duplicação, observa uma falha, identifica a ausência de uma chave de idempotência, corrige e executa novamente até o quality gate ficar verde.",
+          "Retry não significa repetir cegamente: a observação deve alterar a próxima decisão. Budget ou timeout pode encerrar o loop e escalar a tarefa para uma pessoa."
+        ],
+        "en": [
+          "A useful agent is more than a long prompt. It operates in cycles: it interprets the goal and current state, chooses an action, uses a tool, observes the result, and decides what to do next. This cycle can be bounded by turn count, time, cost, policy, or a termination condition.",
+          "A closed feedback loop turns the result into new information for the next decision. In engineering, compiler errors, tests, logs, HTTP responses, scanners, and metrics act as sensors. Without actionable feedback, an agent may repeat assumptions or declare success too early.",
+          "Execution state includes the goal, artifacts already produced, decisions, tool results, attempts, and checkpoints. For long-running tasks, this state should not depend only on process memory. Separating state from compute is a foundation for durability and recovery.",
+          "In the reminder example, the agent implements the rule, runs the duplicate-prevention test, observes a failure, identifies a missing idempotency key, fixes the issue, and runs the test again until the quality gate passes.",
+          "A retry does not mean repeating blindly: the observation must change the next decision. A budget limit or timeout may end the loop and escalate the task to a human."
+        ]
+      },
+      "flow": {
+        "pt-BR": [
+          "Objetivo → Contexto → Plano → Ação → Ferramenta",
+          "Observação → Validação → Concluído?",
+          "Não → Corrigir / Replanejar → Ação",
+          "Sim → Resultado + Evidência"
+        ],
+        "en": [
+          "Goal → Context → Plan → Action → Tool",
+          "Observation → Validate → Done?",
+          "No → Correct / Replan → Action",
+          "Yes → Result + Evidence"
+        ]
+      },
+      "summary": {
+        "pt-BR": "Agent loop = decidir → agir → observar → avaliar → corrigir. O feedback precisa ser específico, rápido e confiável. O estado de execução se torna um problema de engenharia em tarefas longas.",
+        "en": "Agent loop = decide → act → observe → evaluate → correct. Feedback must be specific, fast, and reliable. Execution state becomes an engineering concern in long-running tasks."
+      }
+    }
+  ]
+}
