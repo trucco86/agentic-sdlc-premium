@@ -342,6 +342,8 @@
     "A ninth bilingual draft covers agentic CI/CD, agent-native observability/Task Trace, human oversight, multi-agent coordination, and durable execution/state/memory (PDF pages 71–75).",
     "A tenth bilingual draft covers requirements engineering, intent-to-outcome traceability, Spec-Driven Development, and Context Engineering (PDF pages 86–89).",
     "An eleventh bilingual draft covers software tests vs. agent evaluations, independent quality gates and policy enforcement, and sandbox/identity defenses against prompt injection (PDF pages 97–99).",
-    "A twelfth bilingual draft covers distributed reliability (timeouts, bounded retries, backoff/jitter, idempotency and overload protection), shared agent-platform architecture, and governance/supply-chain/incident response (PDF pages 105–107)."
+    "A twelfth bilingual draft covers distributed reliability (timeouts, bounded retries, backoff/jitter, idempotency and overload protection), shared agent-platform architecture, and governance/supply-chain/incident response (PDF pages 105–107).",
+    "Editorial overlap alert: source PDF pages 100–104 repeat the topics of lessons 12–16 already covered in the earlier source range translated as chapter 9. These duplicate pages were not translated a second time; reconcile page ranges and source structure during editorial review.",
+    "Editorial overlap alert: chapter 11 revisits software tests vs. agent evaluations, quality gates, and sandbox/security concepts already introduced in chapters 2, 3, and 8. Keep the later source treatment distinct only where it adds detail; deduplicate during final editorial review."
   ]
 }
