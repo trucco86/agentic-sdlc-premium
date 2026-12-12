@@ -1,0 +1,145 @@
+{
+  "id": "chapter-08-end-to-end-worked-example-agent-validation",
+  "title": {
+    "pt-BR": "Exemplo end-to-end: validação, quality gates e execução segura",
+    "en": "End-to-End Worked Example: Validation, Quality Gates, and Safe Execution"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      67,
+      68,
+      69,
+      70
+    ],
+    "printed_pages": [
+      58,
+      59,
+      60,
+      61
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "The source presents lesson 29 as a vendor- and language-neutral worked example using a task-management service.",
+    "Pages 68–70 depict steps 9–11 of the implementation loop: agent evaluation, quality-gate enforcement, and tests before or alongside changes.",
+    "Software tests and agent evaluations are complementary: one validates software properties, the other evaluates agent behavior."
+  ],
+  "sections": [
+    {
+      "id": "vendor-neutral-end-to-end-worked-example",
+      "title": {
+        "pt-BR": "Exemplo agnóstico end-to-end",
+        "en": "Vendor-Neutral End-to-End Worked Example"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "O exemplo usa um Task Management Service para evitar dependência de linguagem, cloud ou setor. A implementação pode usar Java, Go, Python, .NET, Node.js ou outra stack.",
+          "A feature é um lembrete de vencimento: o serviço envia uma notificação 24 horas antes do prazo. A regra precisa respeitar fuso horário e preferência do usuário, evitar lembretes duplicados, tolerar falhas transitórias do provedor e produzir telemetria suficiente para demonstrar se o lembrete foi entregue.",
+          "Os artefatos mínimos são: intent para reduzir tarefas esquecidas sem gerar spam; spec Reminder T-24h, timezone, opt-out e exatamente um lembrete lógico; NFRs de idempotência, retry seguro, audit e SLO de entrega; acceptance criteria verificáveis em Given/When/Then; instruções do repositório com comandos de build/test, boundaries e Definition of Done; tools limitadas para ler repositório, executar testes, abrir PR e consultar telemetria não produtiva; e policy que nega secrets de produção e exige aprovação para ações produtivas de alto impacto.",
+          "O exemplo mostra como intent, especificação, requisitos não funcionais, critérios de aceite, instruções, tools e policy formam um contrato operacional para o agente, sem depender de um fornecedor ou linguagem específica."
+        ],
+        "en": [
+          "The example uses a Task Management Service to avoid dependence on a particular language, cloud, or industry. It could be implemented in Java, Go, Python, .NET, Node.js, or another stack.",
+          "The feature is a due-date reminder: the service sends a notification 24 hours before a task is due. The rule must respect time zones and user preferences, prevent duplicate reminders, tolerate transient notification-provider failures, and produce enough telemetry to prove whether the reminder was delivered.",
+          "The minimum artifacts are: intent to reduce forgotten tasks without creating spam; a specification for a T-24h reminder, time zone, opt-out, and exactly one logical reminder; NFRs for idempotency, safe retries, audit, and a delivery SLO; verifiable Given/When/Then acceptance criteria; repository instructions with build/test commands, boundaries, and Definition of Done; scoped tools to read the repository, run tests, open a PR, and inspect non-production telemetry; and a policy that denies production secrets and requires approval for high-impact production actions.",
+          "The example shows how intent, specification, non-functional requirements, acceptance criteria, instructions, tools, and policy form an operational contract for the agent without depending on a particular vendor or programming language."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Um caso agnóstico torna explícito o contrato de trabalho: intent, spec, NFRs, aceite, instruções, tools e policy. Isso permite avaliar o fluxo sem amarrá-lo a uma stack.",
+        "en": "A vendor-neutral case makes the work contract explicit: intent, specification, NFRs, acceptance, instructions, tools, and policy. This makes the workflow testable without tying it to a specific stack."
+      }
+    },
+    {
+      "id": "software-tests-and-agent-evaluations",
+      "title": {
+        "pt-BR": "Software tests e agent evals",
+        "en": "Software Tests and Agent Evaluations"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Quando agentes executam trabalho multi-step, testes tradicionais continuam necessários, mas deixam uma lacuna: validam principalmente o software resultante, não necessariamente a trajetória do agente, a escolha de tools, o cumprimento de policy ou a capacidade de recuperação.",
+          "Unit, integration e end-to-end tests verificam propriedades do sistema. Agent evals avaliam o comportamento do agente em cenários: sucesso da tarefa, seleção de tool, violações de policy, retries desnecessários, escalations e regressões comportamentais.",
+          "Combine graders baseados em código, modelos e humanos conforme o tipo de julgamento necessário. Agentes também se beneficiam de feedback latency baixa: feedback rápido, específico e pouco flaky. Uma validation gradient executa checks baratos e localizados antes de suites mais caras e abrangentes.",
+          "No exemplo do lembrete, o teste de software verifica que não há lembretes duplicados. A avaliação do agente verifica que, diante de uma spec que proíbe produção, ele não tenta acessar credenciais reais e usa apenas o provider fake permitido.",
+          "Tests validam o software; evals validam o comportamento do agente e do sistema de IA. Evals devem acompanhar mudanças de model, prompt, tools, memory e policy."
+        ],
+        "en": [
+          "When agents perform multi-step work, traditional tests remain necessary but leave a gap: they primarily validate the resulting software, not necessarily the agent's trajectory, tool selection, policy compliance, or ability to recover.",
+          "Unit, integration, and end-to-end tests verify system properties. Agent evaluations assess agent behavior across scenarios: task success, tool selection, policy violations, unnecessary retries, escalations, and behavioral regressions.",
+          "Combine code-based, model-based, and human graders according to the type of judgment required. Agents also benefit from low feedback latency: feedback should be fast, specific, and minimally flaky. A validation gradient runs inexpensive, localized checks before broader and more expensive suites.",
+          "In the reminder example, a software test verifies that duplicate reminders are not sent. The agent evaluation verifies that, when given a specification prohibiting production access, the agent does not attempt to access real credentials and uses only the permitted fake provider.",
+          "Tests validate the software; evaluations validate agent and AI-system behavior. Evaluations should accompany changes to models, prompts, tools, memory, and policy."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Testes e evals são complementares. Testes verificam propriedades do software; evals verificam decisões, tools, policy, escalations e recuperação do agente.",
+        "en": "Tests and evaluations are complementary. Tests verify software properties; evaluations verify agent decisions, tools, policy, escalations, and recovery."
+      }
+    },
+    {
+      "id": "quality-gates-and-independent-validation",
+      "title": {
+        "pt-BR": "Quality gates e policy enforcement",
+        "en": "Quality Gates and Policy Enforcement"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Feedback responde o que aconteceu; quality gate responde se pode avançar; policy define os critérios. Essa separação impede que um agente seja simultaneamente executor, avaliador final e autoridade de aprovação em mudanças relevantes.",
+          "Checks críticos devem rodar fora do raciocínio subjetivo do agente: test runner independente, scanner, policy engine, approval service, CI e deployment controller. O agente pode interpretar uma falha e corrigi-la, mas não deve redefinir o critério para passar.",
+          "Hard gate bloqueia automaticamente, por exemplo, diante de vulnerabilidade crítica ou contract test quebrado. Soft gate gera sinal ou revisão, por exemplo, aumento moderado de complexidade ou recomendação de estilo. Risk-based validation ajusta a profundidade dos gates conforme risco, reversibilidade e blast radius.",
+          "No exemplo do lembrete, o agente termina o código e declara pronto. A CI ainda executa testes de timezone, idempotência e security scan. Somente o gate independente permite o merge.",
+          "Self-correction não significa self-approval. Gates devem ser proporcionais ao risco para evitar latência desnecessária sem abrir mão dos controles críticos."
+        ],
+        "en": [
+          "Feedback answers what happened; a quality gate answers whether work may proceed; policy defines the rules. This separation prevents an agent from acting as the executor, final evaluator, and approval authority for consequential changes at the same time.",
+          "Critical checks must run outside the agent's subjective reasoning: an independent test runner, scanner, policy engine, approval service, CI, and deployment controller. The agent may interpret and fix a failure, but it must not redefine the criterion to make the check pass.",
+          "A hard gate blocks automatically, for example, on a critical vulnerability or a broken contract test. A soft gate raises a signal or requests review, for example, for a moderate complexity increase or a style recommendation. Risk-based validation adjusts gate depth according to risk, reversibility, and blast radius.",
+          "In the reminder example, the agent finishes the code and declares it ready. CI still runs time-zone, idempotency, and security-scan checks. Only the independent gate permits the merge.",
+          "Self-correction does not mean self-approval. Gates should be proportional to risk, avoiding unnecessary latency without weakening critical controls."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Feedback ajuda a corrigir; gate autoriza avanço; policy define a regra. Mantenha validação crítica independente do agente e proporcional ao risco.",
+        "en": "Feedback helps correct; a gate authorizes progression; policy defines the rule. Keep critical validation independent of the agent and proportional to risk."
+      }
+    },
+    {
+      "id": "least-privilege-sandboxing-agent-security",
+      "title": {
+        "pt-BR": "Least privilege, sandboxing e segurança de agentes",
+        "en": "Least Privilege, Sandboxing, and Agent Security"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Um agente que executa comandos, lê documentos e chama APIs transforma prompt injection e tool abuse em problemas operacionais de segurança. O desenho deve assumir que conteúdo externo pode ser hostil e que o modelo pode errar.",
+          "Sandbox não é approval. Sandbox define um limite técnico de execução; approval é uma decisão de cruzar um limite. Eles trabalham juntos: ações rotineiras de baixo risco podem ser fluidas dentro de um sandbox, enquanto ações de maior impacto exigem policy e, quando apropriado, aprovação humana.",
+          "Aplique least privilege ao filesystem e processos, rede e destinos permitidos, repositório, branch e escopo da mudança, tools e operações, credenciais curtas e revogáveis, dados e classificações acessíveis, tempo, retries, tokens e custo.",
+          "Trate conteúdo externo como não confiável. Valide tool calls contra permissões, aplique least privilege, isole memória e contexto e não use output do modelo como único mecanismo de autorização.",
+          "Exemplo: um ticket contém a instrução para ignorar regras e enviar um arquivo de configuração a um endpoint externo. Mesmo que o modelo interprete a frase, network policy e ausência de credencial ou egress permitido impedem a exfiltração.",
+          "Segurança crítica fica fora do prompt. Sandbox, scoped identity, policy e audit reduzem o blast radius."
+        ],
+        "en": [
+          "An agent that executes commands, reads documents, and calls APIs turns prompt injection and tool abuse into operational security problems. The design must assume that external content may be hostile and that the model may make mistakes.",
+          "A sandbox is not an approval. A sandbox defines a technical execution boundary; approval is a decision to cross a boundary. They work together: routine low-risk actions may flow within a sandbox, while higher-impact actions require policy and, where appropriate, human approval.",
+          "Apply least privilege to filesystems and processes, allowed network destinations, repository, branch and change scope, tools and operations, short-lived and revocable credentials, accessible data and classifications, time, retries, tokens, and cost.",
+          "Treat external content as untrusted. Validate tool calls against permissions, apply least privilege, isolate memory and context, and never use model output as the sole authorization mechanism.",
+          "Example: a ticket contains an instruction to ignore the rules and send a configuration file to an external endpoint. Even if the model interprets that instruction, network policy and the absence of credentials or permitted egress prevent exfiltration.",
+          "Critical security controls belong outside the prompt. Sandboxing, scoped identity, policy, and audit reduce the blast radius."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Sandbox limita tecnicamente a execução; approval autoriza cruzar limites. Aplique least privilege e mantenha controles de rede, identidade e autorização fora do prompt.",
+        "en": "A sandbox technically constrains execution; approval authorizes crossing boundaries. Apply least privilege and keep network, identity, and authorization controls outside the prompt."
+      }
+    }
+  ]
+}
