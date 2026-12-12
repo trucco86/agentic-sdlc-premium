@@ -3,7 +3,7 @@
   "translation_scope": "Canonical V0.6 handbook, 323 pages",
   "source_manifest": "editorial/source_manifest.json",
   "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
-  "status": "not_started",
+  "status": "pilot_in_progress",
   "source_content_language": "pt-BR",
   "target_content_language": "en",
   "translation_policy": {
@@ -14,10 +14,33 @@
     "require_independent_editorial_review": true,
     "publish_only_after_explicit_human_approval": true
   },
-  "chapters": [],
+  "chapters": [
+    {
+      "chapter_id": "chapter-01-ai-assisted-to-agentic-sdlc",
+      "source_pdf_pages": [
+        10,
+        11,
+        12
+      ],
+      "printed_pages": [
+        7,
+        8,
+        9
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "PDF page 11 repeats substantial text from PDF page 10. The pilot preserves the meaning once and records the duplication for independent editorial review; no source PDF content was changed.",
+        "The source heading 'Base técnica e fontes deste capítulo' appears without references in the extracted page range. References must be reconciled against the canonical source before approval."
+      ]
+    }
+  ],
   "notes": [
-    "The bilingual prototype interface is not a translation of the canonical handbook.",
-    "No canonical chapter has been translated, reviewed, approved, or incorporated yet.",
-    "Chapter IDs and source page ranges must be mapped from the canonical PDF before translation work begins."
+    "The PT-BR/EN interface is not itself a translation of the canonical handbook.",
+    "One chapter-level translation draft has been prepared from the source PDF and remains pending independent technical and editorial review.",
+    "The source PDF and master document remain unchanged."
   ]
 }
