@@ -144,5 +144,16 @@ class PrototypeTests(unittest.TestCase):
         self.assertIn("model-context-protocol", ids)
 
 
+    def test_native_pdf_bookmark_inventory_flags_unresolved_destinations(self):
+        inventory_path = SITE.parent / "editorial" / "source-structure-inventory.json"
+        inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
+        self.assertEqual(inventory["source"]["pdf_pages"], 323)
+        self.assertEqual(inventory["source"]["bookmark_count"], 54)
+        self.assertEqual(len(inventory["bookmarks"]), 54)
+        unresolved = [item for item in inventory["bookmarks"] if item["pdf_page"] == 1]
+        self.assertEqual(len(unresolved), 7)
+        self.assertEqual(inventory["status"], "structural_inventory_draft")
+
+
 if __name__ == "__main__":
     unittest.main()
