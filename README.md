@@ -32,3 +32,8 @@ Apostila e relatorios permanecem privados. Sem GitHub Pages, releases publicas, 
 ## Conteúdo bilíngue
 
 Onze capítulos em rascunho PT-BR/EN, todos pendentes de revisão técnica e editorial independente. O conteúdo permanece não aprovado e não publicado.
+
+
+## Conteúdo bilíngue
+
+Doze capítulos em rascunho PT-BR/EN, todos pendentes de revisão técnica e editorial independente. O conteúdo permanece não aprovado e não publicado.
