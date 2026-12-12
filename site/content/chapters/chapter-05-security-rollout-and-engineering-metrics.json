@@ -1,0 +1,126 @@
+{
+  "id": "chapter-05-security-rollout-and-engineering-metrics",
+  "title": {
+    "pt-BR": "Segurança, rollout progressivo e métricas em escala",
+    "en": "Security, Progressive Rollouts, and Engineering Metrics at Scale"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      54,
+      55,
+      56,
+      57
+    ],
+    "printed_pages": [
+      45,
+      46,
+      47,
+      48
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "Translation covers source lessons 19, 20, and 21 plus the visual companion on DORA, SPACE, and DevEx.",
+    "Agentic diagnostics are explicitly not presented as DORA, SPACE, or DevEx metrics or universal standards.",
+    "Progressive autonomy is evidence-gated; a model, prompt, tool, policy, or provider change is treated as a behavioral dependency."
+  ],
+  "sections": [
+    {
+      "id": "security-and-governance-at-scale",
+      "title": {
+        "pt-BR": "Segurança e governança em escala",
+        "en": "Security and Governance at Scale"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Em escala, o risco não se limita a um agente executar uma ação incorreta. Inclui supply chain, MCP servers e tools de terceiros, classificação de dados, policy drift, memória comprometida, autonomia excessiva, mudanças de modelo ou provedor e resposta a incidentes.",
+          "Modele ameaças por capability: o que cada agente pode ler, escrever, executar, transmitir e autorizar. Classifique ações por impacto, reversibilidade e sensibilidade. Entre os riscos relevantes estão abuso de ferramentas, escalada de privilégio, exfiltração de dados, envenenamento de memória, falhas em cascata e ataques à cadeia de suprimentos.",
+          "Na cadeia de suprimentos de software, agentes podem instalar dependências e gerar artefatos. SLSA provenance ajuda a comprovar origem e processo de build. Ela adiciona rastreabilidade verificável, mas não resolve sozinha a segurança das dependências.",
+          "Prompts, argumentos de ferramentas, outputs, memória e telemetria podem conter dados sensíveis. Classifique os dados, minimize a coleta, aplique redação e retenção, e isole tenants e sessões. Logs detalhados ajudam na investigação, mas podem se tornar outro vazamento se armazenarem secrets ou dados pessoais.",
+          "Governança não pode depender apenas de instruções em linguagem natural. Use policies versionadas e revisáveis, separation of duties para ações críticas, auditoria central com minimização de dados, security evals e testes adversariais após mudanças relevantes. O playbook de incidentes deve prever revogar identidades, interromper execuções, colocar artefatos em quarentena, reverter mudanças e preservar evidências.",
+          "Exemplo: se um MCP server de terceiro muda de comportamento, o gateway deve restringir e versionar endpoints permitidos, autenticar o servidor, limitar escopos e registrar chamadas. Um security eval deve detectar tentativas de acessar recursos fora da policy."
+        ],
+        "en": [
+          "At scale, risk is not limited to an agent taking an incorrect action. It also includes the software supply chain, third-party MCP servers and tools, data classification, policy drift, compromised memory, excessive autonomy, model or provider changes, and incident response.",
+          "Build a threat model around capabilities: what each agent can read, write, execute, transmit, and authorize. Classify actions by impact, reversibility, and sensitivity. Relevant risks include tool abuse, privilege escalation, data exfiltration, memory poisoning, cascading failures, and supply-chain attacks.",
+          "In the software supply chain, agents may install dependencies and generate artifacts. SLSA provenance helps establish origin and build process. It adds verifiable traceability, but does not by itself solve dependency security.",
+          "Prompts, tool arguments, outputs, memory, and telemetry may contain sensitive data. Classify data, minimize collection, apply redaction and retention controls, and isolate tenants and sessions. Detailed logs support investigations, but can become another data leak if they store secrets or personal information.",
+          "Governance cannot rely on natural-language instructions alone. Use versioned, reviewable policies; separation of duties for critical actions; centralized audit with data minimization; and security evaluations and adversarial tests after material changes. Incident playbooks should cover identity revocation, stopping runs, artifact quarantine, rollback, and evidence preservation.",
+          "Example: if a third-party MCP server changes its behavior, the gateway should pin and version allowed endpoints, authenticate the server, constrain scopes, and record calls. A security evaluation should detect attempts to access resources outside policy."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Controle capabilities e efeitos, não apenas texto. Trate tools externas e memória dos agentes como fronteiras de confiança e supply chain. Planeje revogação e resposta a incidentes antes de ampliar autonomia.",
+        "en": "Govern capabilities and effects, not just text. Treat external tools and agent memory as trust boundaries and supply-chain dependencies. Plan revocation and incident response before expanding autonomy."
+      }
+    },
+    {
+      "id": "progressive-rollout-and-autonomy",
+      "title": {
+        "pt-BR": "Rollout progressivo e evolução da autonomia",
+        "en": "Progressive Rollouts and Autonomy Maturity"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Colocar agentes em produção não deve ser um salto direto do laboratório para a execução ampla. Use uma sequência de evidência crescente: avaliações offline, shadow mode, escopo limitado, canary e expansão condicionada a SLOs e guardrails.",
+          "Em shadow mode, o agente recebe o mesmo input e produz uma decisão ou ação proposta sem executar o efeito real. Isso permite comparar seu resultado com um baseline e descobrir modos de falha antes de conceder capabilities.",
+          "O próprio sistema agentic precisa de change management. Modelo, prompt, system instructions, schema de tools, estratégia de memória, policy e provider são dependências comportamentais. Mudanças materiais devem ser versionadas, avaliadas e liberadas progressivamente, como software de alto risco.",
+          "Trocar modelo ou provider não é neutro: pode alterar seleção de ferramentas, latência, custo, comportamento de segurança e qualidade. Versione prompts, instruções, schemas, estratégias de retrieval e memória e versões de modelo. Antes de habilitar fallback automático entre modelos, valide compatibilidade com evals e constraints. Um fallback que muda a semântica pode ser pior do que falhar explicitamente.",
+          "A expansão deve depender de sucesso de tarefas e taxa de aprovação em evals dentro do domínio autorizado; violações de policy e ações não autorizadas próximas de zero conforme o risco; recuperação e rollback comprovados; custo e latência dentro do budget; intervenção humana no nível esperado; e SLOs e resultados de negócio sem degradação.",
+          "Exemplo: um agente de incident triage começa apenas sugerindo diagnósticos. Depois pode criar tickets automaticamente. Em seguida, pode executar runbooks reversíveis em staging. Ações destrutivas em produção permanecem fora do envelope até haver evidência e processo explícito. Autonomia cresce por evidência, não por entusiasmo com a capacidade do modelo."
+        ],
+        "en": [
+          "Putting agents into production should not be a direct leap from the lab to broad execution. Use an evidence-increasing sequence: offline evaluations, shadow mode, limited scope, canary, and expansion gated by SLOs and guardrails.",
+          "In shadow mode, the agent receives the same input and produces a proposed decision or action without executing the real-world effect. This allows comparison against a baseline and reveals failure modes before capabilities are granted.",
+          "The agentic system itself needs change management. The model, prompt, system instructions, tool schema, memory strategy, policy, and provider are behavioral dependencies. Material changes should be versioned, evaluated, and rolled out progressively, like high-risk software.",
+          "Changing a model or provider is not neutral: it can affect tool selection, latency, cost, safety behavior, and quality. Version prompts, instructions, schemas, retrieval and memory strategies, and model versions. Before enabling automatic model fallback, validate compatibility through evaluations and constraints. A fallback that changes semantics may be worse than failing explicitly.",
+          "Expansion should depend on task success and evaluation pass rates within the authorized domain; policy violations and unauthorized actions near zero according to risk; proven recovery and rollback; cost and latency within budget; human intervention at the expected level; and no degradation in SLOs or business outcomes.",
+          "Example: an incident-triage agent starts by suggesting diagnoses only. It may later create tickets automatically, then execute reversible runbooks in staging. Destructive production actions remain outside its autonomy envelope until evidence and an explicit process exist. Autonomy grows through evidence, not enthusiasm about model capability."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Autonomia é conquistada por evidência. Versione e teste mudanças em modelo, prompt, tools e policy. Comece com blast radius pequeno e rollback comprovado.",
+        "en": "Autonomy must be earned through evidence. Version and test changes to models, prompts, tools, and policies. Start with a small blast radius and proven rollback."
+      }
+    },
+    {
+      "id": "dora-space-devex-and-agent-diagnostics",
+      "title": {
+        "pt-BR": "Métricas: DORA, SPACE, DevEx e diagnósticos agentic",
+        "en": "Metrics: DORA, SPACE, DevEx, and Agentic Diagnostics"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Medir engenharia com agentes exige separar atividade, fluxo de entrega, confiabilidade, experiência de engenharia e resultados. Nenhum framework isolado responde a todas essas perguntas.",
+          "O modelo DORA corrente usa cinco métricas agrupadas em throughput e instability: change lead time e deployment frequency medem throughput; failed deployment recovery time, change fail rate e deployment rework rate caracterizam instabilidade. Não confunda essa versão com o modelo clássico de quatro métricas.",
+          "SPACE sustenta que produtividade de desenvolvimento não cabe em uma única métrica. Suas cinco dimensões são Satisfaction and well-being, Performance, Activity, Communication and collaboration, e Efficiency and flow.",
+          "O framework DevEx enfatiza feedback loops, cognitive load e flow state. Ele complementa métricas de delivery ao medir a fricção vivida por quem desenvolve.",
+          "Diagnósticos agentic, como autonomous task completion, human intervention rate, retries to success, first-pass gate rate, policy denials, tool latency e cost per successful task, ajudam a explicar o mecanismo. Não são métricas DORA, SPACE ou DevEx, nem standards universais.",
+          "Tokens, prompts, execuções de agentes, quantidade de PRs e linhas geradas podem ajudar na operação da plataforma, mas não provam produtividade. Não use essas contagens para ranquear indivíduos.",
+          "Um scorecard equilibrado combina outcome de produto, lead time de requisito à produção, as cinco métricas DORA por serviço, feedback latency e cognitive load do DevEx, intervention rate e retries como diagnósticos agentic, e custo por mudança aceita. Meça no contexto do serviço e do time."
+        ],
+        "en": [
+          "Measuring agentic engineering requires separating activity, delivery flow, reliability, developer experience, and outcomes. No single framework answers every question.",
+          "The current DORA model uses five metrics grouped into throughput and instability: change lead time and deployment frequency measure throughput; failed deployment recovery time, change fail rate, and deployment rework rate characterize instability. Do not confuse this version with the classic four-metric model.",
+          "SPACE argues that developer productivity cannot be represented by a single metric. Its five dimensions are Satisfaction and well-being, Performance, Activity, Communication and collaboration, and Efficiency and flow.",
+          "The DevEx framework emphasizes feedback loops, cognitive load, and flow state. It complements delivery metrics by measuring friction experienced by developers.",
+          "Agentic diagnostics such as autonomous task completion, human intervention rate, retries to success, first-pass gate rate, policy denials, tool latency, and cost per successful task help explain the mechanism. They are not DORA, SPACE, or DevEx metrics, nor are they universal standards.",
+          "Tokens, prompts, agent runs, PR counts, and generated lines can help operate the platform, but they do not prove productivity. Do not use these counts to rank individuals.",
+          "A balanced scorecard combines product outcomes, requirement-to-production lead time, the five DORA metrics per service, DevEx feedback latency and cognitive load, agentic intervention and retry diagnostics, and cost per accepted change. Measure in the context of each service and team."
+        ]
+      },
+      "summary": {
+        "pt-BR": "DORA mede performance de delivery; SPACE mede produtividade multidimensional; DevEx mede experiência e fricção. Diagnósticos agentic explicam o mecanismo, mas não substituem outcomes. Evite rankings individuais por atividade.",
+        "en": "DORA measures delivery performance; SPACE measures multidimensional productivity; DevEx measures developer experience and friction. Agentic diagnostics explain mechanisms but do not replace outcomes. Avoid individual rankings based on activity."
+      }
+    }
+  ]
+}
