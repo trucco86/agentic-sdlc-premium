@@ -301,6 +301,31 @@
         "Sandboxing limits execution; approval authorizes crossing a boundary. Neither substitutes for the other.",
         "External content is treated as untrusted input. Model output is never the sole authorization mechanism."
       ]
+    },
+    {
+      "chapter_id": "chapter-12-distributed-reliability-platform-and-governance",
+      "source_pdf_pages": [
+        105,
+        106,
+        107
+      ],
+      "printed_pages": [
+        97,
+        98,
+        99
+      ],
+      "status": "draft_translation",
+      "technical_review": "pending",
+      "editorial_review": "pending",
+      "approved": false,
+      "incorporated": false,
+      "notes": [
+        "Covers source lessons 17–19 on PDF pages 105–107.",
+        "The platform and governance topics overlap with earlier pilot chapters; this chapter preserves the source's later, scale-oriented treatment and requires editorial deduplication.",
+        "Retries are bounded because they add load and can amplify outages. Retry only transient failures and make side effects idempotent.",
+        "Control-plane and execution-plane components are illustrative architecture patterns, not mandatory standards.",
+        "SLSA provenance improves build traceability but does not by itself establish dependency security or overall software safety."
+      ]
     }
   ],
   "notes": [
@@ -316,6 +341,7 @@
     "An eighth bilingual draft covers a vendor-neutral end-to-end example, software tests vs. agent evaluations, independent quality gates, and least-privilege sandboxing (PDF pages 67–70).",
     "A ninth bilingual draft covers agentic CI/CD, agent-native observability/Task Trace, human oversight, multi-agent coordination, and durable execution/state/memory (PDF pages 71–75).",
     "A tenth bilingual draft covers requirements engineering, intent-to-outcome traceability, Spec-Driven Development, and Context Engineering (PDF pages 86–89).",
-    "An eleventh bilingual draft covers software tests vs. agent evaluations, independent quality gates and policy enforcement, and sandbox/identity defenses against prompt injection (PDF pages 97–99)."
+    "An eleventh bilingual draft covers software tests vs. agent evaluations, independent quality gates and policy enforcement, and sandbox/identity defenses against prompt injection (PDF pages 97–99).",
+    "A twelfth bilingual draft covers distributed reliability (timeouts, bounded retries, backoff/jitter, idempotency and overload protection), shared agent-platform architecture, and governance/supply-chain/incident response (PDF pages 105–107)."
   ]
 }
