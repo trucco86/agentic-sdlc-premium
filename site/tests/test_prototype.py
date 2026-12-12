@@ -69,7 +69,7 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(ledger["status"], "pilot_in_progress")
         self.assertEqual(ledger["source_content_language"], "pt-BR")
         self.assertEqual(ledger["target_content_language"], "en")
-        self.assertEqual(len(ledger["chapters"]), 9)
+        self.assertEqual(len(ledger["chapters"]), 10)
         self.assertEqual(ledger["chapters"][0]["status"], "draft_translation")
         self.assertFalse(ledger["chapters"][0]["approved"])
 
@@ -238,6 +238,25 @@ class PrototypeTests(unittest.TestCase):
         self.assertIn("idempotent effects", " ".join(durability["paragraphs"]["en"]))
         self.assertIn("chapter-09-agentic-cicd-observability-autonomy-multiagent-durability", self.content)
         self.assertIn('href="#chapter-09"', self.content)
+
+
+    def test_tenth_bilingual_chapter_is_versioned_and_unapproved(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-10-requirements-and-context-engineering.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        self.assertEqual(chapter["source"]["pdf_pages"], [86, 87, 88, 89])
+        self.assertEqual(chapter["source"]["printed_pages"], [77, 78, 79, 80])
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+        self.assertEqual(len(chapter["sections"]), 2)
+        for section in chapter["sections"]:
+            self.assertEqual(len(section["paragraphs"]["pt-BR"]), len(section["paragraphs"]["en"]))
+        requirements = chapter["sections"][0]
+        self.assertIn("not a universal", " ".join(requirements["paragraphs"]["en"]).lower())
+        context = chapter["sections"][1]
+        self.assertIn("Progressive disclosure", " ".join(context["paragraphs"]["en"]))
+        self.assertIn("chapter-10-requirements-and-context-engineering", self.content)
+        self.assertIn('href="#chapter-10"', self.content)
 
 
     def test_controlled_glossary_has_bilingual_terms_and_usage_rules(self):
