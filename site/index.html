@@ -49,6 +49,7 @@ footer{max-width:1100px;margin:20px auto;padding:20px;color:#94a9c2;font-size:14
     <a href="#chapter-06" data-i18n="chapter06Nav">Capítulo 6: economia, operating model e arquitetura</a>
     <a href="#chapter-07" data-i18n="chapter07Nav">Capítulo 7: knowledge, identidade, FinOps e capstone</a>
     <a href="#chapter-08" data-i18n="chapter08Nav">Capítulo 8: exemplo end-to-end, evals e segurança</a>
+    <a href="#chapter-09" data-i18n="chapter09Nav">Capítulo 9: CI/CD, observabilidade, autonomia e durabilidade</a>
     <a href="#lesson" data-i18n="lessonNav">Aula piloto</a>
     <a href="#example" data-i18n="exampleNav">Exemplo prático</a>
     <a href="#traceability" data-i18n="traceNav">Rastreabilidade</a>
@@ -68,6 +69,7 @@ footer{max-width:1100px;margin:20px auto;padding:20px;color:#94a9c2;font-size:14
     <section id="chapter-06" aria-live="polite"></section>
     <section id="chapter-07" aria-live="polite"></section>
     <section id="chapter-08" aria-live="polite"></section>
+    <section id="chapter-09" aria-live="polite"></section>
     <section id="lesson">
       <h2 data-i18n="lessonTitle">Aula piloto: especificações verificáveis</h2>
       <p><strong data-i18n="objective">Objetivo:</strong> <span data-i18n="objectiveBody">transformar uma solicitação vaga em critérios testáveis antes de permitir alterações por agentes.</span></p>
@@ -107,7 +109,7 @@ And ambas as respostas apontam para o mesmo pedido</code></pre>
 const copy = {
   "pt-BR": {
     status:"PROTÓTIPO PRIVADO • NÃO PUBLICADO",subtitle:"Uma trilha versionada para estudar engenharia de software com agentes, verificação e governança.",
-    navLabel:"Navegação do conteúdo",track:"Trilha de aprendizado",overviewNav:"Visão geral",chapter01Nav:"Capítulo piloto: da IA assistiva ao Agentic SDLC",chapter02Nav:"Capítulo 2: verificação e segurança",chapter03Nav:"Capítulo 3: modelo operacional de engenharia agentic",chapter04Nav:"Capítulo 4: Agent Platform e control plane",chapter05Nav:"Capítulo 5: segurança, rollout e métricas",chapter06Nav:"Capítulo 6: economia, operating model e arquitetura",chapter07Nav:"Capítulo 7: knowledge, identidade, FinOps e capstone",chapter08Nav:"Capítulo 8: exemplo end-to-end, evals e segurança",chapterLoading:"Carregando capítulo piloto...",lessonNav:"Aula piloto",exampleNav:"Exemplo prático",traceNav:"Rastreabilidade",nextNav:"Próximos passos",
+    navLabel:"Navegação do conteúdo",track:"Trilha de aprendizado",overviewNav:"Visão geral",chapter01Nav:"Capítulo piloto: da IA assistiva ao Agentic SDLC",chapter02Nav:"Capítulo 2: verificação e segurança",chapter03Nav:"Capítulo 3: modelo operacional de engenharia agentic",chapter04Nav:"Capítulo 4: Agent Platform e control plane",chapter05Nav:"Capítulo 5: segurança, rollout e métricas",chapter06Nav:"Capítulo 6: economia, operating model e arquitetura",chapter07Nav:"Capítulo 7: knowledge, identidade, FinOps e capstone",chapter08Nav:"Capítulo 8: exemplo end-to-end, evals e segurança",chapter09Nav:"Capítulo 9: CI/CD, observabilidade, autonomia e durabilidade",chapterLoading:"Carregando capítulo piloto...",lessonNav:"Aula piloto",exampleNav:"Exemplo prático",traceNav:"Rastreabilidade",nextNav:"Próximos passos",
     overviewTitle:"Visão geral",overviewBody:"Agentic SDLC é a aplicação de agentes de IA em etapas do ciclo de desenvolvimento, com critérios de aceite, validação automatizada e revisão humana proporcional ao risco.",
     editorialState:"Estado editorial:",noticeBody:"este conteúdo é demonstrativo. A apostila V0.6, com 323 páginas, ainda não foi migrada para esta experiência nem traduzida integralmente. Este protótipo não substitui a fonte canônica.",
     lessonTitle:"Aula piloto: especificações verificáveis",objective:"Objetivo:",objectiveBody:"transformar uma solicitação vaga em critérios testáveis antes de permitir alterações por agentes.",
@@ -124,7 +126,7 @@ const copy = {
   },
   "en": {
     status:"PRIVATE PROTOTYPE • NOT PUBLISHED",subtitle:"A versioned learning path for software engineering with agents, verification, and governance.",
-    navLabel:"Content navigation",track:"Learning path",overviewNav:"Overview",chapter01Nav:"Pilot chapter: from AI assistance to Agentic SDLC",chapter02Nav:"Chapter 2: verification and security",chapter03Nav:"Chapter 3: agentic engineering operating model",chapter04Nav:"Chapter 4: agent platforms and control planes",chapter05Nav:"Chapter 5: security, progressive rollouts, and metrics",chapter06Nav:"Chapter 6: economics, operating model, and architecture",chapter07Nav:"Chapter 7: knowledge, identity, FinOps, and capstone",chapter08Nav:"Chapter 8: end-to-end example, evaluations, and security",chapterLoading:"Loading pilot chapter...",lessonNav:"Pilot lesson",exampleNav:"Practical example",traceNav:"Traceability",nextNav:"Next steps",
+    navLabel:"Content navigation",track:"Learning path",overviewNav:"Overview",chapter01Nav:"Pilot chapter: from AI assistance to Agentic SDLC",chapter02Nav:"Chapter 2: verification and security",chapter03Nav:"Chapter 3: agentic engineering operating model",chapter04Nav:"Chapter 4: agent platforms and control planes",chapter05Nav:"Chapter 5: security, progressive rollouts, and metrics",chapter06Nav:"Chapter 6: economics, operating model, and architecture",chapter07Nav:"Chapter 7: knowledge, identity, FinOps, and capstone",chapter08Nav:"Chapter 8: end-to-end example, evaluations, and security",chapter09Nav:"Chapter 9: CI/CD, observability, autonomy, and durability",chapterLoading:"Loading pilot chapter...",lessonNav:"Pilot lesson",exampleNav:"Practical example",traceNav:"Traceability",nextNav:"Next steps",
     overviewTitle:"Overview",overviewBody:"Agentic SDLC applies AI agents to stages of the software development lifecycle, with acceptance criteria, automated validation, and human review proportional to risk.",
     editorialState:"Editorial status:",noticeBody:"this is demonstration content. The 323-page V0.6 handbook has not yet been migrated into this experience or fully translated. This prototype does not replace the canonical source.",
     lessonTitle:"Pilot lesson: verifiable specifications",objective:"Objective:",objectiveBody:"turn a vague request into testable criteria before allowing agents to make changes.",
@@ -205,11 +207,12 @@ async function renderChapter() {
         "chapter-05-security-rollout-and-engineering-metrics",
         "chapter-06-economics-operating-model-and-reference-architecture",
         "chapter-07-knowledge-identity-finops-production-lab",
-        "chapter-08-end-to-end-worked-example-agent-validation"
+        "chapter-08-end-to-end-worked-example-agent-validation",
+        "chapter-09-agentic-cicd-observability-autonomy-multiagent-durability"
       ].map(id => fetch("content/chapters/" + id + ".json")
         .then(response => { if (!response.ok) throw new Error("Chapter unavailable: " + id); return response.json(); })));
     }
-    const [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08] = await chapterLoadPromise;
+    const [chapter01, chapter02, chapter03, chapter04, chapter05, chapter06, chapter07, chapter08, chapter09] = await chapterLoadPromise;
     appendChapter(host, chapter01);
     const secondHost = document.getElementById("chapter-02");
     appendChapter(secondHost, chapter02);
@@ -219,6 +222,7 @@ async function renderChapter() {
     appendChapter(document.getElementById("chapter-06"), chapter06);
     appendChapter(document.getElementById("chapter-07"), chapter07);
     appendChapter(document.getElementById("chapter-08"), chapter08);
+    appendChapter(document.getElementById("chapter-09"), chapter09);
   } catch (error) {
     host.textContent = locale === "en" ? "The learning chapters could not be loaded." : "Não foi possível carregar os capítulos da trilha.";
   }
