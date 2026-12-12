@@ -55,6 +55,7 @@ footer{max-width:1100px;margin:20px auto;padding:20px;color:#94a9c2;font-size:14
       <div class="notice"><strong data-i18n="editorialState">Estado editorial:</strong> <span data-i18n="noticeBody">este conteúdo é demonstrativo. A apostila V0.6, com 323 páginas, ainda não foi migrada para esta experiência nem traduzida integralmente. Este protótipo não substitui a fonte canônica.</span></div>
     </section>
     <section id="chapter-01" aria-live="polite"><p data-i18n="chapterLoading">Carregando capítulo piloto...</p></section>
+    <section id="chapter-02" aria-live="polite"></section>
     <section id="lesson">
       <h2 data-i18n="lessonTitle">Aula piloto: especificações verificáveis</h2>
       <p><strong data-i18n="objective">Objetivo:</strong> <span data-i18n="objectiveBody">transformar uma solicitação vaga em critérios testáveis antes de permitir alterações por agentes.</span></p>
@@ -192,13 +193,8 @@ async function renderChapter() {
     }
     const [chapter01, chapter02] = await chapterLoadPromise;
     appendChapter(host, chapter01);
-    const previous = document.getElementById("chapter-02");
-    if (previous) previous.remove();
-    const secondHost = document.createElement("section");
-    secondHost.id = chapter02.id;
-    secondHost.setAttribute("aria-live", "polite");
+    const secondHost = document.getElementById("chapter-02");
     appendChapter(secondHost, chapter02);
-    host.after(secondHost);
   } catch (error) {
     host.textContent = locale === "en" ? "The learning chapters could not be loaded." : "Não foi possível carregar os capítulos da trilha.";
   }
