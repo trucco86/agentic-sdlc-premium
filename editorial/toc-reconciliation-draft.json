@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "source": {
+    "filename": "Agentic_SDLC_V06_REVISAO_DIDATICA_3_PAGINAS_NAO_PUBLICAR.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": 323
+  },
+  "status": "toc_reconciliation_draft",
+  "extraction": {
+    "method": "PyMuPDF page text extraction; candidate headings matched after the printed contents pages",
+    "contents_declared_numbered_items": 33,
+    "candidate_heading_count": 35,
+    "candidate_start_pages_are_1_based": true
+  },
+  "notes": [
+    "This is a reconciliation aid, not a validated table of contents.",
+    "The printed contents lists 33 numbered items, while the page-text scan identifies 35 candidate headings. The discrepancy is unresolved.",
+    "The first four entries contain duplicated printed numbers (1, 1, 2, 2); their hierarchy is unresolved.",
+    "Candidate end pages are calculated as the page before the next candidate start. They are provisional and may include visual inserts, appendices, or repeated content.",
+    "Candidate start pages are based on extracted text, not visual page-by-page editorial confirmation.",
+    "Do not use this draft to publish navigation or claim complete chapter coverage."
+  ],
+  "candidates": [
+    {
+      "candidate_order": 1,
+      "title": "Da IA assistiva ao Agentic SDLC",
+      "start_pdf_page": 10,
+      "end_pdf_page": 10,
+      "provisional_level": "unresolved_numbering_hierarchy",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 2,
+      "title": "Qual é a diferença operacional entre workflow e agent?",
+      "start_pdf_page": 11,
+      "end_pdf_page": 11,
+      "provisional_level": "unresolved_numbering_hierarchy",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 3,
+      "title": "Por que “mais autonomia do modelo” não é sinônimo de “mais segurança do sistema”?",
+      "start_pdf_page": 12,
+      "end_pdf_page": 12,
+      "provisional_level": "unresolved_numbering_hierarchy",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 4,
+      "title": "Anatomia de um agente: loop, estado, tools e feedback",
+      "start_pdf_page": 13,
+      "end_pdf_page": 13,
+      "provisional_level": "unresolved_numbering_hierarchy",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 5,
+      "title": "Intent, requisitos, specs e critérios de aceitação",
+      "start_pdf_page": 14,
+      "end_pdf_page": 17,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 6,
+      "title": "Context Engineering",
+      "start_pdf_page": 18,
+      "end_pdf_page": 19,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 7,
+      "title": "Codebase preparada para agentes",
+      "start_pdf_page": 20,
+      "end_pdf_page": 20,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 8,
+      "title": "Instruções persistentes no repositório",
+      "start_pdf_page": 21,
+      "end_pdf_page": 21,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 9,
+      "title": "Harness Engineering",
+      "start_pdf_page": 22,
+      "end_pdf_page": 23,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 10,
+      "title": "Tools, Skills, MCP e A2A",
+      "start_pdf_page": 24,
+      "end_pdf_page": 27,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 11,
+      "title": "Testes, feedback loops e evals",
+      "start_pdf_page": 28,
+      "end_pdf_page": 28,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 12,
+      "title": "Quality Gates, Policy as Code e deterministic enforcement",
+      "start_pdf_page": 29,
+      "end_pdf_page": 29,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 13,
+      "title": "Sandbox, identidade, secrets e prompt injection",
+      "start_pdf_page": 30,
+      "end_pdf_page": 30,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 14,
+      "title": "Agentic CI/CD e progressive delivery",
+      "start_pdf_page": 31,
+      "end_pdf_page": 43,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 15,
+      "title": "Observabilidade e auditabilidade",
+      "start_pdf_page": 44,
+      "end_pdf_page": 44,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 16,
+      "title": "Human oversight e autonomia baseada em risco",
+      "start_pdf_page": 45,
+      "end_pdf_page": 45,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 17,
+      "title": "Multi-agent e concorrência",
+      "start_pdf_page": 46,
+      "end_pdf_page": 46,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 18,
+      "title": "Estado, memória, durabilidade e long-running execution",
+      "start_pdf_page": 47,
+      "end_pdf_page": 47,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 19,
+      "title": "Reliability patterns para agents e tools",
+      "start_pdf_page": 48,
+      "end_pdf_page": 48,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 20,
+      "title": "Agent Platform e control plane em escala",
+      "start_pdf_page": 49,
+      "end_pdf_page": 53,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 21,
+      "title": "Segurança e governança em escala",
+      "start_pdf_page": 54,
+      "end_pdf_page": 54,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 22,
+      "title": "Rollout progressivo e evolução de autonomia",
+      "start_pdf_page": 55,
+      "end_pdf_page": 55,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 23,
+      "title": "Métricas: DORA, SPACE, DevEx e diagnósticos agentic",
+      "start_pdf_page": 56,
+      "end_pdf_page": 57,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 24,
+      "title": "Economia, capacidade e eficiência",
+      "start_pdf_page": 58,
+      "end_pdf_page": 58,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 25,
+      "title": "Operating model e responsabilidades",
+      "start_pdf_page": 59,
+      "end_pdf_page": 60,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 26,
+      "title": "Arquitetura de referência e maturidade",
+      "start_pdf_page": 61,
+      "end_pdf_page": 61,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 27,
+      "title": "Knowledge Architecture, RAG e grounding",
+      "start_pdf_page": 62,
+      "end_pdf_page": 62,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 28,
+      "title": "Agent Identity, delegation e authorization",
+      "start_pdf_page": 63,
+      "end_pdf_page": 63,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 29,
+      "title": "LLMOps, FinOps e unit economics de agentes",
+      "start_pdf_page": 64,
+      "end_pdf_page": 64,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 30,
+      "title": "Production Lab e capstone",
+      "start_pdf_page": 65,
+      "end_pdf_page": 66,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 31,
+      "title": "Exemplo agnóstico end-to-end",
+      "start_pdf_page": 67,
+      "end_pdf_page": 77,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 32,
+      "title": "Readiness checklist e anti-patterns",
+      "start_pdf_page": 78,
+      "end_pdf_page": 78,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 33,
+      "title": "Glossário",
+      "start_pdf_page": 79,
+      "end_pdf_page": 80,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 34,
+      "title": "Referências essenciais",
+      "start_pdf_page": 81,
+      "end_pdf_page": 81,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    },
+    {
+      "candidate_order": 35,
+      "title": "Revisão em 5 minutos",
+      "start_pdf_page": 82,
+      "end_pdf_page": null,
+      "provisional_level": "provisional_top_level",
+      "confidence": "text_extraction_candidate",
+      "needs_manual_review": true
+    }
+  ]
+}
