@@ -203,9 +203,10 @@
         "en": "OpenAI: Harness engineering"
       },
       "url": "https://openai.com/index/harness-engineering/",
-      "supports": [
-        "repository knowledge as system of record, progressive disclosure, enforceable architecture, feedback loops, limits of generalization"
-      ]
+      "supports": {
+        "en": "repository knowledge as system of record, progressive disclosure, enforceable architecture, feedback loops, limits of generalization",
+        "pt-BR": "conhecimento do repositório como fonte de verdade, progressive disclosure, arquitetura verificável, ciclos de feedback e limites de generalização"
+      }
     },
     {
       "id": "mcp-security",
@@ -214,9 +215,10 @@
         "en": "Model Context Protocol: Security and Trust & Safety"
       },
       "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/index.mdx",
-      "supports": [
-        "user consent, tool safety, privacy, authorization and implementation responsibilities"
-      ]
+      "supports": {
+        "en": "user consent, tool safety, privacy, authorization and implementation responsibilities",
+        "pt-BR": "consentimento do usuário, segurança de ferramentas, privacidade, autorização e responsabilidades de implementação"
+      }
     },
     {
       "id": "mcp-tools",
@@ -225,9 +227,10 @@
         "en": "Model Context Protocol: Tools"
       },
       "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx",
-      "supports": [
-        "tool invocation model, human ability to deny tool calls, visibility and confirmation UX"
-      ]
+      "supports": {
+        "en": "tool invocation model, human ability to deny tool calls, visibility and confirmation UX",
+        "pt-BR": "modelo de invocação de ferramentas, capacidade humana de negar chamadas, visibilidade e confirmação na interface"
+      }
     },
     {
       "id": "a2a-spec",
@@ -236,9 +239,10 @@
         "en": "Agent2Agent: Specification 1.0.0"
       },
       "url": "https://github.com/a2aproject/A2A/blob/main/docs/specification.md",
-      "supports": [
-        "agent discovery, task collaboration, authentication and authorization"
-      ]
+      "supports": {
+        "en": "agent discovery, task collaboration, authentication and authorization",
+        "pt-BR": "descoberta de agentes, colaboração em tarefas, autenticação e autorização"
+      }
     }
   ]
 }
