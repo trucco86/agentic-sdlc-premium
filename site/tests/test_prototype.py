@@ -431,8 +431,6 @@ class PrototypeTests(unittest.TestCase):
         self.assertFalse(chapter["review"]["incorporated"])
 
 
-if __name__ == "__main__":
-    unittest.main()
 
     def test_all_chapter_navigation_links_resolve_to_loaded_chapter_sections(self):
         for number in range(1, 13):
@@ -476,3 +474,5 @@ if __name__ == "__main__":
                     self.assertIn("pt-BR", reference["title"])
                     self.assertIn("en", reference["title"])
 
+if __name__ == "__main__":
+    unittest.main()
