@@ -208,7 +208,7 @@ function appendChapter(host, chapter) {
       item.append(link);
       if (Array.isArray(reference.supports) && reference.supports.length) {
         const detail = document.createElement("span");
-        detail.textContent = " (" + reference.supports.join("; ") + ")";
+        detail.textContent = " (" + (reference.supports[locale] || reference.supports.en || "").toString() + ")";
         item.append(detail);
       }
       list.append(item);
