@@ -116,7 +116,8 @@
       "notes": [
         "Bilingual draft covers the control plane/execution plane distinction and shared agent-platform capabilities.",
         "The source explicitly frames model gateways, agent registries, and the proposed composition as illustrative patterns rather than mandatory standard components.",
-        "Independent technical and editorial review are pending."
+        "Independent technical and editorial review are pending.",
+        "Primary contextual references added for agent runtime architecture, zero-trust access, workload identity, and MCP tools. These sources do not convert the illustrative composition into a mandatory standard."
       ]
     },
     {
