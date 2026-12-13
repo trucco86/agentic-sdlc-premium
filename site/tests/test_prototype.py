@@ -340,9 +340,6 @@ class PrototypeTests(unittest.TestCase):
         self.assertEqual(inventory["bookmarks"][45]["pdf_page"], 311)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     def test_chapters_two_and_three_render_source_references(self):
         for slug in (
             "chapter-02-verification-and-security-controls",
@@ -357,3 +354,7 @@ if __name__ == "__main__":
                 self.assertIn("en", reference["title"])
         self.assertIn("Sources and references", (SITE / "index.html").read_text(encoding="utf-8"))
         self.assertIn("Fontes e referências", (SITE / "index.html").read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    unittest.main()
