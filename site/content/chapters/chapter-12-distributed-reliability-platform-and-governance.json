@@ -1,0 +1,120 @@
+{
+  "id": "chapter-12-distributed-reliability-platform-and-governance",
+  "title": {
+    "pt-BR": "Confiabilidade Distribuída, Agent Platform e Governança em Escala",
+    "en": "Distributed Reliability, Agent Platforms, and Governance at Scale"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      105,
+      106,
+      107
+    ],
+    "printed_pages": [
+      97,
+      98,
+      99
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "Covers source lessons 17–19 on PDF pages 105–107.",
+    "The platform and governance topics overlap with earlier pilot chapters; this chapter preserves the source's later, scale-oriented treatment and requires editorial deduplication.",
+    "Retries are bounded because they add load and can amplify outages. Retry only transient failures and make side effects idempotent.",
+    "Control-plane and execution-plane components are illustrative architecture patterns, not mandatory standards.",
+    "SLSA provenance improves build traceability but does not by itself establish dependency security or overall software safety."
+  ],
+  "sections": [
+    {
+      "id": "distributed-systems-reliability",
+      "title": {
+        "pt-BR": "Confiabilidade distribuída: timeout, retry, backoff e overload",
+        "en": "Distributed Reliability: Timeouts, Retries, Backoff, and Overload"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Agentes em produção dependem de redes, APIs, model providers, filas, repositórios e CI. Falhas não se limitam a respostas incorretas do modelo: loops de retry, operações duplicadas, overload e cascading failures podem transformar uma degradação localizada em incidente sistêmico.",
+          "Defina timeout explícito, limite tentativas e use exponential backoff com jitter para falhas transitórias. Não repita indefinidamente e não faça retry de erros permanentes, como validação inválida ou autorização negada. Retries adicionam carga à dependência que já pode estar degradada.",
+          "Operações com side effects precisam de semântica idempotente. A mesma solicitação lógica deve poder ser repetida sem duplicar o efeito, usando idempotency keys, operation IDs ou mecanismos de reconciliação.",
+          "Proteja o sistema com retry budgets, rate limiting, bounded queues, admission control e load shedding. Graceful degradation pode preservar funções essenciais quando uma dependência está indisponível. O objetivo é impedir que agentes concorrentes amplifiquem uma falha.",
+          "Se um provider de notificação responde 503, cada execução deve respeitar timeout, retry budget e jitter. Se a fila ultrapassar o limite, reduza a admissão de trabalho, aplique fallback seguro ou escale a falha, em vez de insistir indefinidamente."
+        ],
+        "en": [
+          "Production agents depend on networks, APIs, model providers, queues, repositories, and CI. Failures are not limited to incorrect model responses: retry loops, duplicate operations, overload, and cascading failures can turn a localized degradation into a systemic incident.",
+          "Set explicit timeouts, bound attempts, and use exponential backoff with jitter for transient failures. Do not retry indefinitely, and do not retry permanent errors such as invalid input or denied authorization. Retries add load to a dependency that may already be degraded.",
+          "Operations with side effects need idempotent semantics. The same logical request must be safely repeatable without duplicating the effect, using idempotency keys, operation IDs, or reconciliation mechanisms.",
+          "Protect the system with retry budgets, rate limiting, bounded queues, admission control, and load shedding. Graceful degradation can preserve essential functions when a dependency is unavailable. The goal is to prevent concurrent agents from amplifying a failure.",
+          "If a notification provider returns 503, each execution should respect its timeout, retry budget, and jitter. If the queue exceeds its limit, reduce work admission, apply a safe fallback, or escalate the failure instead of retrying indefinitely."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Retry é carga adicional. Limite tentativas, aplique backoff com jitter, use idempotência e proteja dependências contra overload.",
+        "en": "A retry is additional load. Bound attempts, use backoff with jitter, apply idempotency, and protect dependencies from overload."
+      }
+    },
+    {
+      "id": "shared-agent-platform-architecture",
+      "title": {
+        "pt-BR": "Agent Platform: control plane e execution plane",
+        "en": "Agent Platforms: Control Plane and Execution Plane"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Quando dezenas ou centenas de equipes adotam agentes, cada repositório não deveria reinventar identidade, sandbox, telemetria, policy e integração de tools. Uma plataforma compartilhada reduz variação e custo operacional, sem retirar das equipes a autonomia sobre domínio, specs e testes.",
+          "O control plane coordena identidade, policy, roteamento, estado, quotas, catálogo e lifecycle. O execution plane hospeda sandboxes e workers onde código e tools são executados. Separar decisão e coordenação do ambiente de execução pode reduzir exposição de credenciais e facilitar escala e durabilidade.",
+          "Capacidades compartilhadas podem incluir identity broker e credenciais curtas, policy engine, authorization service, tool/MCP gateway e catálogo, fleet de sandboxes, lifecycle de workspaces, model/provider gateway quando necessário, armazenamento de estado e checkpoints, backbone de telemetria e auditoria e integração de artefatos e proveniência.",
+          "Model gateway, agent registry e a composição proposta são padrões arquiteturais ilustrativos, não componentes obrigatórios de um standard. A decisão depende de escala, risco, requisitos regulatórios e stack existente. Evite construir um control plane centralizado antes de demonstrar a necessidade operacional.",
+          "Em um cenário multi-equipe, a plataforma compartilha sandbox e identity broker. Cada repositório continua dono de suas specs, testes e instruções locais. A plataforma padroniza controles transversais; o conhecimento de domínio permanece próximo do código."
+        ],
+        "en": [
+          "When dozens or hundreds of teams adopt agents, each repository should not have to reinvent identity, sandboxing, telemetry, policy, and tool integration. A shared platform reduces variation and operating cost without taking domain, specification, and test ownership away from teams.",
+          "The control plane coordinates identity, policy, routing, state, quotas, catalogs, and lifecycle. The execution plane hosts sandboxes and workers where code and tools run. Separating decisions and coordination from the execution environment can reduce credential exposure and improve scale and durability.",
+          "Shared capabilities may include an identity broker and short-lived credentials, a policy engine, an authorization service, a tool/MCP gateway and catalog, a sandbox fleet, workspace lifecycle management, a model/provider gateway where needed, state and checkpoint storage, a telemetry and audit backbone, and artifact and provenance integration.",
+          "A model gateway, agent registry, and the proposed composition are illustrative architectural patterns, not mandatory components of a standard. The decision depends on scale, risk, regulatory requirements, and the existing stack. Avoid building a centralized control plane before demonstrating the operational need.",
+          "In a multi-team scenario, the platform shares sandboxing and an identity broker. Each repository remains responsible for its own specifications, tests, and local instructions. The platform standardizes cross-cutting controls; domain knowledge stays close to the code."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Compartilhe controles transversais, não o conhecimento de domínio. Separe control plane de execução quando risco, escala e durabilidade justificarem.",
+        "en": "Share cross-cutting controls, not domain knowledge. Separate the control plane from execution when risk, scale, and durability justify it."
+      }
+    },
+    {
+      "id": "agent-governance-and-supply-chain",
+      "title": {
+        "pt-BR": "Governança: capabilities, dados, supply chain e incident response",
+        "en": "Governance: Capabilities, Data, Supply Chains, and Incident Response"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Em escala, o risco vai além de um agente executar uma ação incorreta. Inclui dependências e tools de terceiros, classificação de dados, policy drift, memory poisoning, autonomia excessiva, mudanças de modelo/provider e capacidade de responder a incidentes.",
+          "Modele ameaças por capability: o que cada agente pode ler, escrever, executar, transmitir e autorizar? Classifique ações por impacto, reversibilidade e sensibilidade. Considere tool abuse, privilege escalation, data exfiltration, memory poisoning, cascading failures e supply-chain attacks.",
+          "Agentes aceleram mudanças e podem instalar dependências ou gerar artefatos. Proveniência SLSA ajuda a demonstrar origem e processo de build, mas não substitui análise de dependências, assinatura, controle de integridade ou gestão de vulnerabilidades.",
+          "Prompts, argumentos de tools, outputs, memória e telemetria podem conter dados sensíveis. Classifique dados, minimize coleta, aplique redaction e retenção, isole tenants e sessões e evite armazenar secrets ou dados pessoais sem necessidade. Logs detalhados podem se tornar um segundo canal de vazamento.",
+          "Governança não pode depender apenas de instruções no prompt. Use policies versionadas, separation of duties para ações críticas, audit central com minimização de dados e security evals após mudanças materiais. Um incident playbook deve prever revogar identidade, interromper execuções, colocar artefatos em quarentena, fazer rollback e preservar evidências.",
+          "Se um MCP server de terceiro mudar seu comportamento, gateway e policy devem restringir endpoints, autenticar o servidor, fixar versões quando aplicável, limitar escopo e registrar chamadas. Security evals devem detectar tentativas de acesso fora da política."
+        ],
+        "en": [
+          "At scale, risk extends beyond an agent performing an incorrect action. It includes third-party dependencies and tools, data classification, policy drift, memory poisoning, excessive autonomy, model/provider changes, and incident response capability.",
+          "Threat-model each capability: what can each agent read, write, execute, transmit, and authorize? Classify actions by impact, reversibility, and sensitivity. Consider tool abuse, privilege escalation, data exfiltration, memory poisoning, cascading failures, and supply-chain attacks.",
+          "Agents accelerate change and may install dependencies or generate artifacts. SLSA provenance helps demonstrate origin and build process, but it does not replace dependency analysis, signing, integrity controls, or vulnerability management.",
+          "Prompts, tool arguments, outputs, memory, and telemetry may contain sensitive data. Classify data, minimize collection, apply redaction and retention, isolate tenants and sessions, and avoid storing secrets or personal data without a need. Detailed logs can become a second leakage channel.",
+          "Governance cannot rely on prompt instructions alone. Use versioned policies, separation of duties for critical actions, centralized audit with data minimization, and security evaluations after material changes. An incident playbook should cover identity revocation, stopping runs, quarantining artifacts, rollback, and evidence preservation.",
+          "If a third-party MCP server changes its behavior, gateways and policies should restrict endpoints, authenticate the server, pin versions where applicable, limit scope, and record calls. Security evaluations should detect attempts to access resources outside policy."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Governança controla capabilities e efeitos. Trate tools e memória como fronteiras de confiança e prepare revogação, contenção e resposta a incidentes.",
+        "en": "Governance controls capabilities and effects. Treat tools and memory as trust boundaries, and prepare revocation, containment, and incident response."
+      }
+    }
+  ]
+}

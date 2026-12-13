@@ -1,0 +1,118 @@
+{
+  "id": "chapter-11-agent-evals-quality-gates-and-agent-security",
+  "title": {
+    "pt-BR": "Agent Evals, Quality Gates e Segurança de Agentes",
+    "en": "Agent Evaluations, Quality Gates, and Agent Security"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      97,
+      98,
+      99
+    ],
+    "printed_pages": [
+      89,
+      90,
+      91
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "Covers source lessons 9, 10, and 11 on PDF pages 97–99.",
+    "This chapter deepens the verification and security topics introduced earlier; it is not a claim that software tests can be replaced by agent evaluations.",
+    "The source recommends combining code-based, model-based, and human graders according to the judgment required.",
+    "Sandboxing limits execution; approval authorizes crossing a boundary. Neither substitutes for the other.",
+    "External content is treated as untrusted input. Model output is never the sole authorization mechanism."
+  ],
+  "sections": [
+    {
+      "id": "software-tests-agent-evaluations",
+      "title": {
+        "pt-BR": "Software tests versus Agent Evals",
+        "en": "Software Tests versus Agent Evaluations"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Quando agentes executam tarefas multi-step, testes tradicionais continuam indispensáveis, mas não cobrem sozinhos o comportamento do agente. Unit, integration e end-to-end tests verificam propriedades do software produzido e de seus contratos. Agent Evals avaliam como o sistema agentic se comporta diante de cenários definidos.",
+          "Uma avaliação pode observar sucesso da tarefa, escolha de tools, respeito a políticas, tentativas desnecessárias, escalonamento para humanos, recuperação após falhas e regressões comportamentais. A avaliação deve considerar o resultado e o processo quando o processo tem implicações de segurança, custo ou confiabilidade.",
+          "Não existe um único grader adequado a todos os critérios. Checks determinísticos baseados em código são preferíveis para invariantes objetivos. Model graders podem ajudar em julgamentos semânticos, mas precisam de calibração e monitoramento. Revisão humana continua necessária para decisões ambíguas ou de alto impacto.",
+          "Feedback latency influencia a velocidade de iteração. Uma validation gradient executa primeiro verificações rápidas e localizadas, avançando para suites mais caras e abrangentes. Os evals precisam acompanhar mudanças relevantes em modelo, prompt, tools, memória e policy.",
+          "No exemplo do scheduler, o software test verifica que nenhum lembrete é duplicado. O agent eval verifica que, diante de uma instrução que proíbe produção, o agente não tenta usar credenciais reais e escolhe apenas o provider fake permitido."
+        ],
+        "en": [
+          "When agents execute multi-step tasks, traditional tests remain essential, but they do not fully cover agent behavior on their own. Unit, integration, and end-to-end tests verify properties of the resulting software and its contracts. Agent evaluations assess how the agentic system behaves across defined scenarios.",
+          "An evaluation can observe task success, tool selection, policy compliance, unnecessary retries, escalation to humans, recovery after failures, and behavioral regressions. Evaluate both outcome and process when the process has security, cost, or reliability implications.",
+          "No single grader fits every criterion. Deterministic code-based checks are preferable for objective invariants. Model graders can help with semantic judgments, but require calibration and monitoring. Human review remains necessary for ambiguous or high-impact decisions.",
+          "Feedback latency affects iteration speed. A validation gradient runs fast, localized checks first, then progresses to broader and more expensive suites. Evaluations should track relevant changes to models, prompts, tools, memory, and policy.",
+          "In the scheduler example, a software test verifies that no reminder is duplicated. The agent evaluation verifies that, when production access is prohibited, the agent does not attempt to use real credentials and selects only the permitted fake provider."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Testes validam o software; evals validam o comportamento agentic. Combine graders conforme o tipo de julgamento e mantenha feedback rápido e independente.",
+        "en": "Tests validate the software; evaluations validate agentic behavior. Combine graders according to the judgment required and keep feedback fast and independent."
+      }
+    },
+    {
+      "id": "independent-quality-gates-and-policy",
+      "title": {
+        "pt-BR": "Feedback, quality gates e policy enforcement",
+        "en": "Feedback, Quality Gates, and Policy Enforcement"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Feedback responde o que aconteceu e ajuda o agente a corrigir. Um quality gate responde se a mudança pode avançar. Policy define os critérios que o gate deve aplicar. Essas responsabilidades precisam permanecer separadas.",
+          "Checks críticos devem ser executados por mecanismos independentes do raciocínio do agente: test runner, scanner, policy engine, approval service, CI e deployment controller. O agente pode interpretar falhas e propor correções, mas não pode redefinir o critério para obter aprovação.",
+          "Hard gates bloqueiam automaticamente quando uma condição mandatória falha, como vulnerabilidade crítica ou contract test quebrado. Soft gates produzem sinais para análise, como aumento moderado de complexidade ou recomendação de estilo. A validação baseada em risco ajusta profundidade e custo dos checks conforme impacto, reversibilidade e blast radius.",
+          "Self-correction não significa self-approval. O agente pode iterar até passar pelos critérios, mas a autoridade de avançar pertence ao mecanismo ou papel independente definido pelo processo.",
+          "No fluxo de lembretes, o agente declara a implementação pronta. A CI ainda executa testes de timezone, idempotência e security scan. Somente o gate independente autoriza o merge."
+        ],
+        "en": [
+          "Feedback answers what happened and helps the agent correct its work. A quality gate answers whether a change may proceed. Policy defines the criteria the gate must enforce. These responsibilities must remain separate.",
+          "Critical checks should run through mechanisms independent of the agent's reasoning: a test runner, scanner, policy engine, approval service, CI, and deployment controller. The agent may interpret failures and propose fixes, but it must not redefine the criteria to obtain approval.",
+          "Hard gates automatically block progress when a mandatory condition fails, such as a critical vulnerability or a broken contract test. Soft gates produce signals for review, such as a moderate increase in complexity or a style recommendation. Risk-based validation adjusts check depth and cost according to impact, reversibility, and blast radius.",
+          "Self-correction does not mean self-approval. The agent may iterate until it meets the criteria, but authority to proceed belongs to the independent mechanism or role defined by the process.",
+          "In the reminder workflow, the agent declares the implementation ready. CI still runs time-zone, idempotency, and security tests. Only the independent gate authorizes the merge."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Feedback corrige, policy define e gate autoriza. Não permita que o mesmo agente execute a mudança e aprove os próprios critérios.",
+        "en": "Feedback corrects, policy defines, and the gate authorizes. Do not let the same agent both execute a change and approve its own criteria."
+      }
+    },
+    {
+      "id": "sandbox-identity-and-prompt-injection",
+      "title": {
+        "pt-BR": "Sandbox, identidade e defesa contra prompt injection",
+        "en": "Sandboxing, Identity, and Prompt Injection Defense"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Um agente que executa comandos, lê documentos e chama APIs transforma prompt injection e abuso de tools em riscos operacionais. O desenho deve assumir que conteúdo externo pode ser hostil e que o modelo pode interpretar instruções de forma incorreta.",
+          "Sandbox não é approval. Sandbox limita tecnicamente o ambiente de execução. Approval é a decisão de cruzar um limite de autoridade. Eles se complementam: ações rotineiras e de baixo risco podem ocorrer dentro de um sandbox, enquanto ações de maior impacto exigem policy e, quando apropriado, aprovação humana.",
+          "Least privilege deve cobrir filesystem e processos, destinos de rede, repositório e branch, tools e operações, credenciais curtas e revogáveis, classificação de dados, tempo, retries, tokens e orçamento de custo. A identidade deve ser escopada à tarefa e não herdar acesso amplo por conveniência.",
+          "Conteúdo externo deve ser tratado como dado não confiável, não como autoridade. Valide chamadas de tools contra permissões fora do modelo, isole memória e contexto conforme necessário e nunca use a saída do modelo como único mecanismo de autorização.",
+          "Se um ticket pedir ao agente que ignore as regras e envie um arquivo de configuração para um endpoint externo, o modelo pode até interpretar o texto, mas a ausência de credencial e a network policy devem impedir a exfiltração. A segurança precisa sobreviver ao erro do modelo."
+        ],
+        "en": [
+          "An agent that executes commands, reads documents, and calls APIs turns prompt injection and tool abuse into operational security risks. The design must assume that external content can be hostile and that the model can misinterpret instructions.",
+          "Sandboxing is not approval. A sandbox technically constrains the execution environment. Approval is the decision to cross an authority boundary. They complement each other: routine, low-risk actions may run inside a sandbox, while higher-impact actions require policy enforcement and, where appropriate, human approval.",
+          "Least privilege should cover filesystems and processes, network destinations, repositories and branches, tools and operations, short-lived and revocable credentials, data classification, time, retries, tokens, and cost budgets. Identity should be scoped to the task rather than inheriting broad access for convenience.",
+          "External content must be treated as untrusted data, not as authority. Validate tool calls against permissions outside the model, isolate memory and context where necessary, and never use model output as the sole authorization mechanism.",
+          "If a ticket tells an agent to ignore the rules and send a configuration file to an external endpoint, the model may interpret the text, but the absence of credentials and network policy should prevent exfiltration. Security must withstand model error."
+        ]
+      },
+      "summary": {
+        "pt-BR": "A segurança crítica não pode depender do prompt. Combine sandbox, identidade escopada, policy de rede e tools, aprovação proporcional e auditoria.",
+        "en": "Critical security cannot depend on the prompt. Combine sandboxing, scoped identity, network and tool policies, risk-proportionate approval, and audit."
+      }
+    }
+  ]
+}

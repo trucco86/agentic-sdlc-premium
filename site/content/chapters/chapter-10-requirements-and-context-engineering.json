@@ -1,0 +1,97 @@
+{
+  "id": "chapter-10-requirements-and-context-engineering",
+  "title": {
+    "pt-BR": "Requirements Engineering, especificações e Context Engineering",
+    "en": "Requirements Engineering, Specifications, and Context Engineering"
+  },
+  "source": {
+    "file": "source/current.pdf",
+    "sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+    "pdf_pages": [
+      86,
+      87,
+      88,
+      89
+    ],
+    "printed_pages": [
+      77,
+      78,
+      79,
+      80
+    ]
+  },
+  "status": "draft_translation",
+  "review": {
+    "technical": "pending",
+    "editorial": "pending",
+    "approved": false,
+    "incorporated": false
+  },
+  "source_notes": [
+    "Translation covers source lessons 3 and 4 from PDF pages 86–89.",
+    "BRD, PRD, and FRD are treated as organizational artifacts, not a universal mandatory taxonomy.",
+    "The source describes Spec Kit as an implementation of an emerging SDD practice, not a replacement for organizational requirements engineering.",
+    "The source's ISO/IEC/IEEE 29148 status statement is time-sensitive and must be revalidated during technical review.",
+    "Context Engineering emphasizes selective, progressive discovery from versioned sources of truth rather than maximizing prompt size."
+  ],
+  "sections": [
+    {
+      "id": "intent-requirements-specs-acceptance",
+      "title": {
+        "pt-BR": "Intent, requirements, specs e acceptance criteria",
+        "en": "Intent, Requirements, Specifications, and Acceptance Criteria"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Quando agentes conseguem implementar, testar e iterar, a qualidade da entrada influencia diretamente o que será executado. Um agente pode construir rapidamente a solução errada se intent, regras, restrições e critérios estiverem ambíguos.",
+          "Não existe um pipeline documental universal. BRD, PRD e FRD são artefatos usados de maneiras diferentes entre organizações. Algumas equipes combinam essas responsabilidades; outras usam nomes e estruturas diferentes. O essencial é preservar as camadas semânticas: por quê (problema, oportunidade, objetivo e outcome); o quê (comportamento, jornada e capacidades); quais regras (requisitos funcionais, não funcionais, policies e restrições); como saber se está correto (acceptance criteria, exemplos, invariantes e métricas); como implementar (arquitetura, interfaces, plano técnico e tasks); e como provar (tests, evals, quality gates, traces e business outcome).",
+          "BRD costuma explicitar a necessidade de negócio, valor, restrições e resultado esperado. PRD descreve o que o produto deve entregar, incluindo jornadas, comportamento, escopo, sucesso e trade-offs. FRD, quando adotado, detalha funções e regras. A Spec torna o comportamento preciso o suficiente para orientar planejamento, decomposição, implementação e validação. Acceptance Criteria convertem expectativas em condições observáveis e testáveis.",
+          "Spec-Driven Development (SDD) estrutura a passagem de Spec para Plan, Tasks e Implement. O GitHub Spec Kit é uma implementação aberta dessa prática emergente, não um substituto universal para requirements engineering. A referência ISO/IEC/IEEE 29148 pode apoiar engenharia de requisitos, mas qualquer afirmação sobre seu status editorial precisa ser conferida na fonte oficial na data da revisão.",
+          "A rastreabilidade desejada conecta Intent -> Requirement -> Spec -> Acceptance Criterion -> Task -> Agent Run -> Commit/PR -> Test/Gate -> Deploy -> Production Outcome. O downstream pode acelerar, mas a ambiguidade no upstream passa a limitar qualidade e previsibilidade.",
+          "No exemplo de checkout, 'implemente pagamento com PIX' deixa decisões críticas implícitas. Uma especificação útil precisa explicitar outcome, estados, idempotência, expiração, boundaries arquiteturais, cenários de aceite e Definition of Done. O objetivo é reduzir o espaço de inferência do agente antes da implementação."
+        ],
+        "en": [
+          "When agents can implement, test, and iterate, input quality directly influences what gets executed. An agent can quickly build the wrong solution when intent, rules, constraints, and acceptance criteria are ambiguous.",
+          "There is no universal documentation pipeline. BRD, PRD, and FRD are artifacts used differently across organizations. Some teams combine these responsibilities; others use different names and structures. What matters is preserving the semantic layers: why (problem, opportunity, objective, and outcome); what (expected behavior, journey, and capabilities); which rules (functional and non-functional requirements, policies, and constraints); how to know it is correct (acceptance criteria, examples, invariants, and metrics); how to implement (architecture, interfaces, technical plan, and tasks); and how to prove it (tests, evaluations, quality gates, traces, and business outcomes).",
+          "A BRD typically clarifies the business need, value, constraints, and expected outcome. A PRD describes what the product must deliver, including journeys, behavior, scope, success measures, and trade-offs. An FRD, where used, details functions and rules. A specification makes behavior precise enough to guide planning, decomposition, implementation, and validation. Acceptance criteria turn expectations into observable and testable conditions.",
+          "Spec-Driven Development (SDD) structures the transition from Spec to Plan, Tasks, and Implement. GitHub Spec Kit is an open implementation of this emerging practice, not a universal replacement for requirements engineering. ISO/IEC/IEEE 29148 may support requirements engineering, but any statement about its publication status must be checked against the official source at the time of review.",
+          "The desired traceability chain connects Intent -> Requirement -> Spec -> Acceptance Criterion -> Task -> Agent Run -> Commit/PR -> Test/Gate -> Deploy -> Production Outcome. Downstream execution may accelerate, but upstream ambiguity becomes a constraint on quality and predictability.",
+          "In a checkout example, 'implement PIX payments' leaves critical decisions implicit. A useful specification must state the outcome, states, idempotency, expiration, architectural boundaries, acceptance scenarios, and Definition of Done. The goal is to reduce the agent's inference space before implementation."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Não confunda nomes de documentos com requisitos universais. Preserve intenção, comportamento, regras, aceite e evidências em uma cadeia rastreável antes de acelerar a implementação.",
+        "en": "Do not confuse document names with universal requirements. Preserve intent, behavior, rules, acceptance, and evidence in a traceable chain before accelerating implementation."
+      }
+    },
+    {
+      "id": "context-engineering-progressive-disclosure",
+      "title": {
+        "pt-BR": "Context Engineering e progressive disclosure",
+        "en": "Context Engineering and Progressive Disclosure"
+      },
+      "paragraphs": {
+        "pt-BR": [
+          "Em tarefas longas, com tools e codebases extensas, o problema deixa de ser apenas como formular um prompt e passa a ser qual estado do mundo o modelo consegue enxergar em cada decisão. Context Engineering projeta seleção, organização, recuperação, prioridade, atualização e descarte das informações usadas durante a execução.",
+          "Contexto é um recurso escasso. Código, specs, logs, histórico, tool outputs e instruções competem pela janela e pela atenção do modelo. Inserir tudo no prompt pode elevar custo e reduzir a relação sinal/ruído. Mais tokens não significam necessariamente mais contexto útil.",
+          "Quatro perguntas orientam o desenho: qual informação é necessária para esta decisão? Qual é a fonte de verdade? Quando deve ser carregada ou reconsultada? Como detectar que ficou obsoleta?",
+          "Progressive disclosure começa com um mapa pequeno e permite descoberta sob demanda. Contexto local, versionado e próximo do código tende a ser mais verificável do que conhecimento copiado de chats ou documentos externos sem rastreabilidade. Um AGENTS.md curto pode apontar para documentação mais profunda, em vez de concentrar todo o conhecimento em um único arquivo.",
+          "Em execuções longas, o contexto pode ficar obsoleto ou ser comprimido. Reconsulte fontes de verdade, use checkpoints e resumos verificáveis e referencie artefatos por identificadores estáveis. Não dependa apenas da memória textual da execução.",
+          "No exemplo do scheduler de lembretes, o agente recebe primeiro a spec e um mapa do repositório. Só carrega a documentação de timezone quando identifica essa dependência e consulta o contrato do provedor quando precisa implementar a chamada externa. Isso reduz context dumping sem ocultar informação necessária."
+        ],
+        "en": [
+          "In long-running tasks involving tools and large codebases, the problem is no longer just how to phrase a prompt. It becomes which state of the world the model can see at each decision point. Context Engineering designs the selection, organization, retrieval, prioritization, updating, and disposal of information used during execution.",
+          "Context is a scarce resource. Code, specifications, logs, history, tool outputs, and instructions compete for the model's context window and attention. Putting everything into a prompt can increase cost and reduce the signal-to-noise ratio. More tokens do not necessarily mean more useful context.",
+          "Four questions guide the design: What information is needed for this decision? What is the source of truth? When should it be loaded or retrieved again? How can staleness be detected?",
+          "Progressive disclosure starts with a small map and enables on-demand discovery. Local, versioned context close to the code is generally more verifiable than knowledge copied from chats or external documents without traceability. A concise AGENTS.md can point to deeper documentation instead of concentrating all knowledge in one file.",
+          "During long-running executions, context can become stale or be compressed. Re-query sources of truth, use checkpoints and verifiable summaries, and refer to artifacts through stable identifiers. Do not rely solely on the execution's textual memory.",
+          "In the reminder-scheduler example, the agent first receives the specification and a repository map. It loads time-zone documentation only when it identifies that dependency, and consults the provider contract when it needs to implement the external call. This reduces context dumping without hiding necessary information."
+        ]
+      },
+      "summary": {
+        "pt-BR": "Mais contexto não é necessariamente melhor. Use descoberta progressiva, fontes versionadas, checkpoints e reconsulta para manter o agente alinhado ao estado real do sistema.",
+        "en": "More context is not necessarily better. Use progressive discovery, versioned sources, checkpoints, and re-retrieval to keep the agent aligned with the system's actual state."
+      }
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "title": {
+    "pt-BR": "Glossário controlado de Agentic SDLC",
+    "en": "Agentic SDLC Controlled Glossary"
+  },
+  "status": "draft_for_review",
+  "policy": {
+    "source_language": "pt-BR",
+    "target_language": "en",
+    "preserve_protocol_names": true,
+    "preserve_code_identifiers": true,
+    "prefer_consistent_terms_over_literal_translation": true,
+    "require_technical_and_editorial_review": true
+  },
+  "terms": [
+    {
+      "id": "agentic-sdlc",
+      "term": {
+        "pt-BR": "Agentic SDLC",
+        "en": "Agentic SDLC"
+      },
+      "definition": {
+        "pt-BR": "Abordagem de ciclo de vida de desenvolvimento de software em que agentes de IA executam tarefas delimitadas sob controles, validação e supervisão.",
+        "en": "A software development lifecycle approach in which AI agents perform bounded tasks under controls, validation, and oversight."
+      },
+      "usage": "Keep the English term; do not translate as 'ciclo de vida agêntico' in headings unless explaining it."
+    },
+    {
+      "id": "sdlc",
+      "term": {
+        "pt-BR": "ciclo de vida de desenvolvimento de software (SDLC)",
+        "en": "software development lifecycle (SDLC)"
+      },
+      "usage": "Expand on first use in each standalone document; retain SDLC thereafter."
+    },
+    {
+      "id": "sdd",
+      "term": {
+        "pt-BR": "desenvolvimento orientado por especificação (SDD)",
+        "en": "specification-driven development (SDD)"
+      },
+      "usage": "Do not conflate SDD with a specific vendor workflow or document template."
+    },
+    {
+      "id": "prd",
+      "term": {
+        "pt-BR": "documento de requisitos de produto (PRD)",
+        "en": "product requirements document (PRD)"
+      },
+      "usage": "Retain PRD as the acronym in both languages."
+    },
+    {
+      "id": "adr",
+      "term": {
+        "pt-BR": "registro de decisão de arquitetura (ADR)",
+        "en": "architecture decision record (ADR)"
+      },
+      "usage": "Use 'registro', not 'documento', when emphasizing a concise decision record."
+    },
+    {
+      "id": "harness-engineering",
+      "term": {
+        "pt-BR": "Harness Engineering",
+        "en": "Harness Engineering"
+      },
+      "definition": {
+        "pt-BR": "Disciplina de projetar o ambiente, os controles e os mecanismos de feedback que tornam a execução por agentes observável e governável.",
+        "en": "The discipline of designing the environment, controls, and feedback mechanisms that make agent execution observable and governable."
+      },
+      "usage": "Keep the discipline name in English; explain in Portuguese at first use."
+    },
+    {
+      "id": "harness",
+      "term": {
+        "pt-BR": "harness",
+        "en": "harness"
+      },
+      "usage": "Use 'ambiente de execução controlado' as an explanatory gloss when needed; avoid translating every occurrence literally."
+    },
+    {
+      "id": "guardrails",
+      "term": {
+        "pt-BR": "guardrails (limites e controles)",
+        "en": "guardrails"
+      },
+      "usage": "Retain guardrails in technical contexts; use 'limites e controles' for a non-specialist audience."
+    },
+    {
+      "id": "agent-evals",
+      "term": {
+        "pt-BR": "avaliações de agentes (agent evals)",
+        "en": "agent evaluations (agent evals)"
+      },
+      "usage": "Distinguish agent evals from software tests and model benchmarks."
+    },
+    {
+      "id": "evaluation",
+      "term": {
+        "pt-BR": "avaliação",
+        "en": "evaluation"
+      },
+      "usage": "Use for the general process; use 'eval' only when referring to a concrete evaluation case or established technical usage."
+    },
+    {
+      "id": "observability",
+      "term": {
+        "pt-BR": "observabilidade",
+        "en": "observability"
+      },
+      "usage": "Do not use as a synonym for auditability or monitoring."
+    },
+    {
+      "id": "audit-trail",
+      "term": {
+        "pt-BR": "trilha de auditoria",
+        "en": "audit trail"
+      },
+      "usage": "Use for evidence of identity, action, resource, policy decision, and outcome."
+    },
+    {
+      "id": "feedback-loop",
+      "term": {
+        "pt-BR": "ciclo de feedback",
+        "en": "feedback loop"
+      },
+      "usage": "Use consistently; avoid alternating with 'laço'."
+    },
+    {
+      "id": "quality-gate",
+      "term": {
+        "pt-BR": "gate de qualidade",
+        "en": "quality gate"
+      },
+      "usage": "Use 'critério de bloqueio' only when explaining the enforcement behavior."
+    },
+    {
+      "id": "policy-as-code",
+      "term": {
+        "pt-BR": "política como código",
+        "en": "policy as code"
+      },
+      "usage": "Retain the conceptual distinction between policy definition and enforcement mechanism."
+    },
+    {
+      "id": "human-in-the-loop",
+      "term": {
+        "pt-BR": "Human-in-the-Loop (HITL)",
+        "en": "Human-in-the-Loop (HITL)"
+      },
+      "usage": "Keep the established term and acronym; explain that a person is in the critical decision/action path."
+    },
+    {
+      "id": "human-on-the-loop",
+      "term": {
+        "pt-BR": "Human-on-the-Loop (HOTL)",
+        "en": "Human-on-the-Loop (HOTL)"
+      },
+      "usage": "Do not conflate with HITL; describe supervision and exception escalation."
+    },
+    {
+      "id": "human-in-command",
+      "term": {
+        "pt-BR": "Human-in-Command",
+        "en": "Human-in-Command"
+      },
+      "usage": "Keep the term; emphasize retained human authority, accountability, and stop power."
+    },
+    {
+      "id": "least-privilege",
+      "term": {
+        "pt-BR": "princípio do menor privilégio",
+        "en": "principle of least privilege"
+      },
+      "usage": "Use the full expression at first mention; 'least privilege' is acceptable in dense technical prose."
+    },
+    {
+      "id": "prompt-injection",
+      "term": {
+        "pt-BR": "injeção de prompt",
+        "en": "prompt injection"
+      },
+      "usage": "Treat external content as untrusted input; do not translate as 'ataque de prompt'."
+    },
+    {
+      "id": "state",
+      "term": {
+        "pt-BR": "estado",
+        "en": "state"
+      },
+      "usage": "Execution data required to resume correctly; distinguish explicitly from memory."
+    },
+    {
+      "id": "memory",
+      "term": {
+        "pt-BR": "memória",
+        "en": "memory"
+      },
+      "usage": "Information retained to support future decisions; distinguish from execution state."
+    },
+    {
+      "id": "checkpoint",
+      "term": {
+        "pt-BR": "checkpoint",
+        "en": "checkpoint"
+      },
+      "usage": "Keep in English in technical prose; explain as a persisted recovery point if needed."
+    },
+    {
+      "id": "rehydration",
+      "term": {
+        "pt-BR": "rehidratação",
+        "en": "rehydration"
+      },
+      "usage": "Use for restoring execution from persisted state/checkpoints."
+    },
+    {
+      "id": "idempotency",
+      "term": {
+        "pt-BR": "idempotência",
+        "en": "idempotency"
+      },
+      "usage": "Do not confuse with exactly-once delivery or execution."
+    },
+    {
+      "id": "exponential-backoff",
+      "term": {
+        "pt-BR": "backoff exponencial",
+        "en": "exponential backoff"
+      },
+      "usage": "Retain 'backoff' in technical contexts; pair with jitter when both are implemented."
+    },
+    {
+      "id": "jitter",
+      "term": {
+        "pt-BR": "jitter (variação aleatória)",
+        "en": "jitter"
+      },
+      "usage": "Keep the English term and optionally explain on first use."
+    },
+    {
+      "id": "multi-agent",
+      "term": {
+        "pt-BR": "multi-agent",
+        "en": "multi-agent"
+      },
+      "usage": "Use as an adjective; use 'sistema multiagente' when naming the architecture."
+    },
+    {
+      "id": "tool",
+      "term": {
+        "pt-BR": "ferramenta (tool)",
+        "en": "tool"
+      },
+      "usage": "Use 'ferramenta' in Portuguese prose; preserve Tool when it is a named API concept."
+    },
+    {
+      "id": "skill",
+      "term": {
+        "pt-BR": "Skill",
+        "en": "Skill"
+      },
+      "usage": "Capitalize when referring to the reusable agent capability artifact; otherwise use 'habilidade' only in general language."
+    },
+    {
+      "id": "model-context-protocol",
+      "term": {
+        "pt-BR": "Model Context Protocol (MCP)",
+        "en": "Model Context Protocol (MCP)"
+      },
+      "usage": "Do not translate the protocol's proper name."
+    },
+    {
+      "id": "agent2agent",
+      "term": {
+        "pt-BR": "Agent2Agent (A2A)",
+        "en": "Agent2Agent (A2A)"
+      },
+      "usage": "Do not translate the protocol's proper name."
+    }
+  ]
+}
