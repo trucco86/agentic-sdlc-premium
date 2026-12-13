@@ -433,3 +433,46 @@ class PrototypeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_all_chapter_navigation_links_resolve_to_loaded_chapter_sections(self):
+        for number in range(1, 13):
+            anchor = f"chapter-{number:02d}"
+            self.assertIn(f'href="#{anchor}"', self.content)
+            self.assertIn(anchor, self.doc.ids)
+            chapter_files = list((SITE / "content" / "chapters").glob(f"{anchor}-*.json"))
+            self.assertEqual(len(chapter_files), 1, f"Expected exactly one content file for {anchor}")
+            chapter = json.loads(chapter_files[0].read_text(encoding="utf-8"))
+            self.assertEqual(chapter["status"], "draft_translation")
+            self.assertFalse(chapter["review"]["approved"])
+            self.assertFalse(chapter["review"]["incorporated"])
+            self.assertTrue(chapter["sections"], f"{anchor} has no sections")
+
+    def test_every_static_translation_key_exists_in_both_locales(self):
+        pt_start = self.content.index('"pt-BR": {')
+        en_start = self.content.index('"en": {', pt_start)
+        copy_end = self.content.index("\\n};", en_start)
+        pt_block = self.content[pt_start:en_start]
+        en_block = self.content[en_start:copy_end]
+        keys = set()
+        for match in __import__("re").finditer(r'data-i18n(?:-aria)?="([^"]+)"', self.content):
+            keys.add(match.group(1))
+        for key in sorted(keys):
+            self.assertRegex(pt_block, rf'\\b{__import__("re").escape(key)}\\s*:')
+            self.assertRegex(en_block, rf'\\b{__import__("re").escape(key)}\\s*:')
+
+    def test_dynamic_chapter_content_is_bilingual_and_safe_to_link(self):
+        chapter_dir = SITE / "content" / "chapters"
+        chapters = sorted(chapter_dir.glob("chapter-*.json"))
+        self.assertEqual(len(chapters), 12)
+        for path in chapters:
+            chapter = json.loads(path.read_text(encoding="utf-8"))
+            self.assertIn("pt-BR", chapter["title"])
+            self.assertIn("en", chapter["title"])
+            for section in chapter["sections"]:
+                self.assertTrue(section["paragraphs"]["pt-BR"])
+                self.assertTrue(section["paragraphs"]["en"])
+                for reference in section.get("references", []):
+                    self.assertTrue(reference["url"].startswith("https://"))
+                    self.assertIn("pt-BR", reference["title"])
+                    self.assertIn("en", reference["title"])
+
