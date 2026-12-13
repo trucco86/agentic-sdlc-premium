@@ -100,7 +100,7 @@
       "paragraphs": {
         "pt-BR": [
           "Medir engenharia com agentes exige separar atividade, fluxo de entrega, confiabilidade, experiência de engenharia e resultados. Nenhum framework isolado responde a todas essas perguntas.",
-          "O modelo DORA corrente usa cinco métricas agrupadas em throughput e instability: change lead time e deployment frequency medem throughput; failed deployment recovery time, change fail rate e deployment rework rate caracterizam instabilidade. Não confunda essa versão com o modelo clássico de quatro métricas.",
+          "O modelo DORA corrente usa cinco métricas agrupadas em throughput e instability: change lead time, deployment frequency e failed deployment recovery time medem throughput; change fail rate e deployment rework rate caracterizam instabilidade. Não confunda essa versão com o modelo clássico de quatro métricas.",
           "SPACE sustenta que produtividade de desenvolvimento não cabe em uma única métrica. Suas cinco dimensões são Satisfaction and well-being, Performance, Activity, Communication and collaboration, e Efficiency and flow.",
           "O framework DevEx enfatiza feedback loops, cognitive load e flow state. Ele complementa métricas de delivery ao medir a fricção vivida por quem desenvolve.",
           "Diagnósticos agentic, como autonomous task completion, human intervention rate, retries to success, first-pass gate rate, policy denials, tool latency e cost per successful task, ajudam a explicar o mecanismo. Não são métricas DORA, SPACE ou DevEx, nem standards universais.",
@@ -109,7 +109,7 @@
         ],
         "en": [
           "Measuring agentic engineering requires separating activity, delivery flow, reliability, developer experience, and outcomes. No single framework answers every question.",
-          "The current DORA model uses five metrics grouped into throughput and instability: change lead time and deployment frequency measure throughput; failed deployment recovery time, change fail rate, and deployment rework rate characterize instability. Do not confuse this version with the classic four-metric model.",
+          "The current DORA model uses five metrics grouped into throughput and instability: change lead time, deployment frequency, and failed deployment recovery time measure throughput; change fail rate and deployment rework rate characterize instability. Do not confuse this version with the classic four-metric model.",
           "SPACE argues that developer productivity cannot be represented by a single metric. Its five dimensions are Satisfaction and well-being, Performance, Activity, Communication and collaboration, and Efficiency and flow.",
           "The DevEx framework emphasizes feedback loops, cognitive load, and flow state. It complements delivery metrics by measuring friction experienced by developers.",
           "Agentic diagnostics such as autonomous task completion, human intervention rate, retries to success, first-pass gate rate, policy denials, tool latency, and cost per successful task help explain the mechanism. They are not DORA, SPACE, or DevEx metrics, nor are they universal standards.",
@@ -120,6 +120,68 @@
       "summary": {
         "pt-BR": "DORA mede performance de delivery; SPACE mede produtividade multidimensional; DevEx mede experiência e fricção. Diagnósticos agentic explicam o mecanismo, mas não substituem outcomes. Evite rankings individuais por atividade.",
         "en": "DORA measures delivery performance; SPACE measures multidimensional productivity; DevEx measures developer experience and friction. Agentic diagnostics explain mechanisms but do not replace outcomes. Avoid individual rankings based on activity."
+      }
+    }
+  ],
+  "references": [
+    {
+      "id": "dora-five-metrics",
+      "url": "https://dora.dev/guides/dora-metrics/",
+      "title": {
+        "pt-BR": "DORA: métricas de desempenho de entrega de software",
+        "en": "DORA: Software Delivery Performance Metrics"
+      },
+      "supports": {
+        "pt-BR": "Fonte oficial para as cinco métricas atuais e sua organização em throughput e instability.",
+        "en": "Official source for the current five metrics and their grouping into throughput and instability."
+      }
+    },
+    {
+      "id": "space-framework",
+      "url": "https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/",
+      "title": {
+        "pt-BR": "The SPACE of Developer Productivity",
+        "en": "The SPACE of Developer Productivity"
+      },
+      "supports": {
+        "pt-BR": "Artigo original do framework SPACE; sustenta a visão multidimensional de produtividade de desenvolvimento.",
+        "en": "Original SPACE framework paper; supports a multidimensional view of developer productivity."
+      }
+    },
+    {
+      "id": "devex-framework",
+      "url": "https://queue.acm.org/detail.cfm?id=3595878",
+      "title": {
+        "pt-BR": "DevEx: What Actually Drives Productivity",
+        "en": "DevEx: What Actually Drives Productivity"
+      },
+      "supports": {
+        "pt-BR": "Artigo da ACM Queue que apresenta feedback loops, cognitive load e flow state como dimensões centrais de DevEx.",
+        "en": "ACM Queue paper presenting feedback loops, cognitive load, and flow state as core DevEx dimensions."
+      }
+    },
+    {
+      "id": "slsa-build-provenance",
+      "url": "https://slsa.dev/spec/v1.2/build-provenance",
+      "title": {
+        "pt-BR": "SLSA v1.2: Build Provenance",
+        "en": "SLSA v1.2: Build Provenance"
+      },
+      "supports": {
+        "pt-BR": "Define a proveniência de build como atestação verificável sobre como artefatos foram produzidos; não equivale a uma avaliação completa da segurança das dependências.",
+        "en": "Defines build provenance as verifiable attestations about how artifacts were produced; it is not a complete assessment of dependency security."
+      }
+    },
+    {
+      "id": "owasp-agent-security",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+      "title": {
+        "pt-BR": "OWASP: AI Agent Security Cheat Sheet",
+        "en": "OWASP: AI Agent Security Cheat Sheet"
+      },
+      "supports": {
+        "pt-BR": "Referência de riscos e controles para abuso de ferramentas, escalada de privilégio, exfiltração, memória e testes adversariais.",
+        "en": "Reference for risks and controls involving tool abuse, privilege escalation, exfiltration, memory, and adversarial testing."
       }
     }
   ]
