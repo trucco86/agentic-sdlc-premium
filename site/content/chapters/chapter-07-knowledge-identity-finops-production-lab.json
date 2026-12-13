@@ -162,5 +162,79 @@
         "en": "The capstone requires end-to-end evidence: baseline, agent-ready repository, isolated execution, independent gates, limited autonomy, and governed scale. Define rollback before the canary."
       }
     }
+  ],
+  "references": [
+    {
+      "id": "oauth-token-exchange-rfc8693",
+      "url": "https://www.rfc-editor.org/rfc/rfc8693",
+      "title": {
+        "pt-BR": "RFC 8693: OAuth 2.0 Token Exchange",
+        "en": "RFC 8693: OAuth 2.0 Token Exchange"
+      },
+      "supports": {
+        "pt-BR": "Especifica um mecanismo de troca de tokens que pode apoiar delegação e credenciais com escopo, subject e audience definidos. Não define sozinho a policy de autorização do agente.",
+        "en": "Specifies a token-exchange mechanism that can support delegation and credentials with defined scope, subject, and audience. It does not by itself define agent authorization policy."
+      }
+    },
+    {
+      "id": "spiffe-workload-identity",
+      "url": "https://spiffe.io/docs/latest/spiffe-about/overview/",
+      "title": {
+        "pt-BR": "SPIFFE: visão geral de identidade de workloads",
+        "en": "SPIFFE: Workload Identity Overview"
+      },
+      "supports": {
+        "pt-BR": "Descreve identidade criptográfica para workloads e os conceitos SPIFFE ID e SVID. A implementação ainda precisa configurar trust domains, emissão, rotação e validação.",
+        "en": "Describes cryptographic workload identity and the SPIFFE ID and SVID concepts. Implementations still need to configure trust domains, issuance, rotation, and validation."
+      }
+    },
+    {
+      "id": "nist-zero-trust-sp800-207",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "title": {
+        "pt-BR": "NIST SP 800-207: Zero Trust Architecture",
+        "en": "NIST SP 800-207: Zero Trust Architecture"
+      },
+      "supports": {
+        "pt-BR": "Fundamenta decisões de acesso centradas em sujeito, recurso e contexto, sem confiança implícita baseada apenas na localização da rede.",
+        "en": "Supports access decisions centered on subject, resource, and context, without implicit trust based solely on network location."
+      }
+    },
+    {
+      "id": "nist-ai-rmf",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "title": {
+        "pt-BR": "NIST AI Risk Management Framework",
+        "en": "NIST AI Risk Management Framework"
+      },
+      "supports": {
+        "pt-BR": "Referência voluntária para governar, mapear, medir e gerenciar riscos de sistemas de IA ao longo do ciclo de vida.",
+        "en": "Voluntary reference for governing, mapping, measuring, and managing AI system risks throughout the lifecycle."
+      }
+    },
+    {
+      "id": "owasp-top10-llm",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "title": {
+        "pt-BR": "OWASP Top 10 para aplicações com LLM",
+        "en": "OWASP Top 10 for LLM Applications"
+      },
+      "supports": {
+        "pt-BR": "Catálogo de riscos para aplicações com LLM, incluindo prompt injection, tratamento inseguro de outputs e fraquezas de controle de acesso. Usar como taxonomia de risco, não como certificação.",
+        "en": "Risk taxonomy for LLM applications, including prompt injection, insecure output handling, and access-control weaknesses. Use as a risk taxonomy, not a certification."
+      }
+    },
+    {
+      "id": "finops-ai-topic",
+      "url": "https://www.finops.org/topic/ai-finops/",
+      "title": {
+        "pt-BR": "FinOps Foundation: AI FinOps",
+        "en": "FinOps Foundation: AI FinOps"
+      },
+      "supports": {
+        "pt-BR": "Orienta a gestão de uso, custo e valor de workloads de IA, incluindo alocação e unit economics.",
+        "en": "Guidance on managing AI workload usage, cost, and value, including allocation and unit economics."
+      }
+    }
   ]
 }
