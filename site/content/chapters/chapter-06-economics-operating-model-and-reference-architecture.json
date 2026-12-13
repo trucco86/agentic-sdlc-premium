@@ -146,14 +146,14 @@
     },
     {
       "id": "finops-ai-cost",
-      "url": "https://www.finops.org/wg/ai/",
+      "url": "https://www.finops.org/topic/ai-finops/",
       "title": {
-        "pt-BR": "FinOps Foundation: grupo de trabalho de IA",
-        "en": "FinOps Foundation: AI Working Group"
+        "pt-BR": "FinOps Foundation: AI FinOps",
+        "en": "FinOps Foundation: AI FinOps"
       },
       "supports": {
-        "pt-BR": "Material de trabalho sobre desafios de gestão financeira e otimização de custos de workloads de IA.",
-        "en": "Working-group material on financial management and cost optimization challenges for AI workloads."
+        "pt-BR": "Material da FinOps Foundation sobre alocação e previsão de gastos com IA, otimização de modelos e capacidade, e acompanhamento de unit economics.",
+        "en": "FinOps Foundation guidance on allocating and forecasting AI spend, optimizing model and capacity choices, and tracking unit economics."
       }
     },
     {
