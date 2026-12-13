@@ -393,5 +393,26 @@ class PrototypeTests(unittest.TestCase):
         self.assertFalse(chapter["review"]["incorporated"])
 
 
+    def test_sixth_chapter_has_primary_economics_and_governance_references(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-06-economics-operating-model-and-reference-architecture.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(chapter.get("references", [])), 5)
+        for reference in chapter["references"]:
+            self.assertTrue(reference["url"].startswith("https://"))
+            self.assertIn("pt-BR", reference["title"])
+            self.assertIn("en", reference["title"])
+            self.assertIn("pt-BR", reference["supports"])
+            self.assertIn("en", reference["supports"])
+        combined = " ".join(
+            chapter["sections"][0]["paragraphs"]["pt-BR"]
+            + chapter["sections"][0]["paragraphs"]["en"]
+        ).lower()
+        self.assertIn("não é uma fórmula científica ou financeira", combined)
+        self.assertIn("not a scientific or financial formula", combined)
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+
+
 if __name__ == "__main__":
     unittest.main()
