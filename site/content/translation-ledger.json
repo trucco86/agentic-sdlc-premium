@@ -330,7 +330,7 @@
   ],
   "notes": [
     "The PT-BR/EN interface is not itself a translation of the canonical handbook.",
-    "Ten chapter-level bilingual translation drafts have been prepared from the source PDF; all remain pending independent technical and editorial review.",
+    "Twelve chapter-level bilingual translation drafts have been prepared from selected source ranges between PDF pages 10 and 107. This is partial coverage of the 323-page source, not a complete translation. All drafts remain pending independent technical and editorial review.",
     "The source PDF and master document remain unchanged.",
     "A second bilingual draft now covers software tests and agent evals, quality gates and policy enforcement, and agent security boundaries. It remains pending independent review.",
     "A third bilingual draft covers the agentic engineering operating model across PDF pages 37-48. Independent technical and editorial review remain pending.",
@@ -345,5 +345,15 @@
     "A twelfth bilingual draft covers distributed reliability (timeouts, bounded retries, backoff/jitter, idempotency and overload protection), shared agent-platform architecture, and governance/supply-chain/incident response (PDF pages 105–107).",
     "Editorial overlap alert: source PDF pages 100–104 repeat the topics of lessons 12–16 already covered in the earlier source range translated as chapter 9. These duplicate pages were not translated a second time; reconcile page ranges and source structure during editorial review.",
     "Editorial overlap alert: chapter 11 revisits software tests vs. agent evaluations, quality gates, and sandbox/security concepts already introduced in chapters 2, 3, and 8. Keep the later source treatment distinct only where it adds detail; deduplicate during final editorial review."
-  ]
+  ],
+  "coverage_summary": {
+    "source_pdf_pages": 323,
+    "chapter_drafts": 12,
+    "first_source_pdf_page": 10,
+    "last_source_pdf_page": 107,
+    "coverage_type": "selected_non_contiguous_ranges",
+    "complete_translation": false,
+    "technical_reviews_pending": 12,
+    "editorial_reviews_pending": 12
+  }
 }
