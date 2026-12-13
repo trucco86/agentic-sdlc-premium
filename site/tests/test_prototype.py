@@ -455,8 +455,8 @@ class PrototypeTests(unittest.TestCase):
         for match in __import__("re").finditer(r'data-i18n(?:-aria)?="([^"]+)"', self.content):
             keys.add(match.group(1))
         for key in sorted(keys):
-            self.assertRegex(pt_block, rf'\\b{__import__("re").escape(key)}\\s*:')
-            self.assertRegex(en_block, rf'\\b{__import__("re").escape(key)}\\s*:')
+            self.assertRegex(pt_block, rf'\b{__import__("re").escape(key)}\s*:')
+            self.assertRegex(en_block, rf'\b{__import__("re").escape(key)}\s*:')
 
     def test_dynamic_chapter_content_is_bilingual_and_safe_to_link(self):
         chapter_dir = SITE / "content" / "chapters"
