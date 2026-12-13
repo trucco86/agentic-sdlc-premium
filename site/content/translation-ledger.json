@@ -168,7 +168,8 @@
       "notes": [
         "Translation covers lessons 22–24 from the canonical PDF.",
         "The effective-capacity expression is explicitly described by the source as a mental model, not a scientific or financial formula.",
-        "The reference architecture is a capability map, not a mandatory blueprint; maturity levels require evidence and operational controls."
+        "The reference architecture is a capability map, not a mandatory blueprint; maturity levels require evidence and operational controls.",
+        "Added primary DORA, FinOps Foundation, and NIST AI RMF references. Preliminary audit flags the capacity equation as non-quantitative, cost-attribution requirements, evolving role boundaries, and illustrative-only architecture/maturity models."
       ]
     },
     {
