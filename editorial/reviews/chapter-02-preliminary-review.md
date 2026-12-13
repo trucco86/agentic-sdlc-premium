@@ -58,7 +58,7 @@ The following corrections have now been applied to the bilingual chapter payload
 - Added observable evaluation evidence: initial state, allowed/forbidden tools, trace calls, expected state delta, and outcome.
 - Defined “validation gradient” as an instructional label, not a formal standard.
 
-These are implementation mitigations, not independent approval. The sandbox/approval distinction still requires a worked example showing both an approved in-sandbox action and an action denied by policy.
+These are implementation mitigations, not independent approval. The sandbox/approval distinction has now been corrected in both languages: approval authorizes a specific action or side effect, while sandboxing constrains execution; approval does not imply leaving the sandbox.
 
 ## Disposition
 
