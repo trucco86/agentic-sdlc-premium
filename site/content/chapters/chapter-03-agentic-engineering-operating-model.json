@@ -194,5 +194,51 @@
         "en": "Parallelize independence; serialize dependencies and risk. Externalize state, distinguish it from memory, and design idempotent effects. Retries need limits so they do not amplify failures."
       }
     }
+  ],
+  "references": [
+    {
+      "id": "openai-harness-engineering",
+      "title": {
+        "pt-BR": "OpenAI: Harness engineering",
+        "en": "OpenAI: Harness engineering"
+      },
+      "url": "https://openai.com/index/harness-engineering/",
+      "supports": [
+        "repository knowledge as system of record, progressive disclosure, enforceable architecture, feedback loops, limits of generalization"
+      ]
+    },
+    {
+      "id": "mcp-security",
+      "title": {
+        "pt-BR": "Model Context Protocol: Security and Trust & Safety",
+        "en": "Model Context Protocol: Security and Trust & Safety"
+      },
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/index.mdx",
+      "supports": [
+        "user consent, tool safety, privacy, authorization and implementation responsibilities"
+      ]
+    },
+    {
+      "id": "mcp-tools",
+      "title": {
+        "pt-BR": "Model Context Protocol: Tools",
+        "en": "Model Context Protocol: Tools"
+      },
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx",
+      "supports": [
+        "tool invocation model, human ability to deny tool calls, visibility and confirmation UX"
+      ]
+    },
+    {
+      "id": "a2a-spec",
+      "title": {
+        "pt-BR": "Agent2Agent: Specification 1.0.0",
+        "en": "Agent2Agent: Specification 1.0.0"
+      },
+      "url": "https://github.com/a2aproject/A2A/blob/main/docs/specification.md",
+      "supports": [
+        "agent discovery, task collaboration, authentication and authorization"
+      ]
+    }
   ]
 }
