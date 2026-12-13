@@ -342,3 +342,18 @@ class PrototypeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+    def test_chapters_two_and_three_render_source_references(self):
+        for slug in (
+            "chapter-02-verification-and-security-controls",
+            "chapter-03-agentic-engineering-operating-model",
+        ):
+            chapter_path = SITE / "content" / "chapters" / f"{slug}.json"
+            chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(chapter.get("references", [])), 3)
+            for reference in chapter["references"]:
+                self.assertTrue(reference["url"].startswith("https://"))
+                self.assertIn("pt-BR", reference["title"])
+                self.assertIn("en", reference["title"])
+        self.assertIn("Sources and references", (SITE / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("Fontes e referências", (SITE / "index.html").read_text(encoding="utf-8"))
