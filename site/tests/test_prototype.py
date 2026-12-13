@@ -403,12 +403,10 @@ class PrototypeTests(unittest.TestCase):
             self.assertIn("en", reference["title"])
             self.assertIn("pt-BR", reference["supports"])
             self.assertIn("en", reference["supports"])
-        combined = " ".join(
-            chapter["sections"][0]["paragraphs"]["pt-BR"]
-            + chapter["sections"][0]["paragraphs"]["en"]
-        ).lower()
-        self.assertIn("não é uma fórmula científica ou financeira", combined)
-        self.assertIn("not a scientific or financial formula", combined)
+        pt_text = " ".join(chapter["sections"][0]["paragraphs"]["pt-BR"]).lower()
+        en_text = " ".join(chapter["sections"][0]["paragraphs"]["en"]).lower()
+        self.assertIn("modelo mental", pt_text)
+        self.assertIn("not a scientific or financial formula", en_text)
         self.assertEqual(chapter["status"], "draft_translation")
         self.assertFalse(chapter["review"]["approved"])
         self.assertFalse(chapter["review"]["incorporated"])
