@@ -371,5 +371,27 @@ class PrototypeTests(unittest.TestCase):
         self.assertFalse(chapter["review"]["incorporated"])
 
 
+    def test_fifth_chapter_has_correct_dora_grouping_and_primary_references(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-05-security-rollout-and-engineering-metrics.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        metrics = chapter["sections"][2]
+        pt = " ".join(metrics["paragraphs"]["pt-BR"]).lower()
+        en = " ".join(metrics["paragraphs"]["en"]).lower()
+        self.assertIn("failed deployment recovery time medem throughput", pt)
+        self.assertIn("failed deployment recovery time measure throughput", en)
+        self.assertIn("change fail rate e deployment rework rate caracterizam instabilidade", pt)
+        self.assertIn("change fail rate and deployment rework rate characterize instability", en)
+        self.assertGreaterEqual(len(chapter.get("references", [])), 5)
+        for reference in chapter["references"]:
+            self.assertTrue(reference["url"].startswith("https://"))
+            self.assertIn("pt-BR", reference["title"])
+            self.assertIn("en", reference["title"])
+            self.assertIn("pt-BR", reference["supports"])
+            self.assertIn("en", reference["supports"])
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+
+
 if __name__ == "__main__":
     unittest.main()
