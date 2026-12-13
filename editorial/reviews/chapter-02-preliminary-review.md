@@ -46,9 +46,23 @@ Access date for the sources above: 2026-12-13.
 - CI passes but required human review is absent; merge remains blocked by repository policy.
 - Grader is run against known-positive, known-negative, and ambiguous cases; calibration and inconclusive outcomes are reported.
 
+## Implementation update
+
+The following corrections have now been applied to the bilingual chapter payload:
+
+- Added four primary references and rendered the reference list in both PT-BR and EN.
+- Reworded the merge example to separate CI evidence from branch protection and required human/code-owner approvals.
+- Split least-privilege access scope from execution budgets.
+- Replaced the absolute exfiltration claim with a threat-model-bounded statement and layered controls.
+- Added grader calibration guidance, multiple trials where appropriate, and explicit inconclusive outcomes.
+- Added observable evaluation evidence: initial state, allowed/forbidden tools, trace calls, expected state delta, and outcome.
+- Defined “validation gradient” as an instructional label, not a formal standard.
+
+These are implementation mitigations, not independent approval. The sandbox/approval distinction still requires a worked example showing both an approved in-sandbox action and an action denied by policy.
+
 ## Disposition
 
-Keep the chapter in `draft_translation`. Do not set `approved=true` or `incorporated=true`. This desk review does not establish fidelity to PDF pages 28–30 because those source pages have not been visually compared in this review. It is not an independent technical or editorial approval.
+Keep the chapter in `draft_translation`. Do not set `approved=true` or `incorporated=true`. Source-page fidelity for PDF pages 28–30 has not been visually verified. Automated checks for the new renderer and content have not yet been confirmed on the latest commit. Independent technical and editorial approval remain pending.
 
 ## Reviewer handoff
 
