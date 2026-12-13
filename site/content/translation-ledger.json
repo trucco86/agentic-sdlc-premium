@@ -142,7 +142,8 @@
       "notes": [
         "Translation covers source lessons 19, 20, and 21 plus the visual companion on DORA, SPACE, and DevEx.",
         "Agentic diagnostics are explicitly not presented as DORA, SPACE, or DevEx metrics or universal standards.",
-        "Progressive autonomy is evidence-gated; a model, prompt, tool, policy, or provider change is treated as a behavioral dependency."
+        "Progressive autonomy is evidence-gated; a model, prompt, tool, policy, or provider change is treated as a behavioral dependency.",
+        "Corrected the DORA five-metric grouping: failed deployment recovery time belongs to throughput; change fail rate and deployment rework rate belong to instability. Added official DORA, SPACE, DevEx, SLSA, and OWASP references plus a preliminary risk audit."
       ]
     },
     {
