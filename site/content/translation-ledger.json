@@ -278,7 +278,8 @@
         "BRD, PRD, and FRD are organizational artifacts, not a universal mandatory taxonomy.",
         "Spec Kit is presented as an implementation of an emerging SDD practice, not a replacement for requirements engineering.",
         "The source's ISO/IEC/IEEE 29148 publication-status statement is time-sensitive and must be revalidated against the official source.",
-        "Context Engineering emphasizes progressive disclosure and versioned sources of truth rather than maximizing prompt size."
+        "Context Engineering emphasizes progressive disclosure and versioned sources of truth rather than maximizing prompt size.",
+        "Added preliminary audit covering requirements traceability, PIX acceptance semantics, context provenance/freshness, repository instruction trust, progressive disclosure, and ISO 29148 status. Source mapping confirmed as PDF pages 86–89 (printed 77–80)."
       ]
     },
     {
@@ -303,7 +304,8 @@
         "This chapter deepens the verification and security topics introduced earlier; it is not a claim that software tests can be replaced by agent evaluations.",
         "The source recommends combining code-based, model-based, and human graders according to the judgment required.",
         "Sandboxing limits execution; approval authorizes crossing a boundary. Neither substitutes for the other.",
-        "External content is treated as untrusted input. Model output is never the sole authorization mechanism."
+        "External content is treated as untrusted input. Model output is never the sole authorization mechanism.",
+        "Added preliminary audit covering eval design and grader calibration, CI versus merge authority, protected quality gates, sandbox isolation, scoped credentials, and defense in depth against prompt injection."
       ]
     },
     {
@@ -328,7 +330,8 @@
         "The platform and governance topics overlap with earlier pilot chapters; this chapter preserves the source's later, scale-oriented treatment and requires editorial deduplication.",
         "Retries are bounded because they add load and can amplify outages. Retry only transient failures and make side effects idempotent.",
         "Control-plane and execution-plane components are illustrative architecture patterns, not mandatory standards.",
-        "SLSA provenance improves build traceability but does not by itself establish dependency security or overall software safety."
+        "SLSA provenance improves build traceability but does not by itself establish dependency security or overall software safety.",
+        "Added preliminary audit covering retry/overload policies, ambiguous side effects, control-plane trust boundaries, tenant isolation, SLSA claim boundaries, MCP server security, audit minimization, and incident response."
       ]
     }
   ],
