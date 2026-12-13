@@ -193,6 +193,28 @@ function appendChapter(host, chapter) {
       host.append(summary);
     }
   }
+  if (Array.isArray(chapter.references) && chapter.references.length) {
+    const heading = document.createElement("h3");
+    heading.textContent = locale === "en" ? "Sources and references" : "Fontes e referências";
+    host.append(heading);
+    const list = document.createElement("ul");
+    for (const reference of chapter.references) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = reference.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = reference.title[locale];
+      item.append(link);
+      if (Array.isArray(reference.supports) && reference.supports.length) {
+        const detail = document.createElement("span");
+        detail.textContent = " (" + reference.supports.join("; ") + ")";
+        item.append(detail);
+      }
+      list.append(item);
+    }
+    host.append(list);
+  }
   const note = document.createElement("p");
   note.className = "notice";
   note.textContent = locale === "en"
