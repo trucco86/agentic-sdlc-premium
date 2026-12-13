@@ -54,5 +54,55 @@
         "en": "At scale, share identity, policy, sandboxing, tool, state, telemetry, and audit capabilities. Separate coordination from execution when security and durability justify it. Platform engineering should enable teams, not centralize domain knowledge."
       }
     }
+  ],
+  "references": [
+    {
+      "id": "openai-agents-api-architecture",
+      "url": "https://developers.openai.com/api/docs/guides/agents-api/architecture",
+      "title": {
+        "pt-BR": "Arquitetura da Agents API",
+        "en": "Agents API architecture"
+      },
+      "supports": {
+        "pt-BR": "Exemplo de implementação de harness, ambiente de execução e servidor de aplicação. É uma arquitetura de produto específica, não um padrão universal.",
+        "en": "An implementation example separating the harness, execution environment, and application server. It is a product-specific architecture, not a universal standard."
+      }
+    },
+    {
+      "id": "nist-zero-trust-architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "title": {
+        "pt-BR": "NIST SP 800-207: Arquitetura Zero Trust",
+        "en": "NIST SP 800-207: Zero Trust Architecture"
+      },
+      "supports": {
+        "pt-BR": "Fundamenta a ausência de confiança implícita por localização de rede e a separação entre autenticação e autorização no acesso a recursos.",
+        "en": "Supports the absence of implicit trust based on network location and the distinction between authentication and authorization for resource access."
+      }
+    },
+    {
+      "id": "spiffe-svids",
+      "url": "https://spiffe.io/docs/latest/deploying/svids/",
+      "title": {
+        "pt-BR": "SPIFFE: trabalhando com SVIDs",
+        "en": "SPIFFE: Working with SVIDs"
+      },
+      "supports": {
+        "pt-BR": "Documenta identidade de workloads e credenciais de curta duração emitidas por uma autoridade compatível com SPIFFE.",
+        "en": "Documents workload identity and short-lived credentials issued by a SPIFFE-compatible identity provider."
+      }
+    },
+    {
+      "id": "mcp-tools-specification",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx",
+      "title": {
+        "pt-BR": "MCP: especificação de Tools",
+        "en": "MCP: Tools specification"
+      },
+      "supports": {
+        "pt-BR": "Referência de protocolo para descoberta e invocação de ferramentas. Não substitui autorização e consentimento definidos pelo host e pela aplicação.",
+        "en": "Protocol reference for tool discovery and invocation. It does not replace authorization and consent defined by the host and application."
+      }
+    }
   ]
 }
