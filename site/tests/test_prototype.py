@@ -356,5 +356,20 @@ class PrototypeTests(unittest.TestCase):
         self.assertIn("Fontes e referências", (SITE / "index.html").read_text(encoding="utf-8"))
 
 
+    def test_fourth_chapter_has_traceable_bilingual_architecture_references(self):
+        chapter_path = SITE / "content" / "chapters" / "chapter-04-agent-platform-control-plane.json"
+        chapter = json.loads(chapter_path.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(chapter.get("references", [])), 4)
+        for reference in chapter["references"]:
+            self.assertTrue(reference["url"].startswith("https://"))
+            self.assertIn("pt-BR", reference["title"])
+            self.assertIn("en", reference["title"])
+            self.assertIn("pt-BR", reference["supports"])
+            self.assertIn("en", reference["supports"])
+        self.assertEqual(chapter["status"], "draft_translation")
+        self.assertFalse(chapter["review"]["approved"])
+        self.assertFalse(chapter["review"]["incorporated"])
+
+
 if __name__ == "__main__":
     unittest.main()
