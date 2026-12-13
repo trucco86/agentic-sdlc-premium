@@ -118,5 +118,67 @@
         "en": "A reference architecture is a capability map, not a mandatory blueprint. Increase maturity through evidence, observability, validation, and recovery. Scale requires platform engineering, reliability, and governance."
       }
     }
+  ],
+  "references": [
+    {
+      "id": "dora-ai-capabilities-model",
+      "url": "https://dora.dev/capabilities/",
+      "title": {
+        "pt-BR": "DORA: capacidades para entrega de software",
+        "en": "DORA: Software Delivery Capabilities"
+      },
+      "supports": {
+        "pt-BR": "Contextualiza a relação entre capacidades organizacionais, desempenho de entrega e adoção de IA. Não sustenta uma fórmula universal de produtividade ou capacidade.",
+        "en": "Provides context on organizational capabilities, delivery performance, and AI adoption. It does not establish a universal productivity or capacity formula."
+      }
+    },
+    {
+      "id": "finops-framework",
+      "url": "https://www.finops.org/framework/",
+      "title": {
+        "pt-BR": "FinOps Framework",
+        "en": "FinOps Framework"
+      },
+      "supports": {
+        "pt-BR": "Referência para conectar uso de tecnologia, custo, valor de negócio, accountability e decisões colaborativas.",
+        "en": "Reference for connecting technology usage, cost, business value, accountability, and collaborative decisions."
+      }
+    },
+    {
+      "id": "finops-ai-cost",
+      "url": "https://www.finops.org/wg/ai/",
+      "title": {
+        "pt-BR": "FinOps Foundation: grupo de trabalho de IA",
+        "en": "FinOps Foundation: AI Working Group"
+      },
+      "supports": {
+        "pt-BR": "Material de trabalho sobre desafios de gestão financeira e otimização de custos de workloads de IA.",
+        "en": "Working-group material on financial management and cost optimization challenges for AI workloads."
+      }
+    },
+    {
+      "id": "dora-ai-assisted-software-development",
+      "url": "https://dora.dev/research/2025/dora-report/",
+      "title": {
+        "pt-BR": "DORA 2025: State of AI-assisted Software Development",
+        "en": "DORA 2025: State of AI-assisted Software Development"
+      },
+      "supports": {
+        "pt-BR": "Pesquisa sobre como IA interage com capacidades organizacionais e o sistema sociotécnico de entrega de software. Interpretar como evidência observacional, não causalidade universal.",
+        "en": "Research on how AI interacts with organizational capabilities and the sociotechnical software delivery system. Treat as observational evidence, not universal causality."
+      }
+    },
+    {
+      "id": "nist-ai-rmf",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "title": {
+        "pt-BR": "NIST AI Risk Management Framework",
+        "en": "NIST AI Risk Management Framework"
+      },
+      "supports": {
+        "pt-BR": "Framework voluntário para incorporar confiança e gestão de riscos ao desenho, desenvolvimento, uso e avaliação de sistemas de IA.",
+        "en": "Voluntary framework for incorporating trustworthiness and risk management into AI system design, development, use, and evaluation."
+      }
+    }
   ]
 }
