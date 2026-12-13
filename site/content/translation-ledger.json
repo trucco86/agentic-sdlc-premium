@@ -196,7 +196,8 @@
         "Translation covers lessons 25–28 and the visual capstone companion from the canonical PDF.",
         "Permission-aware retrieval must enforce the effective run identity; an index is not an authorization boundary.",
         "The source's unit-economics formula is an operational measurement model; compare against a baseline and preserve quality.",
-        "The capstone rollout visual is included as a five-step sequence: baseline and hypothesis, controlled canary, metrics verification, expand or rollback, and learning capture."
+        "The capstone rollout visual is included as a five-step sequence: baseline and hypothesis, controlled canary, metrics verification, expand or rollback, and learning capture.",
+        "Added OAuth 2.0 Token Exchange RFC 8693, SPIFFE, NIST Zero Trust, NIST AI RMF, OWASP LLM Top 10, and FinOps AI references. Preliminary audit emphasizes pre-context permission filtering, server-side resource authorization, delegation validation, and cost attribution."
       ]
     },
     {
