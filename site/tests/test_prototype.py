@@ -448,7 +448,7 @@ class PrototypeTests(unittest.TestCase):
     def test_every_static_translation_key_exists_in_both_locales(self):
         pt_start = self.content.index('"pt-BR": {')
         en_start = self.content.index('"en": {', pt_start)
-        copy_end = self.content.index("\\n};", en_start)
+        copy_end = self.content.index("};", en_start)
         pt_block = self.content[pt_start:en_start]
         en_block = self.content[en_start:copy_end]
         keys = set()
@@ -460,7 +460,7 @@ class PrototypeTests(unittest.TestCase):
 
     def test_dynamic_chapter_content_is_bilingual_and_safe_to_link(self):
         chapter_dir = SITE / "content" / "chapters"
-        chapters = sorted(chapter_dir.glob("chapter-*.json"))
+        chapters = sorted(chapter_dir.glob("chapter-[0-9][0-9]-*.json"))
         self.assertEqual(len(chapters), 12)
         for path in chapters:
             chapter = json.loads(path.read_text(encoding="utf-8"))
@@ -469,10 +469,10 @@ class PrototypeTests(unittest.TestCase):
             for section in chapter["sections"]:
                 self.assertTrue(section["paragraphs"]["pt-BR"])
                 self.assertTrue(section["paragraphs"]["en"])
-                for reference in section.get("references", []):
-                    self.assertTrue(reference["url"].startswith("https://"))
-                    self.assertIn("pt-BR", reference["title"])
-                    self.assertIn("en", reference["title"])
+            for reference in chapter.get("references", []):
+                self.assertTrue(reference["url"].startswith("https://"))
+                self.assertIn("pt-BR", reference["title"])
+                self.assertIn("en", reference["title"])
 
 if __name__ == "__main__":
     unittest.main()
