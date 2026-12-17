@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   build-full-html:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -34,6 +34,12 @@ jobs:
           assert not list(folder.glob("*.svg"))
           assert (folder / "index.html").is_file()
           PY
+      - name: Install isolated browser QA dependencies
+        run: |
+          python -m pip install playwright==1.66.0
+          python -m playwright install --with-deps chromium
+      - name: Verify desktop and mobile navigation in Chromium
+        run: python scripts/verify_reader_browser.py
       - name: Upload private HTML preview
         uses: actions/upload-artifact@v4
         with:
