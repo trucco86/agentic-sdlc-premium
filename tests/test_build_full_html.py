@@ -9,7 +9,7 @@ from pathlib import Path
 
 import fitz
 
-from scripts.build_full_html import build, V06_FIXES, render_english_page
+from scripts.build_full_html import build, V06_FIXES, V06_SHA, reader_structure, render_english_page
 
 
 class FullHtmlTests(unittest.TestCase):
@@ -165,6 +165,47 @@ class FullHtmlTests(unittest.TestCase):
         self.assertIn("Label 11", rendered)
         self.assertIn("Outcome", rendered)
 
+    def test_v06_consolidated_bilingual_index_and_technical_notes(self):
+        source = Path("source/current.pdf")
+        if not source.exists() or hashlib.sha256(source.read_bytes()).hexdigest() != V06_SHA:
+            self.skipTest("Canonical V0.6 source not present")
+        translations = Path("editorial/translations/en")
+        if not translations.exists():
+            self.skipTest("Canonical translation units not present")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"sha256": V06_SHA, "pages": 323}))
+            for name, draft, english_only, filename in (
+                ("pt", None, False, "index.html"),
+                ("both", translations, False, "preview.html"),
+                ("en", translations, True, "english-preview.html"),
+            ):
+                with self.subTest(name=name):
+                    build(source, manifest, root / name, draft, english_only=english_only)
+                    reader = (root / name / filename).read_text()
+                    ids = re.findall(r'<section class="page" id="(p\d+)"', reader)
+                    links = re.findall(r'<a href="#(p\d+)" data-page="\d+">', reader)
+                    self.assertEqual(reader.count('<nav id="sumario"'), 1)
+                    self.assertEqual(len(ids), 323)
+                    self.assertEqual(set(ids), {f"p{i}" for i in range(1, 324)})
+                    self.assertEqual(len(links), 88)
+                    self.assertTrue(set(links).issubset(ids))
+                    self.assertTrue({"p160","p247","p255","p304","p309","p311","p313"}.issubset(links))
+                    self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 0 if english_only else 321)
+                    self.assertIn('href="https://linkedin.com/in/cristiantrucco"', reader)
+                    self.assertIn('href="https://medium.com/@cristianvitortrucco"', reader)
+                    page8 = reader.split('id="p8"', 1)[1].split("</section>", 1)[0]
+                    self.assertNotIn("Harness Engineering", page8)
+                    if not english_only:
+                        self.assertIn("Pipeline emite evento estruturado.", page8)
+                    if draft:
+                        self.assertIn("The pipeline emits a structured event.", page8)
+                        self.assertIn("From assistive AI to Agentic SDLC", reader)
+                    if english_only:
+                        self.assertNotIn('lang="pt-BR"', reader)
+                    self.assertEqual(reader.count('id="back-to-toc"'), 1)
+
     def test_v06_corrected_bookmark_destinations(self):
         self.assertEqual(V06_FIXES["Parte VII · Integração, métricas e governança"], 160)
         self.assertEqual(V06_FIXES["Aula 67 | Evidence Freshness e TOCTOU"], 247)
@@ -173,3 +214,4 @@ class FullHtmlTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
