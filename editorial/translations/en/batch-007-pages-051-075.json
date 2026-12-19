@@ -25,11 +25,12 @@
     {
       "page": 53,
       "source_text_sha256": "70a7589eb604759c0b01b1f9f4967178ee8c39c926ef6a01e81affc16f9920ec",
-      "translated_text": "Lab and release decision\n\nGuided exercise\n\nObjective: extend the fake gateway with one test that rejects a different payload, another that simulates a timeout after charging and a third covering concurrency. Compare the simple implementation with a transactional approach.\n\nRelease Decision Graph\n\nPromotion conditional on evidence\n\nBuild + critical tests\n\nDeterministic gate\n\nFailed: block | Passed: approve\n\nAcceptance checklist: no duplicate charges; compatible contract; reproducible tests; logs without card data; human approval for financial-risk exceptions.\n\nKey takeaways\n\n1. The agent expands scenario exploration but does not replace assertions and gates.\n2. Idempotency depends on the key, payload, result and persistence.\n3. A timeout does not prove that charging failed.\n4. Evidence must be auditable.\n\nPrimary sources for further study\n\nOpenAPI Specification (spec.openapis.org); JUnit 5 User Guide (junit.org); Playwright documentation (playwright.dev); OWASP ASVS (owasp.org). Check versions and licenses before the public edition.\n\nAuthor: Cristian Trucco | cristianvitortrucco@gmail.com. Material developed from studies with the support of ChatGPT and public technical sources.\n\nCristian Trucco | Agentic SDLC | Editorial pilot V0.6 | 4",
+      "translated_text": "Lab and release decision\n\nGuided exercise\n\nObjective: extend the fake gateway with one test that rejects a different payload, another that simulates a timeout after charging and a third covering concurrency. Compare the simple implementation with a transactional approach.\n\nRelease Decision Graph\n\nPromotion conditional on evidence\n\nBuild + critical tests\n\nDeterministic gate\n\nFailed: block | Passed: approve\n\nAcceptance checklist: no duplicate charges; compatible contract; reproducible tests; logs without card data; human approval for financial-risk exceptions.\n\nKey takeaways\n\n1. The agent expands scenario exploration but does not replace assertions and gates.\n2. Idempotency depends on the key, payload, result and persistence.\n3. A timeout does not prove that charging failed.\n4. Evidence must be auditable.\n\nPrimary sources for further study\n\nOpenAPI Specification (spec.openapis.org); JUnit 5 User Guide (junit.org); Playwright documentation (playwright.dev); OWASP ASVS (owasp.org). Check versions and licenses before the public edition.\n\nAuthor: Cristian Trucco. Material developed from studies with the support of ChatGPT and public technical sources.\n\nCristian Trucco | Agentic SDLC | Editorial pilot V0.6 | 4",
       "author": "chatgpt-translation",
       "reviews": {},
       "source_notes": [
-        "Diagram labels translated as text; layout and source versions remain pending review."
+        "Diagram labels translated as text; layout and source versions remain pending review.",
+        "Author contact email omitted from English draft, consistent with later batches; public professional profiles are linked in the web reader. Author attribution retained."
       ]
     },
     {
@@ -67,11 +68,12 @@
     {
       "page": 57,
       "source_text_sha256": "944cdcbff1084ed339df154328a7dffb66d821645996946bee9754131daca645",
-      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nDORA, SPACE and DevEx\n\nMetrics dashboard with guardrails\n\nREASONING SEQUENCE\n\n1. Lead time and frequency\n2. Failures and recovery\n3. Team experience\n4. Cost per task\n5. Delivery quality\n\nAPPLIED CASE\nMore generated PRs do not demonstrate increased value if CFR and rework get worse.\n\nPRACTICE\nExercise: propose one outcome metric and one guardrail metric.\n\nCristian Trucco | cristianvitortrucco@gmail.com",
+      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nDORA, SPACE and DevEx\n\nMetrics dashboard with guardrails\n\nREASONING SEQUENCE\n\n1. Lead time and frequency\n2. Failures and recovery\n3. Team experience\n4. Cost per task\n5. Delivery quality\n\nAPPLIED CASE\nMore generated PRs do not demonstrate increased value if CFR and rework get worse.\n\nPRACTICE\nExercise: propose one outcome metric and one guardrail metric.\n\nCristian Trucco",
       "author": "chatgpt-translation",
       "reviews": {},
       "source_notes": [
-        "Visual-guide labels translated as text; visual review pending."
+        "Visual-guide labels translated as text; visual review pending.",
+        "Author contact email omitted from English draft, consistent with later batches; public professional profiles are linked in the web reader. Author attribution retained."
       ]
     },
     {
@@ -158,11 +160,12 @@
     {
       "page": 66,
       "source_text_sha256": "ce6a802c5b495f38c5d9fc962cb4fb1046eaedcd2af0849e883ed569049de504",
-      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nProduction capstone\n\nProgressive rollout plan\n\nREASONING SEQUENCE\n\n1. Baseline and hypothesis\n2. Controlled canary\n3. Verify metrics\n4. Expand or roll back\n5. Record learnings\n\nAPPLIED CASE\nA payments canary requires charging and activation invariants.\n\nPRACTICE\nExercise: write the objective rollback trigger.\n\nCristian Trucco | cristianvitortrucco@gmail.com",
+      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nProduction capstone\n\nProgressive rollout plan\n\nREASONING SEQUENCE\n\n1. Baseline and hypothesis\n2. Controlled canary\n3. Verify metrics\n4. Expand or roll back\n5. Record learnings\n\nAPPLIED CASE\nA payments canary requires charging and activation invariants.\n\nPRACTICE\nExercise: write the objective rollback trigger.\n\nCristian Trucco",
       "author": "chatgpt-translation",
       "reviews": {},
       "source_notes": [
-        "Visual-guide labels translated as text; independent layout review pending."
+        "Visual-guide labels translated as text; independent layout review pending.",
+        "Author contact email omitted from English draft, consistent with later batches; public professional profiles are linked in the web reader. Author attribution retained."
       ]
     },
     {
