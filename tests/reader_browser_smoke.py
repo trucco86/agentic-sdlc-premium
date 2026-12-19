@@ -1,4 +1,5 @@
-"""Exercise generated readers in a real Chromium browser, with and without JS."""
+"""Exercise generated readers in a real Chromium or WebKit browser, with and without JS."""
+import os
 import sys
 from pathlib import Path
 
@@ -9,7 +10,10 @@ def main():
     bilingual = Path(sys.argv[1]).resolve().as_uri()
     direct = Path(sys.argv[2]).resolve().as_uri()
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        engine = os.environ.get("READER_BROWSER", "chromium")
+        if engine not in ("chromium", "webkit"):
+            raise ValueError(f"Unsupported browser: {engine}")
+        browser = getattr(pw, engine).launch()
         for width, height in ((1366, 900), (390, 844)):
             for javascript in (True, False):
                 context = browser.new_context(
@@ -57,7 +61,7 @@ def main():
                 assert page.locator("nav#sumario").count() == 1
                 assert page.locator("#p2 .map-topic").count() == 12
                 assert not errors, errors
-                print(f"PASS {width}x{height}, JavaScript={javascript}: PT/EN, English-only, navigation")
+                print(f"PASS {engine} {width}x{height}, JavaScript={javascript}: PT/EN, English-only, navigation")
                 context.close()
         browser.close()
 
