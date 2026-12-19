@@ -13,7 +13,8 @@ def main():
         engine = os.environ.get("READER_BROWSER", "chromium")
         if engine not in ("chromium", "webkit"):
             raise ValueError(f"Unsupported browser: {engine}")
-        browser = getattr(pw, engine).launch()
+        executable = os.environ.get("READER_EXECUTABLE")
+        browser = getattr(pw, engine).launch(**({"executable_path": executable} if executable else {}))
         for width, height in ((1366, 900), (390, 844)):
             for javascript in (True, False):
                 context = browser.new_context(
@@ -26,6 +27,9 @@ def main():
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.goto(bilingual, wait_until="domcontentloaded")
+                assert page.locator("nav#sumario").count() == 1
+                assert page.locator("#sumario a[href^='#p']").count() == 88
+                assert page.locator("section.page").count() == 323
                 expect(page.locator('#language-pt')).to_be_checked()
                 expect(page.locator('#p3 img.pt')).to_be_visible()
                 expect(page.locator('#p3 .page-text.en')).to_be_hidden()
@@ -35,6 +39,17 @@ def main():
                 expect(page.locator('#p3 .page-text.en')).to_be_visible()
                 expect(page.locator('#sumario h2 .en')).to_be_visible()
                 expect(page.locator('#sumario h2 .pt')).to_be_hidden()
+                expect(page.locator('#p8 .source-excerpt.en')).to_contain_text("The pipeline emits a structured event.")
+                expect(page.locator('#p8 .source-excerpt.en')).not_to_contain_text("Harness Engineering")
+                for target in ("p10", "p82", "p160", "p247", "p255", "p304", "p309", "p311", "p313"):
+                    page.locator(f'#sumario a[href="#{target}"]').first.click()
+                    assert page.url.endswith("#" + target), page.url
+                    if javascript:
+                        expect(page.locator("#" + target)).to_be_focused()
+                    page.locator('#back-to-toc').click()
+                    assert page.url.endswith("#sumario"), page.url
+                    if javascript:
+                        expect(page.locator("#sumario")).to_be_focused()
                 page.locator('#sumario a[href="#p3"]').click()
                 assert page.url.endswith("#p3"), page.url
                 expect(page.locator('#p3 .page-text.en')).to_contain_text("About the author")
@@ -59,6 +74,7 @@ def main():
                 assert page.locator("img.pt").count() == 0
                 assert page.locator("section.page").count() == 323
                 assert page.locator("nav#sumario").count() == 1
+                assert page.locator("#sumario a[href^='#p']").count() == 88
                 assert page.locator("#p2 .map-topic").count() == 12
                 assert not errors, errors
                 print(f"PASS {engine} {width}x{height}, JavaScript={javascript}: PT/EN, English-only, navigation")
@@ -68,3 +84,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
