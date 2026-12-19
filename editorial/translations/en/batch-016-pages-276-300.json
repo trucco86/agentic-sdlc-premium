@@ -1,0 +1,285 @@
+{
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "language": "en",
+  "units": [
+    {
+      "page": 276,
+      "source_text_sha256": "1472a7ba3e37a79273f6792f2a30ede94ab50d3ae0aed29ccb226853b35f20fb",
+      "translated_text": "AGENTIC SDLC / LESSON 72 | 30 OCT 2026 · INDEPENDENT STUDY\n\nPROGRESSIVE LEARNING PATH / AI FINOPS / GOVERNANCE\n\nLesson 72\n\nBudget as Code and governed agent routing\n\nHow to prevent cost overruns, select models by risk, and demonstrate value per accepted delivery without creating another layer of bureaucracy.\n\nCentral idea: the unit of control is the execution; the unit of decision is the demand accepted with quality.\n\nTask Contract | Risk Gate | Budget Ledger | Model Router\n\nEVIDENCE: tests + evals\nACTUAL COST: usage + tool + CI\nACCEPTANCE: merge / rework\n\nWhat you will master\n\nDefine hierarchical budgets; reserve consumption before inference; reconcile actual cost; handle retries and concurrency; decide the model based on change criticality; connect technical telemetry to business value.\n\nStarting point\n\nPreview V0.2 introduced FinOps and model routing. This lesson deepens the enforcement mechanism: atomic reservations, idempotency, reconciliation, and escalation policy. It is a new topic, complementary to mutation testing in Lesson 71.\n\nGuiding case: a D2C checkout platform in which agents implement storefront, eligibility, price, and payment integration changes. The cost values used in the laboratory are hypothetical.\n\nCristian Trucco | Agentic SDLC Premium | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Lesson diagram preserved as structured labels; values described as hypothetical.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 277,
+      "source_text_sha256": "ca12ead589494207b8195fd93368e1a91071e0fc0e3bc395c663b2cec1125cd8",
+      "translated_text": "AGENTIC SDLC / LESSON 72 | 30 OCT 2026 · INDEPENDENT STUDY\n\n01 Concept and architecture\n\nBudget as Code is the application of versioned, executable spending policies to the agent lifecycle. Instead of discovering excessive consumption at month-end, each execution requests a reservation before calling a costly model or tool.\n\nPROJECT: Monthly cap\nDEMAND: Cap per task\nEXECUTION: Reservation per run\nMODEL: Routing\n\nRESERVE: before the call\nMEASURE: actual provider usage\nRECONCILE: debit or release\n\nWhy reserve before spending?\n\nChecking a dashboard afterward does not prevent ten concurrent agents from starting calls simultaneously. The ledger must check spent balance + reserved balance in an atomic operation, using an idempotency key per attempt. The provider returns actual usage; the ledger reconciles the difference and releases the excess.\n\nEngineering invariants\n\nInvariant | Practical consequence\nNo reservation, no call | Early blocking for usage-billed operations.\nAttempt has a unique ID | Duplicate callbacks do not produce duplicate ledger charges.\nActual cost prevails | If the provider charges more than estimated, account for it and block new spending.\nRisk prevails over price | A payment change requires additional controls, even with a cheap model.\n\nDesign rule: a budget is not merely a monthly limit; it must exist by project, demand, execution, and tool.\n\nCristian Trucco | Agentic SDLC Premium | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Budget hierarchy and reserve/measure/reconcile stages retained as labels.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 278,
+      "source_text_sha256": "3aa4ae941fc39dc74040814e69c3ec1b6fda464796595866b14d22608ac5ebf0",
+      "translated_text": "AGENTIC SDLC / LESSON 72 | 30 OCT 2026 · INDEPENDENT STUDY\n\n02 Terminology and routing\n\nTerm | Operational definition\nReservation / hold | Amount committed before a call, not yet billed.\nSettlement | Reconciliation between reservation and effective consumption.\nHard cap / soft cap | Mandatory block versus alert and authorization.\nCircuit breaker | Interruption of new calls when limit or reliability is violated.\nFallback / escalation | Model change or human intervention due to risk/quality.\nCost attribution | Association of consumption with project, demand, agent, stage, and PR.\nQuality floor | Minimum quality level measured in independent evaluations.\n\nRouting policy\n\nModel selection\nLow risk: economical\nMedium risk: economical + eval\nPayment / PII: robust + review\n\nThe router does NOT replace quality validation and data policy.\n\nRouting should minimize expected cost per accepted delivery, subject to quality, latency, privacy, and criticality constraints. Complexity alone is insufficient: a small change to a financial calculation can be riskier than a large interface refactoring.\n\nRecommended decision rules\n\nLOW: economical model and automated tests. MEDIUM: economical model if the benchmark for the task type meets the quality floor; escalate on failures. HIGH: robust model, invariant validation, human approval according to policy. Every choice must record reason code, policy version, and model actually used.\n\nProvider routers can optimize quality and cost, but their limitations need evaluation for domain, language, and internal policy; Bedrock documentation, for example, reports restrictions for non-English prompts and application-specific metrics. [S3]\n\n03 Unit cost and value delivered\n\nThe total demand cost includes more than tokens: external tools, execution of tests, CI, infrastructure, rework, human review, and escaped defects. The FinOps Foundation distinguishes resource efficiency (cost/token) from business economics (cost/outcome). [S1]\n\nCristian Trucco | Agentic SDLC Premium | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Provider limitations and FinOps claims translated without external revalidation; reference markers preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 279,
+      "source_text_sha256": "35434534e7673c3f46981ac8637de21d4212c76ee2cfdbb80cd8f025c40f9e38",
+      "translated_text": "AGENTIC SDLC / LESSON 72 | 30 OCT 2026 · INDEPENDENT STUDY\n\nControl formulas\n\nCost per accepted delivery = total flow cost / number of approved deliveries\n\nNet value = validated incremental benefit − total incremental cost\n\nIllustrative example: 1 month / 3 squads | Value\nDemands started | 1,000\nDemands accepted after gates | 800\nInference + tools | US$300\nCI, execution, and observability | US$200\nHuman review | US$1,000\nAllocated platform and operation | US$500\nTotal cost / acceptance | US$2,000 / 800 = US$2.50\n\nCorrect interpretation of the result\n\nA cost of US$2.50 per accepted delivery does not prove ROI. To compare with the previous process, maintain the same definition of delivery, complexity, quality, and time window. If the equivalent historical baseline costs US$3.50 per accepted delivery, the gross difference would be US$800 for 800 deliveries; this value still requires validation of causality, transition costs, and defect impact.\n\nWhy cost per token can mislead\n\nA cheaper model may generate more retries and rejected PRs. A more expensive model may reduce rework on critical tasks. The router must use expected cost per success, not merely nominal input and output rates.\n\n04 Java / checkout example\n\nThe Java 21+ laboratory implements a synchronized ledger with reservation, reconciliation, release, and risk-based routing. It is a local simulator, not a provider SDK or production integration.\n\nExecution contract\n\nrecord Key(String project, String demand, String attemptId) {}\n\nenum Risk { LOW, MEDIUM, HIGH }\n\nstatic Model route(Risk risk, boolean paymentInvariant) {\n    return risk == Risk.HIGH || paymentInvariant\n            ? STRONG : ECONOMY;\n}\n\nCristian Trucco | Agentic SDLC Premium | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Hypothetical cost model and formulas retained; monetary separators localized; not observed ROI.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 280,
+      "source_text_sha256": "7a26ed5a16e6a2ccc508476ea7042898b881206ff40917c1d03801ea51a6123b",
+      "translated_text": "AGENTIC SDLC / LESSON 72 | 30 OCT 2026 · INDEPENDENT STUDY\n\nAtomic reservation and reconciliation\n\nsynchronized Reservation reserve(Key key, long estimate) {\n    Reservation prior = entries.get(key);\n    if (prior != null) {\n        if (prior.held != estimate) throw new IllegalStateException();\n        return prior;\n    }\n    if (projectUsed(key.project()) + estimate > projectCap)\n        throw new BudgetExceeded(\"project\");\n    if (demandUsed(key) + estimate > demandCap)\n        throw new BudgetExceeded(\"demand\");\n    Reservation r = new Reservation(key, estimate);\n    entries.put(key, r);\n    return r;\n}\n\nsynchronized void settle(Key key, long actual) {\n    // Deduplicate callbacks; persist actual provider charge.\n    // Alert and block subsequent requests if actual > reserved.\n}\n\nThe excerpt above summarizes the idea; the original states that the accompanying Java file has a functional implementation and executed checks. Monetary values are stored as integers in micro-USD to avoid floating-point errors. In production, use database transactions/distributed locking, a durable ledger, pricing table version, and invoice reconciliation.\n\nCases the laboratory verifies\n\nPayment-risk routing; idempotent reservation; duplicate callback; release of canceled reservation; demand cap; recording consumption above estimate; blocking by project cap.\n\n05 Downstream application\n\nThe architecture can be integrated into the software delivery pipeline without directly interfering with checkout logic. The ledger controls agent calls; quality gates remain responsible for safety and functional correctness.\n\nTask Contract | Risk Gate | Budget Ledger | Model Router\n\nEVIDENCE: tests + evals\nACTUAL COST: usage + tool + CI\nACCEPTANCE: merge / rework\n\nCristian Trucco | Agentic SDLC Premium | 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative synchronized ledger and incomplete settle excerpt preserved; reported accompanying implementation not reexecuted.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 281,
+      "source_text_sha256": "d9b1567c94990fb36d836b4f1eca6a5972e7b80fb15c5551ace438a641479bfb",
+      "translated_text": "AGENTIC SDLC / LESSON 72 | 30 OCT 2026 · INDEPENDENT STUDY\n\nIntegration points\n\nStage | Input signal | Gate / output\nRefinement | Task Contract, risk, estimate | Demand cap and data policy\nImplementation | Model, estimated tokens, tool calls | Reservation per attempt and max steps\nVerification | Tests, mutation score, failures | Escalate only when there is evidence\nDelivery | PR, approval, deploy | Actual cost per accepted change\nPost-release | Incidents, rework, lead time | Update expected cost and quality floor\n\nMinimum telemetry\n\nAssociate project_id, demand_id, attempt_id, agent_role, task_type, risk_tier, model_id, policy_version with spans. Measure input/output tokens, cached tokens, latency, attributed cost, retries, test outcomes, and acceptance. OpenTelemetry GenAI conventions standardize signals such as gen_ai.client.token.usage and model and consumption attributes. [S2]\n\nPrivacy caution: traces must not, by default, store prompts with customer data, credentials, or payment information. Redact content and limit the cardinality of operational attributes. [S2]\n\n06 Governance and executive implication\n\nRecommended management dashboard\n\nDimension | Metric | Decision enabled\nFinancial | Cost per accepted demand; burn rate | Prioritize improvements and limits\nQuality | First-cycle acceptance; escaped defects | Adjust quality floor and review\nProductivity | Lead time and throughput by type | Validate incremental gain\nRouting | Distribution by model/risk; fallback | Recalibrate policies\nOperational | Retries, cache hit, spending per tool | Remove waste and loops\n\n30-day pilot: three checkout squads\n\nWeek 1: cost baseline, lead time, demand types, and acceptance rate. Week 2: instrumentation and ledger in observation mode, without blocking. Week 3: hard caps in development environment and risk rules for payments. Week 4: comparison with control group or matched tasks, total cost analysis, and policy review.\n\nRoles and separation of duties\n\nLearning Architect: objectives and exercises. Knowledge Curator: source and example verification. Template Guardian: visual consistency. Editorial QA: content, visual, and integrity testing. Release Publisher: block publication until all gates PASS.\n\nCristian Trucco | Agentic SDLC Premium | 6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Telemetry identifiers, proposed 30-day pilot, and metrics retained; not a completed pilot.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 282,
+      "source_text_sha256": "cc51edc988b29f01f55a5e0c469ff49424509b15d80b3019cad0c74cc0345bf4",
+      "translated_text": "AGENTIC SDLC / LESSON 72 | 30 OCT 2026 · INDEPENDENT STUDY\n\nPrimary sources described in the original as verified on 30/10/2026\n\n[S1] FinOps Foundation | Unit Economics: finops.org/framework/capabilities/unit-economics/\n[S2] OpenTelemetry | GenAI observability and metrics: opentelemetry.io/blog/2026/genai-observability/\n[S3] AWS | Intelligent Prompt Routing: docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html\n[S4] OpenAI | Prompt caching: developers.openai.com/api/docs/guides/prompt-caching\n\n07 Applied exercise\n\nScenario: three agents work simultaneously on a promotional campaign. Agent A changes storefront copy; B modifies the eligibility rule; C fixes PSP idempotency. The budget per demand is US$0.05 and the project budget is US$0.08. Laboratory prices are illustrative only.\n\nPractice activities\n\n1. Which demand requires a robust model even though its code change is small? Justify by business risk.\n2. An agent reserved US$0.032, but the provider reported US$0.045. Which amount must be accounted for? What happens to new reservations?\n3. An execution was repeated with the same attempt_id after timeout. How can double accounting be avoided?\n4. Cost per token fell 40%, but cost per accepted PR rose 15%. Which three hypotheses would you investigate?\n\nExplained answer key\n\n1. C, because payment idempotency affects duplicate charging.\n2. Record US$0.045 and trigger an alert/block if it exceeds the caps.\n3. Idempotent reservation and settlement with a stable key and transactional persistence.\n4. Increased retries, lower acceptance rate, greater review cost, or escaped failures.\n\nExecutive question: are we buying cheap tokens or the ability to deliver reliable changes faster?\n\nSummary for retention\n\n1. Budget as Code applies versioned limits to each execution, not just each month.\n2. Atomic reservation and idempotency key prevent races and duplicate accounting.\n3. Actual provider consumption prevails over the estimate; excesses must be visible.\n4. Routing combines risk, quality, cost, latency, and data policy.\n5. The management indicator is cost per accepted delivery, associated with quality and incremental value.\n6. This lesson is standalone; the premium Master Document remains under editorial recovery.\n\nEditorial note: do not append this chapter after the final summary of the master. Insertion must take place in the FinOps/Governance chapter after restoration and structural reconciliation.\n\nCristian Trucco | Agentic SDLC Premium | 7",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Reference strings and original verification date retained; no independent verification; values localized.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 283,
+      "source_text_sha256": "97ff6417a3ec4edb6e85747a0219e3b22242d93e917cf3de28c73af6df8ad429",
+      "translated_text": "VISUAL LABORATORY | LESSON 72\n\nBudget as Code\n\nEducational model applied to agentic software engineering.\n\nEXECUTION FLOW\n\n1. Cost policy\n2. Estimate\n3. Execution\n4. Measurement\n5. Limit\n\nAPPLIED CASE\n\nQA agents consuming tokens and external calls.\n\nACCEPTANCE CRITERION\n\nInterrupt execution when the task budget is exceeded.\n\nEXERCISE: describe a negative scenario, the necessary evidence, and the decision.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as ordered labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 284,
+      "source_text_sha256": "0df8ba27021da191b792dd2476f926f6e4d7ae372e374949c18f858b70095d42",
+      "translated_text": "Agentic SDLC Premium | V0.2\n\nAI FinOps, governance, and intelligent model routing\n\nCANDIDATE CHAPTER · Independent editorial review · 30/10/2026\n\nObjective: establish an architecture capable of limiting spending on agents, attributing costs by product and demand, selecting models by risk/complexity, and demonstrating business value. The numerical values below are educational hypotheses, not contracted prices or measured results.\n\n1 | Reference architecture\n\nJira / PR: Task contract\nPolicy engine: Risk + budget\nLLM gateway: Model router\nAgents + tools: Harness / CI\nTelemetry: Cost + outcomes\n\nThe task contract carries project_id, team_id, demand_id, stage, risk_tier, data_classification, budget_usd, quality_floor. The gateway applies allowlist, quotas, routing, and fallback; the harness verifies quality; telemetry associates each execution with the business outcome. A demand must not raise its own budget without external authorization.\n\n2 | Cost model: from token to outcome\n\nInference cost = (uncached input tokens × input price + cached tokens × cache price + output tokens × output price) / 1,000,000. Add tool fees, infrastructure, observability, and any non-text modalities.\n\nTotal cost per demand = model calls + retries + verification + tool execution + CI + allocated platform costs. Cost per accepted delivery = total cost of the set of demands / number of accepted deliveries; failures and rework remain in the numerator.\n\n3 | Educational example: checkout demand\n\nComponent | Economical model | Hypothetical value\n10 calls / task | 20,000 input tokens + 4,000 output tokens per call | Variable\nModel A | US$0.50 / 1M input; US$2.50 / 1M output | US$0.20 / task\nModel B | US$2.00 / 1M input; US$10.00 / 1M output | US$0.80 / task\nExecution and verification | CI, tools, observability, retries | US$1.20 / task\nFull cost | Model A + other costs | US$1.40 / task\n\nIf 80% of simple tasks pass with A and 20% require escalation to B, model cost per task can be estimated as US$0.20 + 0.20 × US$0.80 = US$0.36, assuming escalation adds an equivalent B call. The decision requires measuring actual success rate, retries, and failure costs.\n\n4 | Project budget policy\n\nAGENTIC SDLC PREMIUM | V0.2 — CANDIDATE CHAPTER | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Candidate chapter V0.2 preserved; hypothetical costs, formulas and assumptions retained, not current provider prices.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 285,
+      "source_text_sha256": "c6cd1bd46ddf9971e7e7bd57fe937f0591b2190b07efda6ed2a56df3e2ed9c9f",
+      "translated_text": "Level | Control | Action\nProject / month | Financial limit, weekly forecast, showback | Alerts at 70/85/100%; approval of increase\nDemand | Estimated cap + retry reserve | Block or request exception when exceeded\nAgent / execution | Max steps, max tokens, max tool calls | Circuit breaker and timeout\nModel / class | Allowlist, maximum price, context | Conditional routing and fallback\nOrganization | Rate limits, data classification | Central policy and auditing\n\nPercentage alerts are a proposed policy. Actual limits must be calibrated with consumption baseline and criticality. A hard stop may be unsuitable in critical operational flows: define approved contingency and safe behavior.\n\n5 | Routing based on complexity, risk, and cost\n\nClassify task + data → Eligibility of permitted models → Select lowest expected cost → Execute + verify → Escalate if necessary\n\nClass | SDLC examples | Strategy\nLow | Formatting, documentation, trivial tests | Economical model; automated validation\nMedium | Bounded refactor, API tests | Intermediate model; CI + review\nHigh | Architecture, concurrency, payments | More capable model; stronger evidence\nCritical | Authorization, fraud prevention, financial change | Human approval + independent tests\n\nDo not confuse complexity with criticality. A small payment-rule adjustment may be technically simple but critical in risk. The router must first filter for safety, data residency, minimum quality, and latency; among eligible models, select lowest expected cost per success, not lowest price per token.\n\n6 | Java 25 example: routing policy\n\nrecord Task(String stage, int complexity, boolean financial,\n            long estimatedTokens, double remainingUsd) {}\n\nrecord Model(String name, double estimatedUsd,\n             int maxComplexity, boolean approvedFinancial) {}\n\nstatic Model route(Task t, java.util.List<Model> models) {\n    return models.stream()\n      .filter(m -> m.maxComplexity() >= t.complexity())\n      .filter(m -> !t.financial() || m.approvedFinancial())\n      .filter(m -> m.estimatedUsd() <= t.remainingUsd())\n      .min(java.util.Comparator.comparingDouble(Model::estimatedUsd))\n      .orElseThrow(() -> new IllegalStateException(\"APPROVAL_REQUIRED\"));\n}\n\nAGENTIC SDLC PREMIUM | V0.2 — CANDIDATE CHAPTER | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Continuation of page 284 budget table; illustrative Java unchanged; monetary/percentage values preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 286,
+      "source_text_sha256": "f635ab85b202c03e168f4619b7bdd6c6a18b1ca83d5b2b7696bbe191b3a54b27",
+      "translated_text": "This example is deliberately simple: in production, cost estimates must include token distribution, probability of success, retries, capacity, data policies, model versions, and quality evidence. The decision must be recorded for auditing.\n\n7 | Governance and tools: layers, not mandatory brands\n\nLayer | Examples of tools / standards | Governance decision\nGateway / proxy | LiteLLM; enterprise gateway | Identity, routing, quotas\nObservability | OpenTelemetry GenAI; dashboards | Tokens, latency, traces, cost\nAgents / coding | Claude Code; IDE agents; orchestrators | Permissions, isolation, review\nQuality gates | CI/CD, SAST, tests, mutation testing | Acceptance and independence\nFinOps / BI | Provider reports; FinOps dashboards | Allocation, forecasting, value\n\nAvoid attributing specific capabilities to a tool without testing its version and deployment mode. A gateway is a policy enforcement point, but does not replace authentication, data segregation, or human approval.\n\n8 | Executive indicators and business case\n\nOperational: cost per accepted PR, cost per completed story, tokens by stage, cache %, retry rate, escalation rate, lead time, throughput, change failure rate, and MTTR. Business: time to make an offer available, conversion, reduction in billing errors, and revenue impact, with explicit causal attribution and baseline.\n\nIncremental ROI = (attributable incremental financial benefit − total incremental cost) / total incremental cost.\n\nDo not automatically convert hours saved into reduced expenses: freed capacity and realized savings are different metrics.\n\nExample: 400 demands/month; total AI platform cost US$2,000/month; 100 hours/month of effectively freed capacity, valued internally at US$30/h. Potential capacity benefit: US$3,000; estimated economic balance: US$1,000. This is not proven accounting savings without reallocation, spending reduction, or measured delivery increase.\n\n9 | Application exercise and acceptance criteria\n\nFor three checkout squads, propose separate exploration and production budgets. Classify 20 demands by complexity and risk; run an A/B evaluation of two models; record total cost and success rate; estimate cost per accepted PR; present a routing decision to an executive committee with explicit trade-offs.\n\nQuality gates: 100% of calls attributed to project/demand; budgets applied before calling; fallback tracking; no financial change without required tests and approval; cost and value dashboard with baseline; safety and privacy validation.\n\nPrimary sources consulted according to the original\n\nhttps://www.finops.org/wg/finops-for-ai-overview/\nhttps://www.finops.org/wg/token-economics-saas/\nhttps://www.finops.org/framework/technology-categories/ai/\nhttps://opentelemetry.io/blog/2026/genai-observability/\nhttps://docs.anthropic.com/en/docs/claude-code/llm-gateway\nhttps://platform.openai.com/pricing\n\nSummary for retention\n\nAGENTIC SDLC PREMIUM | V0.2 — CANDIDATE CHAPTER | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative capacity economics and incomplete end heading preserved; source URLs not independently verified.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 287,
+      "source_text_sha256": "d72bd337789571c00934dee626f4a2d54c4d62e826dab968a7c26f9a66e10ce4",
+      "translated_text": "FinOps | Decision by accepted outcome\n\nQuantitative exercise with hypothetical values, not benchmarks.\n\nFIVE PRESERVED PRINCIPLES\n\n1. Token is the consumption unit; accepted outcome is the value unit.\n2. Budget by project, demand, and execution.\n3. Routing minimizes expected cost within risk and quality constraints.\n4. Retries, CI, tools, and failures compose total cost.\n5. Baseline and attribution distinguish freed capacity from savings.\n\nROUTING SIMULATION\n\nModel A: R$0.40 per attempt; 60% acceptance.\nModel B: R$0.75 per attempt; 90% acceptance.\nAssumption: independent attempts, same scope, and acceptable quality.\n\nCALCULATION OF COST PER ACCEPTED OUTCOME\n\nA: R$0.40 / 0.60 = R$0.67 per accepted outcome.\nB: R$0.75 / 0.90 = R$0.83 per accepted outcome.\nIn this simplified scenario, A is more economical.\n\nWHEN DOES THE DECISION CHANGE?\n\nIf A fails a safety criterion, it cannot be selected. If retries increase latency or risk, total cost needs to include this. Do not decide solely by cost per token.\n\nEXERCISE\n\nIf A's acceptance drops to 40%, what will its expected cost be?\nAnswer: R$1.00 per accepted outcome; B becomes less expensive.\n\nAgentic SDLC Premium V0.6 | Illustrative numbers",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Hypothetical BRL routing exercise preserved; decimal separators localized.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 288,
+      "source_text_sha256": "5471e68a09b3c6cc5f56b65a1f2b9b0f3dff3ab7fbc6840726cfee22550dd711",
+      "translated_text": "AGENTIC SDLC / LESSON 73 / STUDY CANDIDATE\n\nLESSON 73 | AGENTIC SDLC PREMIUM\n\nSelective Verification: risk-based tests and Shadow Validation\n\nHow to reduce feedback time without allowing an agent to save tests at the expense of checkout reliability.\n\n1. The advance in this lesson\n\nThe impact graph was introduced in earlier lessons. Here the advance is to transform it into executable test selection and demonstrate that CI savings do not hide failures. Selective Verification selects FAST, EXPANDED, or FULL profiles by deterministic rules; Shadow Validation runs the complete suite on samples to measure false negatives.\n\nThe objective is to shorten feedback for low-risk changes with an auditable trail of what was included or omitted. If impact is unknown or selection quality drops, policy returns to the full suite.\n\nCentral rule: the agent may propose impact; independent policy determines minimum mandatory verification.\n\n2. Essential terminology\n\nTerm | Operational definition\nImpact graph | Relationships among code, APIs, schemas, libraries, consumers, and tests.\nChange surface | Modified surface: UI, business rule, contract, payment, data, or infrastructure.\nTest selection recall | Percentage of relevant failures the selective profile would have detected.\nUnknown impact | Change without sufficient traceability; must trigger the full profile.\nVerification profile | Set of tests and gates required by change class and risk.\nSafety invariant | Verification that must never be removed for cost optimization.\n\nImportant distinction: incremental build reuses tasks according to inputs and outputs; that does not in itself prove which tests are sufficient for a change.\n\n31/10/2026 | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Study candidate heading and proposed selection terminology retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 289,
+      "source_text_sha256": "16f8b35b06a03d9be71f9323a56bc0b1608b10370549ccb64ee5e182213a4592",
+      "translated_text": "AGENTIC SDLC / LESSON 73 / STUDY CANDIDATE\n\n3. Reference architecture\n\n1 CHANGE: Diff + contracts\n2 IMPACT GRAPH: Code / APIs / data\n3 RISK GATE: Tier + uncertainty\n4 VERIFY: Fast / Expanded / Full\n5 EVIDENCE: Tests + reasons\n6 INTEGRATE: Review + merge queue\n\nFailure / unknown impact → FULL; critical risk → human approval\n\nThe graph combines static dependencies, API contracts, event consumers, ownership, and failure history. The policy layer uses domain criticality, impact size, and analysis confidence. The Evidence Bundle records selection, exclusions, graph versions, results, and approval.\n\n4. Checkout decision matrix\n\nChange | Profile | Minimum verification\nBanner text or color without logic | FAST | Lint, SAST, impacted unit/UI tests, and smoke tests.\nDiscount / coupon rule | EXPANDED | Unit, contract, checkout integration, and targeted regression.\nIdempotency, authorization, fraud prevention | FULL | Complete suite, acquirer integration, security, and approval.\nSchema migration or shared dependency | FULL | Consumer contracts, migration, rollback, and full suite.\nUntracked impact | FULL | Fail closed: do not reduce coverage without evidence.\n\nThe FAST profile does not waive universal security and quality gates. A hotfix can reduce waiting time, but does not eliminate critical evidence; exceptions need approval and recording.\n\n5. Java example: explainable selection\n\nThe laboratory uses Java 21 with Java 25-compatible syntax. The example is deliberately simple: a known impact map, escalation rules, and tests that guarantee fail-closed behavior.\n\nenum Profile { FAST, EXPANDED, FULL }\n\nrecord Change(String path, boolean paymentContract,\n              boolean schemaMigration, boolean sharedLibrary) {}\n\nstatic Decision select(Change change) {\n    var impacted = IMPACT.get(change.path());\n    if (impacted == null) return full(\"unknown-impact\");\n    if (change.paymentContract() || change.schemaMigration()\n            || change.sharedLibrary()) return full(\"critical-surface\");\n    if (impacted.contains(\"contract\") || impacted.contains(\"payments\"))\n        return expanded(impacted, \"affected-checkout-contracts\");\n    return fast(impacted, \"bounded-local-impact\");\n}\n\n31/10/2026 | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Architecture, matrix and Java excerpt retained; code not executed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 290,
+      "source_text_sha256": "a218c7537f5c530ee8385fc2a38f1df18bc4aefe98cf3c77904cad118e5374cb",
+      "translated_text": "AGENTIC SDLC / LESSON 73 / STUDY CANDIDATE\n\nReported laboratory outcome\n\nScenario | Decision | Why\nStorefront banner | FAST | Known local change.\nDiscount policy | EXPANDED | Affects contract and integration.\nIdempotency service | FULL | Critical payment contract.\nUnknown new adapter | FULL | Graph has no known coverage.\nSchema migration | FULL | Data change with expanded blast radius.\n\nThe original reports a real test result of 5 scenarios PASS in OpenJDK 21. It was not integrated into a production repository or CI tool.\n\nThe original states that the complete Java file accompanies the lesson. In a real environment, replace the static map with a versioned catalog of dependencies and consumers; do not delegate the final decision to an LLM.\n\n6. Downstream application in the foundation\n\nThe Change Impact Planner enters after patch generation and before validation CI. It reads the diff, queries the graph, and produces a signed Verification Plan with risk, policy version, selected tests, and justification. CI executes the plan and generates independent evidence.\n\nFoundation component | Contract / responsibility\nImpact Catalog | Relate modules, contracts, schemas, consumers, and tests.\nRisk Classifier | Mark critical surfaces: payments, identity, data, and security.\nVerification Policy Engine | Choose FAST/EXPANDED/FULL with versioned rules.\nCI Executor | Execute gates; do not accept selection made solely by the agent.\nEvidence Store | Record diff, policy, graph, tests, outcome, and exceptions.\nAudit Sampler | Run full suite by sampling to measure false negatives.\n\n7. Controls that prevent dangerous optimization\n\nShadow validation: run the full suite on samples of changes classified FAST/EXPANDED. If the full suite finds failures the selection ignored, treat them as impact false negatives and reduce policy confidence.\n\nDynamic risk: a small billing calculation change may require FULL; a large text change may remain FAST. Lines of code are not a reliable proxy for blast radius.\n\nException governance: every waiver must have an owner, justification, validity period, and reversal mechanism. Changes in payments, authorization, and data must not depend on silent exceptions.\n\n31/10/2026 | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Original reports five OpenJDK 21 scenarios PASS; not reexecuted independently.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 291,
+      "source_text_sha256": "ef4a0f46b2a604b58d3425f5c6881509e26ee88c7f8a7d54d25b31619b3437a0",
+      "translated_text": "AGENTIC SDLC / LESSON 73 / STUDY CANDIDATE\n\n8. Operating metrics\n\nMetric | Interpretation\nCI Minutes / Successful Change | Verification efficiency without optimizing isolated PRs.\nSelection Recall | Ability to capture failures that would be seen in the full suite.\nEscaped Defects / CFR | Reliability and production outcome counterbalance.\nTime to Evidence | Time until sufficient evidence for review and integration.\n\n9. Executive implication\n\nFor three digital-channel squads, the correct optimization is not a generic target of “reduce CI by 50%.”\n\nIt is a controlled hypothesis: reduce time to accepted change while keeping the failure rate and payment-related incidents stable.\n\nIllustrative example: 1,000 changes/month, 18 average CI minutes before and 12 after, represent 6,000 minutes (100 hours) of avoided execution. Financial gain depends on actual runner cost, infrastructure, and cost of maintaining the impact catalog. Flow gain depends on reducing actual waiting; none of these values automatically represents FTE savings.\n\nLeadership decision: authorize selective optimization only when the false-negative rate is measured and critical business gates remain mandatory.\n\n10. Applied exercise\n\nConsider a PR that changes the idempotency key expiration time in checkout and another that adjusts offer text. Classify the risk, draw the consumer graph, define verification profiles, and explain which evidence would permit integrating each change. Then run a full suite in shadow mode to validate classification.\n\n11. Primary sources described in the original as verified on 31/10/2026\n\n- GitHub Docs: dependency review shows dependency changes and vulnerabilities in PRs; does not replace a code impact graph. Official documentation.\n- Gradle: incremental build and input/output fingerprints; different from risk-based test selection. Official documentation.\n- Apache Maven Surefire: JUnit test filtering by groups/tags. Official documentation.\n- OpenRewrite: recipes and semantic trees for traceable transformations. Official documentation.\n\nThe FAST/EXPANDED/FULL rules, thresholds, and indicators are a proposed foundation architecture, not native features promised by these vendors.\n\nSummary for retention\n\n1. Impact analysis links changes to consumers and tests but does not guarantee sufficiency on its own.\n2. The agent proposes; the Policy Engine chooses the minimum profile using independent rules.\n3. Unknown impact and critical surfaces trigger FULL.\n4. Shadow validation measures false negatives and protects quality.\n5. The executive outcome is less time per reliable change, not simply fewer tests.\n\n31/10/2026 | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative calculation retained; original claims source verification but includes no literal URLs for listed documentation; no new URLs invented.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 292,
+      "source_text_sha256": "c6479f1caf4ecadd09c9603d13ee7fcdee97d524a3f22228358a3abcdcdb33e7",
+      "translated_text": "VISUAL LABORATORY | LESSON 73\n\nSelective Verification\n\nEducational model applied to agentic software engineering.\n\nEXECUTION FLOW\n\n1. Diff\n2. Dependencies\n3. Risk\n4. Selected tests\n5. Evidence\n\nAPPLIED CASE\n\nIsolated change in checkout component.\n\nACCEPTANCE CRITERION\n\nSelect tests by impact, with a periodic full suite.\n\nEXERCISE: describe a negative scenario, the necessary evidence, and the decision.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as ordered labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 293,
+      "source_text_sha256": "262f2166f3ce0b5c1511f48b173cb12e381b886eabffd6d35c31c4bea56a5ea7",
+      "translated_text": "AGENTIC SDLC / LESSON 74 | 01 NOV 2026\n\nRELEASE INTEGRITY CONTRACTS\n\nDelivery integrity does not end at build\n\nHow to prove that the approved artifact is the same one that was published, without confusing a green gate with a reliable release.\n\n1. Concept and connection to the learning path\n\nIn previous lessons, we studied verification selection, provenance, and agentic CI/CD. Now the focus shifts to evidence continuity: from change contract to delivered artifact. An agent may generate correct code and the pipeline may approve it, but publication may point to different bytes, an old package, or an unvalidated revision.\n\nRelease Integrity Contract is a set of verifiable invariants linking intent, source revision, build, digest, gate results, producer identity, promotion decision, and readback of the published artifact.\n\nDo not confuse | What must be proven\nGreen pipeline | That the same artifact passed verification and was promoted.\nSHA-256 hash | Byte integrity; does not prove authorship or quality.\nSigned attestation | Origin/build bound to verifiable identity; does not prove absence of bugs.\nValid public link | That accessed content corresponds to the approved digest.\n\nPrinciple: the approval subject is a specific digest, not merely a name, branch, or link.\n\nCristian Trucco | Agentic SDLC Premium | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Lesson introduction and comparison table preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 294,
+      "source_text_sha256": "f92069dfa2e592675a9487ad73db40bece29bc670764ccdac451ac6ec3e7077d",
+      "translated_text": "AGENTIC SDLC / LESSON 74 | 01 NOV 2026\n\n2. Architecture: continuous evidence\n\nThe platform must separate evidence production from the publication decision. An independent system applies release policy to the complete set of signals.\n\n01 SOURCE: Commit + contract\n02 BUILD: Artifact + digest\n03 VERIFY: Tests + policy\n04 ATTEST: Signer + origin\n05 RELEASE: Canary + readback\n\nFAIL-CLOSED: any missing evidence blocks promotion.\n\nDecision flow\n\n- Trusted build: produces immutable artifact and SHA-256 from an identified revision.\n- Deterministic gates: execute tests, contracts, security analysis, and architectural rules.\n- Provenance: binds the digest to producer and process; issuer signature and identity are verified.\n- Release Policy: evaluates risk, gates, approval, and eligibility without depending on the agent's opinion.\n- Readback: obtains artifact from destination and compares digest against the approved digest; if mismatched, rollback or block.\n\nTerminology\n\nTerm | Operational definition\nArtifact digest | Cryptographic summary of published bytes.\nBuild provenance | Verifiable record of where and how artifact was produced.\nAttestation | Statement about an artifact bound to a verifiable issuer.\nRelease eligibility | Set of conditions for promoting a change.\nReadback verification | Independent check of what actually became available at the destination.\n\nCristian Trucco | Agentic SDLC Premium | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Continuous evidence flow translated as structured labels.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 295,
+      "source_text_sha256": "2a58390a9f8104596b399d8099cf81b7c48503556ef55e8a3d2926f2b6657d11",
+      "translated_text": "AGENTIC SDLC / LESSON 74 | 01 NOV 2026\n\n3. Java 25 / checkout: executable contract\n\nExample: an agent changes the checkout retry policy. The build passes tests, but the approved JAR digest must match the deployed one. Validation is fail-closed: missing evidence prevents release.\n\nrecord Evidence(String sourceCommit, String expectedHash,\n    String deployedHash, boolean signerVerified,\n    boolean paymentContractsOk, boolean securityOk,\n    boolean canaryHealthy, boolean readbackOk) {}\n\nstatic boolean eligible(Evidence e) {\n    return e.sourceCommit().matches(\"[a-f0-9]{40}\")\n        && e.expectedHash().equals(e.deployedHash())\n        && e.signerVerified() && e.paymentContractsOk()\n        && e.securityOk() && e.canaryHealthy()\n        && e.readbackOk();\n}\n\nThe executable laboratory version uses real SHA-256, records blocking reasons, and tests seven scenarios. The original reports compilation and execution in OpenJDK 21 with Java 25-compatible syntax.\n\nScenario | Expected decision\nDigest changed after build | BLOCK\nUnverified signature or issuer | BLOCK\nPayment contract regression | BLOCK\nCanary outside SLO | BLOCK\nReadback differs from approved artifact | BLOCK\nAll evidence present | RELEASE\n\nImportant limitation: in the laboratory, signerVerified is a simulated input. In production, this information must come from an independent attestation verifier; an agent cannot simply declare it true.\n\nCristian Trucco | Agentic SDLC Premium | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative Java and original reported execution retained; original says seven scenarios but visible matrix lists six; independent reconciliation pending.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 296,
+      "source_text_sha256": "69a716384bb881a49fe557bb42101a91664165de2d77b60751020bce57ce4ef3",
+      "translated_text": "AGENTIC SDLC / LESSON 74 | 01 NOV 2026\n\n4. Downstream application in the foundation\n\nIn the digital-channels platform, the same pattern must protect checkout, fraud prevention, payment, activation, and partner integration services. The evidence subject needs to accompany each change until actual traffic exposure.\n\nFoundation component | Responsibility\nRelease Evidence Store | Persist digest, commit, tests, policies, and decision.\nTrusted Build / Attestation Verifier | Verify producer identity and artifact origin.\nPromotion Controller | Promote eligible digests only.\nRuntime / Canary Observer | Check errors, latency, and conversion after exposure.\nDestination Readback | Check bytes in registry or target environment.\nIncident / Rollback Controller | Contain exposure and recover the previous version.\n\nPractical case: payment idempotency\n\nAn agent changes the idempotency service. The task contract requires that the same key not generate two authorizations. After tests and review, the pipeline generates a JAR and digest. If deployment fetches another tag, even if it has the same logical name, readback detects a mismatch and blocks promotion. If the canary indicates an increase in duplicate authorizations, policy interrupts the rollout.\n\n5. Executive implication\n\nThe main management change is moving from “how many pipelines turned green” to “how many changes were published with intact evidence and stable outcomes.” A publication error may undo investment in tests and agents; the cost appears in incidents, rework, reversals, and lost trust.\n\n- Release Evidence Completeness: percentage of releases with all required fields and proofs.\n- Artifact Mismatch Rate: discrepancies between approved and published digest.\n- Verified Successful Change Rate: changes completed with evidence and without relevant failure during the defined window.\n- Mean Time to Contain: time until exposure is interrupted after a mismatch.\n\nInvestment criterion: automating control is valuable when it reduces operational risk without disproportionately increasing delivery time.\n\nCristian Trucco | Agentic SDLC Premium | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Platform capability table and proposed metric definitions retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 297,
+      "source_text_sha256": "cb346ee66020c8836c788f333429e8c0f31f1febcb9aac68eed5744bbf1b67d1",
+      "translated_text": "AGENTIC SDLC / LESSON 74 | 01 NOV 2026\n\n6. Primary sources described in the original as verified\n\nDocumentation consulted on 01/11/2026 according to the original. The cited standards support concepts and mechanisms; the architectural composition and release policy are an educational proposal.\n\nSLSA | Provenance (v1.2)\nhttps://slsa.dev/spec/v1.2/provenance\n\nGitHub Docs | Artifact attestations\nhttps://docs.github.com/en/actions/concepts/security/artifact-attestations\n\nGitHub CLI | gh attestation verify\nhttps://cli.github.com/manual/gh_attestation_verify\n\nGoogle Docs API | WriteControl\nhttps://developers.google.com/workspace/docs/api/how-tos/best-practices\n\nGoogle Drive API | Upload/update file data\nhttps://developers.google.com/workspace/drive/api/guides/manage-uploads\n\n7. Architecture exercise\n\nDesign the publication policy for a payment authorization service. Which signals come from the agent, which must be verified by independent mechanisms, and what would be the rollback trigger?\n\nInclude digest readback and a post-release observation window.\n\nSummary for retention\n\n- The approval subject is the artifact identified by digest, not a name or link.\n- Verifiable provenance explains origin and process; does not replace tests and policies.\n- Release Integrity Contract links commit, build, gates, identity, promotion, and readback.\n- Readback identifies mismatch between what was approved and what was effectively delivered.\n- Missing evidence on a critical change must block publication (fail-closed).\n- The relevant executive metric is a reliable published change, not a green pipeline.\n\nCristian Trucco | Agentic SDLC Premium | 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Original reference verification date and links preserved without independent verification.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 298,
+      "source_text_sha256": "54554dae268eb8ecf18a31e0f14e2a9b0dd500e4130183fb1641d2af14f90653",
+      "translated_text": "VISUAL LABORATORY | LESSON 74\n\nRelease Integrity Contracts\n\nEducational model applied to agentic software engineering.\n\nEXECUTION FLOW\n\n1. Artifact\n2. SBOM\n3. Signature\n4. Evidence\n5. Authorization\n\nAPPLIED CASE\n\nDeployment of a payment integration.\n\nACCEPTANCE CRITERION\n\nBlock release with an untraceable artifact.\n\nEXERCISE: describe a negative scenario, the necessary evidence, and the decision.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as ordered labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 299,
+      "source_text_sha256": "46f5999cb2beea31d498dfcd12919980c0e77e935d5de35e2d099ea130e09be1",
+      "translated_text": "PART VIII | PRACTICAL BOOKLET\n\nIntegration and application\n\nLessons 75 to 77: connect the techniques in an engineering flow.\n\n01 Plan with criteria\n\nStart with the task contract: objective, constraints, inputs, outputs, and acceptance criteria.\n\n02 Execute within limits\n\nDefine authorized tools, context, budget, timeout, and recovery strategy.\n\n03 Verify with evidence\n\nBind assertions, logs, traces, and test results to version and environment.\n\n04 Decide and learn\n\nUse quality gates to release, block, or request human review. Record the outcome.\n\nApplication: select a checkout flow and build an evidence package.\n\nAGENTIC SDLC PREMIUM | CRISTIAN TRUCCO",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Four practical booklet sections retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 300,
+      "source_text_sha256": "db8f398c49923e5bbb195588df42ec24ea1cc476b44d75ad155fc93184d50f25",
+      "translated_text": "AGENTIC SDLC / PROGRESSIVE LEARNING PATH | LESSON 75 · 02 NOV 2026\n\nLESSON 75 / CONTINUATION OF LESSON 74\n\nEvidence Freshness & Approval Invalidation\n\nWhen a passing test and a human approval cease to be valid after a change in integration context.\n\n1. Concept\n\nEvidence may authorize a change only if it still corresponds to the commit, integration base, policy version, and time window required at the decision point. Evidence valid yesterday may be stale today, even without a change in the individual artifact.\n\nDifference from the previous lesson: integrity establishes that the artifact has not been altered; freshness establishes that authorization remains applicable to the current context.\n\n2. Reference architecture\n\nChange: head SHA + base SHA\nEvidence: tests + review\nPolicy Engine: version + TTL\nRevalidate: if context changed\nIndependent Gate: approve or block\nMerge / Deploy: only current evidence\n\nSafety rule: any relevant discrepancy invalidates previous evidence. The agent may suggest reruns, but cannot renew its own approval without passing the independent gate.\n\nCristian Trucco | Agentic SDLC Premium | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Evidence Freshness continuation architecture converted to structured labels.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    }
+  ]
+}
