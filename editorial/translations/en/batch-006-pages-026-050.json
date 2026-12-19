@@ -5,11 +5,12 @@
     {
       "page": 26,
       "source_text_sha256": "1a7a5da0d73256427e2b6fce5cc79b1f9fe6858e0a3c6647884b6ac263dd29f0",
-      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nSkills and tools\n\nArchitecture of a verifiable skill\n\nREASONING SEQUENCE\n\n1. SKILL.md: contract\n2. References: knowledge\n3. Scripts: validation\n4. Tool permissions\n5. Execution evidence\n\nAPPLIED CASE\nA skill for changing a Java API cannot approve its own deployment.\n\nPRACTICE\nExercise: sketch the boundary between instruction, execution and authorization.\n\nCristian Trucco | cristianvitortrucco@gmail.com",
+      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nSkills and tools\n\nArchitecture of a verifiable skill\n\nREASONING SEQUENCE\n\n1. SKILL.md: contract\n2. References: knowledge\n3. Scripts: validation\n4. Tool permissions\n5. Execution evidence\n\nAPPLIED CASE\nA skill for changing a Java API cannot approve its own deployment.\n\nPRACTICE\nExercise: sketch the boundary between instruction, execution and authorization.\n\nCristian Trucco",
       "author": "chatgpt-translation",
       "reviews": {},
       "source_notes": [
-        "Visual-guide labels translated as text; visual layout remains to be reviewed."
+        "Visual-guide labels translated as text; visual layout remains to be reviewed.",
+        "Author contact email omitted from English draft, consistent with later batches; public professional profiles are linked in the web reader. Author attribution retained."
       ]
     },
     {
@@ -180,11 +181,12 @@
     {
       "page": 43,
       "source_text_sha256": "21c70a9c966913ddfd0c7f5e3c7ea812da161900c324c3d119b496ad7edb9b70",
-      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nMCP and A2A\n\nResponsibility diagram\n\nREASONING SEQUENCE\n\n1. Requesting agent\n2. MCP: tools/resources\n3. A2A: delegation\n4. Destination service\n5. Audit and policy\n\nAPPLIED CASE\nMCP makes capabilities available; A2A coordinates agents. Both require authorization.\n\nPRACTICE\nExercise: when should you call a tool and when should you delegate a task?\n\nCristian Trucco | cristianvitortrucco@gmail.com",
+      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nMCP and A2A\n\nResponsibility diagram\n\nREASONING SEQUENCE\n\n1. Requesting agent\n2. MCP: tools/resources\n3. A2A: delegation\n4. Destination service\n5. Audit and policy\n\nAPPLIED CASE\nMCP makes capabilities available; A2A coordinates agents. Both require authorization.\n\nPRACTICE\nExercise: when should you call a tool and when should you delegate a task?\n\nCristian Trucco",
       "author": "chatgpt-translation",
       "reviews": {},
       "source_notes": [
-        "Visual-guide labels translated as text; independent layout review pending."
+        "Visual-guide labels translated as text; independent layout review pending.",
+        "Author contact email omitted from English draft, consistent with later batches; public professional profiles are linked in the web reader. Author attribution retained."
       ]
     },
     {
