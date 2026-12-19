@@ -9,7 +9,7 @@ from pathlib import Path
 
 import fitz
 
-from scripts.build_full_html import build, V06_FIXES
+from scripts.build_full_html import build, V06_FIXES, render_english_page
 
 
 class FullHtmlTests(unittest.TestCase):
@@ -97,6 +97,58 @@ class FullHtmlTests(unittest.TestCase):
             path.write_text(json.dumps(batch))
             with self.assertRaisesRegex(ValueError, "Stale translation"):
                 build(pdf, manifest, out, translations)
+
+    def test_approved_release_requires_current_independent_reviews(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            pdf = root / "source.pdf"
+            with fitz.open() as doc:
+                doc.new_page().insert_text((72, 72), "Original")
+                doc.save(pdf)
+            digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"sha256": digest, "pages": 1}))
+            translations = root / "translations"
+            translations.mkdir()
+            with fitz.open(pdf) as doc:
+                page_hash = hashlib.sha256(doc[0].get_text(sort=True).encode()).hexdigest()
+            unit = {"page": 1, "source_text_sha256": page_hash, "translated_text": "Translated",
+                    "author": "fixture-author", "reviews": {}}
+            batch = {"source_sha256": digest, "language": "en", "units": [unit]}
+            path = translations / "batch.json"
+            path.write_text(json.dumps(batch))
+            out = root / "release"
+            with self.assertRaisesRegex(ValueError, "Missing current technical review"):
+                build(pdf, manifest, out, approved_translations=translations)
+            self.assertFalse((out / "index.html").exists())
+            for role in ("technical", "editorial", "visual"):
+                unit["reviews"][role] = {"decision": "approved", "reviewer": "fixture-" + role,
+                                          "source_sha256": digest, "source_text_sha256": page_hash,
+                                          "translation_sha256": hashlib.sha256(b"Translated").hexdigest()}
+            path.write_text(json.dumps(batch))
+            build(pdf, manifest, out, approved_translations=translations)
+            reader = (out / "index.html").read_text()
+            self.assertIn('id="language"', reader)
+            self.assertIn('value="en">English</option>', reader)
+            self.assertNotIn("English (draft)", reader)
+            self.assertIn('lang="en">Translated', reader)
+            self.assertEqual(json.loads((out / "build-manifest.json").read_text())["english_approved_pages"], 1)
+            unit["translated_text"] = "Changed without approval"
+            path.write_text(json.dumps(batch))
+            with self.assertRaisesRegex(ValueError, "Missing current technical review"):
+                build(pdf, manifest, root / "stale", approved_translations=translations)
+            self.assertFalse((root / "stale/index.html").exists())
+            with self.assertRaisesRegex(ValueError, "mutually exclusive"):
+                build(pdf, manifest, root / "bad", translations, translations)
+
+    def test_visual_front_matter_renders_all_map_groups(self):
+        cover = "\n\n".join(str(i) for i in range(11))
+        self.assertIn("en-cover", render_english_page(1, cover, True))
+        blocks = ["Header", "Title"] + [f"Group {i}\nLabel {i}" for i in range(12)] + ["Outcome"]
+        rendered = render_english_page(2, "\n\n".join(blocks), True)
+        self.assertEqual(rendered.count('class="map-topic"'), 12)
+        self.assertIn("Label 11", rendered)
+        self.assertIn("Outcome", rendered)
 
     def test_v06_corrected_bookmark_destinations(self):
         self.assertEqual(V06_FIXES["Parte VII · Integração, métricas e governança"], 160)
