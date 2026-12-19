@@ -77,3 +77,39 @@ def mind_map(content, lang):
         '</strong><p>' + bi("Tecnologia habilita, pessoas transformam.", "Technology enables; people transform.") +
         '</p><p>' + bi("O futuro do desenvolvimento de software é colaborativo: pessoas, agentes e sistemas trabalhando juntos.", "The future of software development is collaborative: people, agents and systems working together.") + '</p></div></div>'
     )
+
+# The source uses exactly the same five-step decision guide layout on these pages.
+DECISION_GUIDES = frozenset((19, 26, 43, 57, 66, 85, 119, 150))
+
+def decision_guide(content, lang):
+    """Render a verified five-step guide, preserving sequence, case and exercise."""
+    import re
+    en = lang == "en"
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    sequence, case, practice = (
+        ("REASONING SEQUENCE", "APPLIED CASE", "PRACTICE") if en
+        else ("SEQUÊNCIA DE RACIOCÍNIO", "CASO APLICADO", "PRATIQUE")
+    )
+    if len(lines) != 14 or lines[3] != sequence or lines[9] != case or lines[11] != practice:
+        raise ValueError("Unexpected five-step guide structure")
+    steps = []
+    for number, line in enumerate(lines[4:9], 1):
+        match = re.fullmatch(rf"{number}\.?\s+(.+)", line)
+        if not match:
+            raise ValueError(f"Unexpected guide step {number}")
+        steps.append(match.group(1))
+    # The published reader already provides the author's professional links;
+    # do not reproduce personal email or an editorial placeholder.
+    if not lines[13].startswith("Cristian Trucco"):
+        raise ValueError("Unexpected visual guide author")
+    h = html.escape
+    return (
+        f'<article class="visual-guide {"en" if en else "pt"}" lang="{lang}">'
+        f'<div class="guide-hero"><p>{h(lines[0])}</p><h2>{h(lines[1])}</h2><p>{h(lines[2])}</p></div>'
+        f'<div class="guide-body"><h3>{h(sequence)}</h3><ol class="guide-flow">'
+        + "".join(f'<li><span class="guide-number" aria-hidden="true">{i}</span><strong>{h(step)}</strong></li>'
+                  for i, step in enumerate(steps, 1))
+        + f'</ol><div class="guide-example"><h3>{h(case)}</h3><p>{h(lines[10])}</p></div>'
+        f'<div class="guide-example"><h3>{h(practice)}</h3><p>{h(lines[12])}</p></div>'
+        '<div class="guide-author">Cristian Trucco</div></div></article>'
+    )

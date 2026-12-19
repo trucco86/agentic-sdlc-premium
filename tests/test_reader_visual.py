@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot
+from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide
 
 class ReaderVisualTests(unittest.TestCase):
     def test_shared_map_preserves_groups_positions_topics_and_outcomes(self):
@@ -22,6 +22,23 @@ class ReaderVisualTests(unittest.TestCase):
         self.assertIn("Mais valor para o negócio e para as pessoas", pt)
         with self.assertRaisesRegex(ValueError, "Incomplete"):
             mind_map("invalid", "en")
+
+    def test_eight_decision_guides_preserve_steps_cases_and_exercises(self):
+        import fitz
+        units = {u["page"]: u["translated_text"] for f in Path("editorial/translations/en").glob("*.json")
+                 for u in json.loads(f.read_text())["units"]}
+        with fitz.open("source/current.pdf") as doc:
+            for number in DECISION_GUIDES:
+                pt = decision_guide(doc[number-1].get_text(sort=True), "pt-BR")
+                en = decision_guide(units[number], "en")
+                for text in (pt, en):
+                    self.assertEqual(text.count('class="guide-number"'), 5)
+                    self.assertEqual(text.count('class="guide-example"'), 2)
+                    self.assertNotIn("gmail.com", text)
+                self.assertIn("CASO APLICADO", pt)
+                self.assertIn("APPLIED CASE", en)
+        with self.assertRaisesRegex(ValueError, "Unexpected"):
+            decision_guide("Incomplete", "en")
 
     def test_cover_is_localized_and_bound_to_beta_snapshot(self):
         unit = json.loads(Path("editorial/translations/en/pilot-001.json").read_text())["units"][0]
