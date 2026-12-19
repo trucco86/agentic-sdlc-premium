@@ -40,3 +40,8 @@ Automação diária pode gerar um resumo preliminar com `source_run_id`, timesta
 
 ## Migração V0.6
 Preservar PDF de 323 páginas e documento mestre. Mapear seções, exemplos, diagramas e glossário para conteúdo versionado. Conteúdo ainda não reconciliado permanece sinalizado, sem status canônico.
+
+
+## Exceção controlada: beta pública PT/EN de V0.6
+
+A autorização explícita do proprietário de 19/12/2026 permite publicar a tradução preliminar do material canônico já público, somente pelo fluxo e snapshot definidos em `editorial/bilingual-policy.md`. A beta deve exibir sua condição e passar testes de integridade, navegação, triagem de privacidade e navegadores. Esta exceção não muda os estados de revisão, não cria aprovações editoriais e não se aplica a novas aulas ou à edição final. O deploy é separado da edição do conteúdo, acionado pelo manifesto autorizado em main após CI verde.

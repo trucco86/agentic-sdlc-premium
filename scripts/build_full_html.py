@@ -177,9 +177,11 @@ def render_english_page(number, content, v06):
 
 
 def build(source: Path, manifest: Path, output: Path, preview_translations: Path = None,
-          approved_translations: Path = None, *, english_only: bool = False):
+          approved_translations: Path = None, *, english_only: bool = False, public_beta: bool = False):
     if preview_translations is not None and approved_translations is not None:
         raise ValueError("Preview and approved release modes are mutually exclusive")
+    if public_beta and preview_translations is None:
+        raise ValueError("Public beta requires complete draft translations")
     if english_only and preview_translations is None:
         raise ValueError("English-only file is available only as a local draft preview")
     policy = json.loads(manifest.read_text(encoding="utf-8"))
@@ -247,7 +249,7 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
         selector = (
             '<div id="language" role="group" aria-label="Idioma / Language">'
             '<label for="language-pt">Português</label>'
-            f'<label for="language-en">English{" (draft)" if preview else ""}</label></div>'
+            f'<label for="language-en">English{" (beta)" if public_beta else " (draft)" if preview else ""}</label></div>'
             if can_switch else "")
         mode_button = '<button type="button" id="mode" aria-pressed="false">Modo texto</button>' if not english_only else ""
         doc_lang = "en" if english_only else "pt-BR"
@@ -257,9 +259,15 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
         if v06:
             index_markup = f'<section class="page" id="p4" tabindex="-1" aria-label="{page_label} 4">{index_markup}</section>'
         notice = '<aside class="draft">' + bilingual("Prévia de validação: tradução textual preliminar. Diagramas e revisão independente pendentes.", "Validation preview: preliminary text translation. Diagram translation and independent reviews pending.") + '</aside>' if preview else ""
+        if public_beta:
+            notice = '<aside class="draft" id="beta-notice">' + bilingual(
+                "Beta pública PT/EN. Português é a edição canônica. A tradução inglesa é preliminar; revisão técnica, editorial e de diagramas ainda pendente.",
+                "Public PT/EN beta. Portuguese remains canonical. English is a preliminary translation; independent technical, editorial and diagram reviews are pending.") + (
+                ' <a href="index.html">Open the bilingual reader</a>' if english_only else
+                ' <a href="english.html">' + bilingual("Abrir versão diretamente em inglês", "Open the English-only reader") + '</a>') + '</aside>'
         index = f"""<!doctype html><html lang="{doc_lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agentic SDLC Premium | {'English preview' if english_only else 'Prévia bilíngue' if preview else 'Apostila completa'}</title>
+<title>Agentic SDLC Premium | {'English beta' if public_beta and english_only else 'Beta PT/EN' if public_beta else 'English preview' if english_only else 'Prévia bilíngue' if preview else 'Apostila completa'}</title>
 <style>
 *{{box-sizing:border-box}}html{{scroll-padding-top:var(--header-offset, 110px)}}
 body{{margin:0;background:#e5e7eb;color:#182233;font:16px system-ui}}
@@ -348,12 +356,13 @@ if(choices.length){{
  }}
 }}
 </script></body></html>"""
-        # Never write the release filename when exposing unapproved translations.
-        filename = "english-preview.html" if english_only else "preview.html" if preview else "index.html"
+        # Only the separately authorized beta builder may write a labeled public draft.
+        filename = ("english.html" if english_only else "index.html") if public_beta else (
+            "english-preview.html" if english_only else "preview.html" if preview else "index.html")
         (output / filename).write_text(index, encoding="utf-8")
-        (output / ("preview-manifest.json" if preview else "build-manifest.json")).write_text(
+        (output / ("english-manifest.json" if public_beta and english_only else "build-manifest.json" if public_beta else "preview-manifest.json" if preview else "build-manifest.json")).write_text(
             json.dumps({"source_sha256":policy["sha256"],"pages":count,
-                        "preview":preview,"english_only":english_only,"toc_links":len(bookmarks),
+                        "preview":preview,"public_beta":public_beta,"english_only":english_only,"toc_links":len(bookmarks),
                         "single_index":True,"replaced_source_index_pages":[4,8] if v06 else [],"english_draft_pages":len(translations) if preview else 0,
                         "english_approved_pages":len(translations) if approved else 0},indent=2),encoding="utf-8")
         print(f"Generated {filename} with {count} pages in {output}")
