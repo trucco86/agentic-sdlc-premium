@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Portuguese reader; optionally create a clearly marked local bilingual draft."""
+"""Build the Portuguese reader, a local bilingual draft, or a gated bilingual release candidate."""
 import argparse
 import base64
 import hashlib
@@ -58,7 +58,7 @@ def english_label(title):
         "Laboratório visual aplicado", "Applied visual lab"))
 
 
-def load_preview(directory, source_hash, doc):
+def load_translation_records(directory, source_hash, doc):
     """Verify every source unit, but do not mistake draft coverage for approval."""
     result = {}
     for file in sorted(directory.glob("*.json")):
@@ -74,13 +74,57 @@ def load_preview(directory, source_hash, doc):
                 raise ValueError(f"Stale translation page {p}")
             if not isinstance(unit["translated_text"], str) or (original.strip() and not unit["translated_text"].strip()):
                 raise ValueError(f"Missing translation page {p}")
-            result[p] = unit["translated_text"]
+            result[p] = unit
     if set(result) != set(range(1, len(doc)+1)):
-        raise ValueError("Incomplete draft English coverage")
+        raise ValueError("Incomplete English coverage")
     return result
 
 
-def build(source: Path, manifest: Path, output: Path, preview_translations: Path = None):
+def load_preview(directory, source_hash, doc):
+    return {p: unit["translated_text"] for p, unit in load_translation_records(directory, source_hash, doc).items()}
+
+
+def load_approved(directory, source_hash, doc):
+    # Support both module invocation and direct CLI execution.
+    if __package__:
+        from .translation_gate import validate
+    else:
+        from translation_gate import validate
+    records = load_translation_records(directory, source_hash, doc)
+    units = []
+    for i, page in enumerate(doc, 1):
+        source_text = page.get_text(sort=True)
+        units.append({"page": i, "source_text": source_text,
+                      "source_text_sha256": hashlib.sha256(source_text.encode()).hexdigest()})
+    validate({"source_sha256": source_hash, "units": units},
+             {"source_sha256": source_hash, "language": "en",
+              "units": [records[i] for i in range(1, len(doc)+1)]})
+    return {p: unit["translated_text"] for p, unit in records.items()}
+
+
+def render_english_page(number, content, v06):
+    # Reflow the two image-only front-matter pages from the single translated text.
+    # The original PT artwork remains unchanged. No visual is silently substituted in EN.
+    blocks = content.split("\n\n")
+    if v06 and number == 1 and len(blocks) >= 9:
+        parts = "".join(f'<p>{html.escape(block).replace(chr(10), "<br>")}</p>' for block in blocks)
+        return f'<div class="page-text en en-cover" lang="en">{parts}</div>'
+    if v06 and number == 2 and len(blocks) >= 15:
+        lead = "".join(f'<p>{html.escape(block).replace(chr(10), "<br>")}</p>' for block in blocks[:2])
+        cards = []
+        for block in blocks[2:14]:
+            heading, *items = block.splitlines()
+            cards.append(f'<section class="map-topic"><h3>{html.escape(heading)}</h3><ul>' +
+                         "".join(f'<li>{html.escape(line)}</li>' for line in items) + '</ul></section>')
+        tail = "".join(f'<p>{html.escape(block).replace(chr(10), "<br>")}</p>' for block in blocks[14:])
+        return f'<div class="page-text en en-map" lang="en">{lead}<div class="map-grid">{"".join(cards)}</div>{tail}</div>'
+    return f'<div class="page-text en" lang="en">{html.escape(content)}</div>'
+
+
+def build(source: Path, manifest: Path, output: Path, preview_translations: Path = None,
+          approved_translations: Path = None):
+    if preview_translations is not None and approved_translations is not None:
+        raise ValueError("Preview and approved release modes are mutually exclusive")
     policy = json.loads(manifest.read_text(encoding="utf-8"))
     if not source.is_file():
         raise ValueError("Source PDF missing")
@@ -92,7 +136,11 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
         if count != policy["pages"]:
             raise ValueError("PDF page count differs from manifest")
         preview = preview_translations is not None
-        translations = load_preview(preview_translations, policy["sha256"], doc) if preview else {}
+        approved = approved_translations is not None
+        has_english = preview or approved
+        translations = (load_preview(preview_translations, policy["sha256"], doc) if preview
+                        else load_approved(approved_translations, policy["sha256"], doc) if approved
+                        else {})
         v06 = policy["sha256"] == V06_SHA
         bookmarks = [(level, title, V06_FIXES.get(title, p) if v06 else p)
                      for level, title, p in doc.get_toc()
@@ -102,7 +150,7 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
             bookmarks = [(1, f"Página {n}", n) for n in range(1, count+1)]
         def bilingual(pt, en):
             return f'<span lang="pt-BR" class="pt">{html.escape(pt)}</span>' + (
-                f'<span lang="en" class="en">{html.escape(en)}</span>' if preview else "")
+                f'<span lang="en" class="en">{html.escape(en)}</span>' if has_english else "")
         toc = "".join(f'<li style="--depth:{min(max(level-1,0),5)}"><a href="#p{p}">'
                       f'<span>{bilingual(title, english_label(title) if not title.startswith("Página ") else title.replace("Página ", "Page "))}</span><span>{p}</span></a></li>'
                       for level, title, p in bookmarks)
@@ -115,7 +163,7 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                 continue
             svg = page.get_svg_image(text_as_path=False)
             encoded = base64.b64encode(svg.encode("utf-8")).decode("ascii")
-            en_text = f'<div class="page-text en" lang="en">{html.escape(translations[number])}</div>' if preview else ""
+            en_text = render_english_page(number, translations[number], v06) if has_english else ""
             reader_pages.append(
                 f'<section class="page" id="p{number}" aria-label="Página {number}">'
                 f'<img class="pt" src="data:image/svg+xml;base64,{encoded}" width="{round(page.rect.width)}" height="{round(page.rect.height)}" '
@@ -123,7 +171,7 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                 f'<div class="page-text pt" lang="pt-BR">{html.escape(page.get_text(sort=True))}</div>{en_text}'
                 f'{profiles if v06 and number == 3 else ""}</section>')
         pages = "\n".join(reader_pages)
-        selector = '<label for="language" class="sr-only">Idioma / Language</label><select id="language"><option value="pt-BR">Português</option><option value="en">English (draft)</option></select>' if preview else ""
+        selector = (f'<label for="language" class="sr-only">Idioma / Language</label><select id="language"><option value="pt-BR">Português</option><option value="en">English{" (draft)" if preview else ""}</option></select>' if has_english else "")
         notice = '<aside class="draft">' + bilingual("Prévia de validação: tradução textual preliminar. Diagramas e revisão independente pendentes.", "Validation preview: preliminary text translation. Diagram translation and independent reviews pending.") + '</aside>' if preview else ""
         index = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -138,6 +186,11 @@ main{{max-width:1000px;margin:auto;padding:12px 12px 80px}}.page{{margin:0 auto;
 .page-text{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap;overflow-wrap:anywhere}}
 body.text-mode .page-text.pt,body.english .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:24px;overflow:visible;line-height:1.65}}
 body.text-mode .page img,body.english .pt,.en{{display:none}}body.english .en{{display:revert}}.page img{{display:block;width:100%;height:auto}}body.english .page img{{display:none}}
+body.english .en-cover{{background:linear-gradient(145deg,#08182c,#153e62);color:#f0f7ff;padding:clamp(20px,5vw,55px);white-space:normal}}
+.en-cover p{{max-width:65ch;margin:0 0 1.2rem}}.en-cover p:nth-child(2){{font-size:clamp(26px,6vw,52px);font-weight:750;line-height:1.1;color:#8fe1ff}}.en-cover p:nth-child(5),.en-cover p:nth-child(6){{background:#ffffff14;border:1px solid #81d9f064;border-radius:12px;padding:16px}}
+body.english .en-map{{background:#f6f9fd;white-space:normal}}.en-map>p:first-child{{color:#31506d;font-weight:650}}.en-map>p:nth-child(2){{font-size:1.25rem}}
+.map-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0}}
+.map-topic{{background:white;border:1px solid #c9d9ea;border-top:4px solid #276da1;border-radius:10px;padding:12px;break-inside:avoid}}.map-topic h3{{font-size:1rem;margin:0 0 8px}}.map-topic ul{{list-style:none;padding:0;margin:0;line-height:1.7}}
 .profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}
 .sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -152,20 +205,33 @@ body.text-mode .page img,body.english .pt,.en{{display:none}}body.english .en{{d
 const mode=document.getElementById("mode"), language=document.getElementById("language");
 mode.addEventListener("click",function(){{const active=document.body.classList.toggle("text-mode");this.setAttribute("aria-pressed",String(active));this.textContent=active?"Modo visual":"Modo texto";}});
 document.getElementById('jump').addEventListener('submit',function(e){{e.preventDefault();const n=document.getElementById('page').value;const p=document.getElementById('p'+n);if(p){{p.scrollIntoView();history.replaceState(null,'','#p'+n);}}}});
-if(language)language.addEventListener("change",function(){{
+function applyLanguage(value, preservePage){{
+ const current=location.hash && document.getElementById(location.hash.slice(1));
+
  const anchor=[...document.querySelectorAll('.page')].find(p=>p.getBoundingClientRect().bottom>document.querySelector('header').getBoundingClientRect().bottom && p.getBoundingClientRect().top<innerHeight);
- const english=this.value==='en';document.body.classList.toggle('english',english);document.documentElement.lang=this.value;
+ const english=value==='en';document.body.classList.toggle('english',english);document.documentElement.lang=value;
  mode.hidden=english;document.getElementById("sumario").setAttribute("aria-label",english?"Table of contents":"Sumário");
  document.querySelectorAll('.page').forEach((p,i)=>p.setAttribute('aria-label',(english?'Page ':'Página ')+(i+1)));
- if(anchor&&location.hash!=='#sumario')anchor.scrollIntoView();
-}});
+ if(preservePage&&anchor){{anchor.scrollIntoView();history.replaceState(null,'','#'+anchor.id);}}
+ else if(current)current.scrollIntoView();
+}}
+if(language){{
+ let savedLanguage=null;
+ try{{savedLanguage=localStorage.getItem('adlc-language');}}catch(_){{}}
+ if(savedLanguage==='en'){{language.value='en';applyLanguage('en',false);}}
+ language.addEventListener("change",function(){{
+ applyLanguage(this.value,true);
+ try{{localStorage.setItem('adlc-language',this.value);}}catch(_){{}}
+ }});
+}}
 </script></body></html>"""
         # Never write the release filename when exposing unapproved translations.
         filename = "preview.html" if preview else "index.html"
         (output / filename).write_text(index, encoding="utf-8")
         (output / ("preview-manifest.json" if preview else "build-manifest.json")).write_text(
             json.dumps({"source_sha256":policy["sha256"],"pages":count,
-                        "preview":preview,"english_draft_pages":len(translations)},indent=2),encoding="utf-8")
+                        "preview":preview,"english_draft_pages":len(translations) if preview else 0,
+                        "english_approved_pages":len(translations) if approved else 0},indent=2),encoding="utf-8")
         print(f"Generated {filename} with {count} pages in {output}")
 
 
@@ -174,6 +240,8 @@ if __name__ == "__main__":
     p.add_argument("--source", type=Path, default=Path("source/current.pdf"))
     p.add_argument("--manifest", type=Path, default=Path("editorial/source_manifest.json"))
     p.add_argument("--output", type=Path, default=Path("build/full-html"))
-    p.add_argument("--preview-translations", type=Path, help="Generate local preview.html only; draft, never release")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--preview-translations", type=Path, help="Generate local preview.html only; draft, never release")
+    mode.add_argument("--approved-translations", type=Path, help="Generate bilingual index.html only after all independent reviews pass")
     a = p.parse_args()
-    build(a.source, a.manifest, a.output, a.preview_translations)
+    build(a.source, a.manifest, a.output, a.preview_translations, a.approved_translations)
