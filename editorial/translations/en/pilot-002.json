@@ -12,9 +12,12 @@
     {
       "page": 5,
       "source_text_sha256": "cccd09a76836002498ae620d663c906ba0808dbdf0603b459ed1e69a4682578f",
-      "translated_text": "READING GUIDE\nEight parts, one journey\nFrom concept to a verifiable, operable agentic system.\n\nI Foundations, agents and harness\nUnderstand the roles and the boundary between model and execution.\nII Execution, identity and security\nDefine boundaries, permissions and contracts.\nIII Verification, testing and evidence\nTurn behavior into verifiable evidence.\nIV Context, state and resilience\nDesign memory, recovery and fault tolerance.\nV Platform, orchestration and scale\nCoordinate agents, queues and resources.\nVI Production, delivery and evolution\nBring automation into operations with controls.\nVII Integration, metrics and governance\nAssess impact, cost and risk.\nVIII Advanced engineering and labs\nPractice techniques and release criteria.\n\nHow to study: concept > architecture > implementation > test > evidence.\nAGENTIC SDLC PREMIUM | CRISTIAN TRUCCO\ncristianvitortrucco@gmail.com",
+      "translated_text": "READING GUIDE\nEight parts, one journey\nFrom concept to a verifiable, operable agentic system.\n\nI Foundations, agents and harness\nUnderstand the roles and the boundary between model and execution.\nII Execution, identity and security\nDefine boundaries, permissions and contracts.\nIII Verification, testing and evidence\nTurn behavior into verifiable evidence.\nIV Context, state and resilience\nDesign memory, recovery and fault tolerance.\nV Platform, orchestration and scale\nCoordinate agents, queues and resources.\nVI Production, delivery and evolution\nBring automation into operations with controls.\nVII Integration, metrics and governance\nAssess impact, cost and risk.\nVIII Advanced engineering and labs\nPractice techniques and release criteria.\n\nHow to study: concept > architecture > implementation > test > evidence.\nAGENTIC SDLC PREMIUM | CRISTIAN TRUCCO",
       "author": "chatgpt-translation",
-      "reviews": {}
+      "reviews": {},
+      "source_notes": [
+        "Author contact email omitted from English draft, consistent with later batches; public professional profiles are linked in the web reader. Author attribution retained."
+      ]
     },
     {
       "page": 6,

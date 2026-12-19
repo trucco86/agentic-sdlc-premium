@@ -1,0 +1,287 @@
+{
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "language": "en",
+  "units": [
+    {
+      "page": 201,
+      "source_text_sha256": "c56730558bc76e84020eb508a1855ff5398b6e8d0af08e0a623246ef520de48c",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nSecure telemetry\n\nMinimum observability\n\nSTEPS AND DEPENDENCIES\n1. Event\n2. Classify the data\n3. Redact PII / secrets\n4. Retention + access\n\nAPPLIED CASE\nA checkout trace exposes identifiers.\n\nDECISION RULE\nNever log tokens or card payloads.\n\nPRACTICE: Describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map converted to ordered textual labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 202,
+      "source_text_sha256": "6d9c67fd81e2a35c46a6d260266873023e11e3fff28df0ba74532d3d0fa2a9ad",
+      "translated_text": "AGENTIC SDLC | PREMIUM EDITION V0.6\n\nKnowledge integrity\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nA knowledge base may be accessible to agents and still be wrong. Documentation Drift is the discrepancy between BRDs, PRDs, specs, ADRs, contracts, runbooks, and the actual behavior of software. The Knowledge Integrity Gate checks that code and documentation changes evolve together.\n\nArchitecture: Intent → Spec → Change Impact → Code + Docs → Contract tests + lint + executable examples → Review → Release → Feedback. Java/checkout example: changing RetryPolicy requires updating the idempotency ADR, OpenAPI, the runbook, and tests that prevent duplicate authorizations. Metrics: documentation coverage for each change, drift incidents, valid executable examples, and updates to critical runbooks. The executive implication is to prevent local productivity gains from agents from creating knowledge debt and operating costs. Sources: backstage.io/docs/features/techdocs/; github.com/vale-cli/vale; diataxis.fr.\n\nCRISTIAN TRUCCO | PREMIUM",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Source URLs retained as printed; not independently checked.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 203,
+      "source_text_sha256": "a5485f35537982eb7d7765c74195e3fd9ccc1f91ebc4490163f2d2f2b25c81a4",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nKnowledge integrity\n\nVerifiable sources\n\nSTEPS AND DEPENDENCIES\n1. Versioned source\n2. Authority\n3. Cross-check\n4. Validity / TTL\n\nAPPLIED CASE\nAn agent uses outdated SDK documentation.\n\nDECISION RULE\nAn old source does not supersede the current contract.\n\nPRACTICE: Describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map converted to ordered textual labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 204,
+      "source_text_sha256": "140428b3fecc10fd685e7d976ecceb4f353b7b914024eb5bbf44b6697678e272",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nAdvanced engineering synthesis\n\nHow to turn knowledge into a release decision\n\n1. Risk\nIdentify the changed surface, dependencies, data, and permissions.\n\n2. Evidence\nAssociate each acceptance criterion with a verifiable test, log, and trace.\n\n3. Decision\nDefine the release gate, blocking conditions, and rollback plan.\n\n4. Learning\nRecord failures, update contracts, and review autonomy limits.\n\nPRACTICE EXERCISE\nChoose a checkout change: a contract change, data migration, or new payment method. Design the validation flow, list three business invariants, and identify the evidence that would block the release.\n\nExpected outcome\nA decision record with risk, acceptance criteria, evidence, owner, autonomy limit, and reversal strategy.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Four-panel decision model preserved as paired labels and text.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 205,
+      "source_text_sha256": "3dc17b3ad4c5b279bd36f64a3b51d5a07daab9699a6da92a0a41a52502b1f9ef",
+      "translated_text": "AGENTIC SDLC / TECHNICAL GUIDE\n\nLESSON 63\n\nPERFORMANCE ENGINEERING\n\nNon-functional regressions in agent-generated code\n\nFrom intent to performance budget\n\nRealistic load, tail latency, and capacity\n\nJava 25 + checkout + k6 example\n\n21 OCT 2026 | INDEPENDENT EDITION | MATERIAL UNDER EDITORIAL REVIEW",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Lesson title page; original publication date and validation status preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 206,
+      "source_text_sha256": "1566db7c2a733eb75cb9d6e99120abeb81dd62a1d7a13e4aff8f1e8a28e5bde9",
+      "translated_text": "AGENTIC SDLC / LESSON 63 | Autonomous Performance Engineering\n\n01 Concept and connection to the learning path\n\nPerformance is a verifiable property of a change, not an infrastructure detail.\n\nPrevious lessons addressed Verification Architecture (20), Business Invariants (54), Progressive Delivery (19), and Resource Arbitration (59). This lesson shifts the focus: how can we prevent a coding agent from producing a functionally correct change that degrades the customer experience under load?\n\nThe concept is Autonomous Performance Engineering: a chain that transforms non-functional requirements (NFRs) into workload models, latency budgets, reproducible tests, evidence, and independent promotion decisions.\n\nA unit test may approve the new RetryPolicy implementation. Yet in production, retries may double pressure on the PSP, saturate connections, and increase checkout p99 latency. Functional correctness does not guarantee operational behavior.\n\nKey distinction: latency is response time; throughput is the sustained processing rate; concurrency is simultaneous work; saturation is the approach to resource limits. Improving one does not imply improving the others.\n\nLesson principle: Performance is a change contract. If a change materially affects the purchase journey, performance evidence belongs in the Evidence Bundle.\n\nEssential terminology\n\nTerm | Operational definition\nPerformance Budget | Limit on latency, consumption, or capacity associated with a business scenario.\nTail Latency | Behavior at the tail of the distribution: p95, p99, and beyond.\nOpen Workload Model | Arrivals independent of system response time.\nCoordinated Omission | Underestimation of latencies when the generator slows down along with the system.\nSaturation Point | Point at which resources/queues can no longer sustain demand with acceptable quality.\nPerformance Regression Gate | Control that compares the baseline and candidate before promotion.\n\nNote: p99 is not “the average time of the slowest 1%”; it is the percentile below which approximately 99% of observations in the sample fall.\n\nEducational document · primary sources · illustrative examples | 2 / 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Terminology table preserved as labeled rows.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 207,
+      "source_text_sha256": "6f475408eb1db44e6e635e750a58c9edeab54660d560e9f76cd8abfc2d1ff754",
+      "translated_text": "AGENTIC SDLC / LESSON 63 | Autonomous Performance Engineering\n\n02 Reference architecture\n\nFrom an agentic change to behavior under load and business outcomes.\n\nProposed pipeline\nBusiness Intent + PRD/NFR\n  |\nWorkload Model + Performance Budget + Risk Tier\n  |\nAgent Task Contract -> Code / Config / Query Changes\n  |\nFunctional Gates + Business Invariants\n  |\nPerformance Baseline -> Load / Stress / Soak Tests\n  |\nLatency Histograms + Saturation + Resource Profiles\n  |\nIndependent Regression Gate -> Evidence Bundle\n  |\nMerge Queue -> Canary -> Runtime SLO + Business KPI\n  |\nKnowledge / Spec / Evaluation Feedback Loop\n\nThe Workload Model must reflect actual behavior: offer lookup, shopping cart creation, authorization, PSP response, purchase confirmation, and failure reprocessing. The mix of operations and peaks matter as much as aggregate RPS.\n\nThe Performance Budget must be defined by the domain and existing SLOs. It is not up to the agent to invent a “p95 < 200 ms” because it looks good. The agent may suggest a target, but the contract needs approval and a baseline.\n\nGates by depth\n\nStage | Verification | Decision\nPR | Controlled microbenchmark when appropriate, allocation profile, and short regression test. | Regression signal; do not treat noisy numbers as absolute truth.\nNightly / pre-release | Realistic scenarios, open-model load, stress, soak, p95/p99, and dependencies. | Compare with the baseline in an equivalent environment.\nCanary | Tail latency, errors, saturation, approval, and reconciliation. | Promote, pause, or revert according to guardrails.\n\nThe evidence source must record the commit, artifact, JVM version, configuration, workload profile, environment, sample size, and variability. Without these, comparing two charts is a fragile inference.\n\nEducational document · primary sources · illustrative examples | 3 / 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Pipeline and gate table preserved as structured text; numeric example is illustrative, not a production target.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 208,
+      "source_text_sha256": "6b918004fac980355c85dca7324434bfbba829d713b41b08a58f5165f5932c9a",
+      "translated_text": "AGENTIC SDLC | RECOMPOSED LESSON\n\nJava checkout: controlled concurrency\n\n01 Request → 02 Concurrency limit → 03 External gateway → 04 Response / telemetry\n\nTECHNICAL CRITERION\nAvoid unlimited retries: enforce an attempt budget and idempotency.\n\nORIGINAL TECHNICAL CONTENT, REORGANIZED\n\nAGENTIC SDLC / LESSON 63 | Autonomous Performance Engineering\n\n03 Practical example: Java 25 checkout\n\nLimit external concurrency without masking unknown financial outcomes.\n\nScenario: an agent changes the authorization integration to use virtual threads. With 500 simultaneous requests, the application can create many tasks, but the PSP and connection pool remain limited. The service needs admission control and explicit timeouts.\n\n// Conceptual example: imports and domain types omitted.\nfinal class PaymentAuthorizationService {\n    private final Semaphore pspSlots = new Semaphore(40, true);\n    private final HttpClient http = HttpClient.newBuilder()\n        .connectTimeout(Duration.ofMillis(250)).build();\n\n    AuthorizationResult authorize(URI psp, String json,\n        String idempotencyKey) throws Exception {\n        if (!pspSlots.tryAcquire(30, TimeUnit.MILLISECONDS)) {\n            return AuthorizationResult.overloaded();\n        }\n        try {\n            var req = HttpRequest.newBuilder(psp)\n                .timeout(Duration.ofMillis(900))\n                .header(\"Idempotency-Key\", idempotencyKey)\n                .header(\"Content-Type\", \"application/json\")",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Recomposed lesson, with the Java example continuing on PDF page 209; not executed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 209,
+      "source_text_sha256": "1aaffa888bfa4185515f958e5cf7838c0945eff44478fe36006a57fa9f5073e9",
+      "translated_text": ".POST(HttpRequest.BodyPublishers.ofString(json))\n                .build();\n            var res = http.send(req, HttpResponse.BodyHandlers.ofString());\n            return AuthorizationResult.from(res.statusCode(), res.body());\n        } finally {\n            pspSlots.release();\n        }\n    }\n}\n\nThis snippet is illustrative, not a complete payment implementation. In particular, a timeout does not mean that authorization failed: the outcome may be unknown. Before retrying, it is necessary to respect the PSP's idempotency contract and query/reconcile the state when necessary.\n\nWhy virtual threads do not solve everything\n\nVirtual threads increase the capacity to handle many blocking operations, but do not accelerate the CPU or expand PSP limits. JEP 444 explains that they favor throughput in I/O-bound workloads. For Java 25, JEP 491 removed the pinning associated with synchronized monitors in the standard implementation; older recommendations to indiscriminately replace synchronized are out of date. Other sources of blocking, including native code, still require analysis.\n\nAssociated financial invariant: the same purchase intent must not generate duplicate financial authorizations due to retries, timeouts, or overload. The performance gate never replaces this semantic test.\n\nEducational document · primary sources · illustrative examples | 4 / 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Continuation of the Java example on PDF page 208. JEP statements translated as written, not independently verified.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 210,
+      "source_text_sha256": "b927529842283072ba57e1748d2844889457809917239d63b72c2b774f986338",
+      "translated_text": "AGENTIC SDLC / LESSON 63 | Autonomous Performance Engineering\n\n04 Reproducible load testing with k6\n\nIndependent arrival models reveal degradations that simple tests can hide.\n\nTo simulate arrivals at a constant rate, use the k6 constant-arrival-rate executor. Unlike the closed model, the arrival rate does not automatically decrease when responses slow down. This reduces the risk of coordinated omission.\n\nimport http from 'k6/http';\nimport { check } from 'k6';\n\nexport const options = {\n  scenarios: {\n    checkout: {\n      executor: 'constant-arrival-rate',\n      rate: 40, timeUnit: '1s', duration: '3m',\n      preAllocatedVUs: 80, maxVUs: 150,\n    },\n  },\n  thresholds: {\n    'http_req_duration{scenario:checkout}':\n      ['p(95)<800', 'p(99)<1200'],\n    'http_req_failed{scenario:checkout}': ['rate<0.01'],\n    'dropped_iterations': ['count==0'],\n  },\n};\n\nexport default function () {\n  const id = `synthetic-${__VU}-${__ITER}-${Date.now()}`;\n  const url = `${__ENV.BASE_URL}/test/checkout/authorize`;\n  const payload = JSON.stringify({ orderId: id, amountMinor: 1990 });\n  const res = http.post(url, payload, {\n    headers: { 'Content-Type': 'application/json',\n               'Idempotency-Key': id },\n  });\n  check(res, { 'known response': r => r.status < 500 });\n}\n\nThe values of 40 RPS, 800 ms, 1,200 ms, and 1% are educational parameters, not actual checkout SLOs. The /test/checkout/authorize endpoint must point to an isolated environment with a simulated PSP and synthetic data, never a real financial flow.\n\nWhat to observe\n\nRecord the actual rate of started iterations and dropped_iterations. If the load generator cannot sustain the configured rate, the test is inconclusive. Compare p95/p99 histograms, error rate, CPU, memory, GC, connections, queues, retries, PSP limits, and bulkhead wait time.\n\nThe OpenTelemetry HTTP metrics specification recommends the http.server.request.duration histogram in seconds, with appropriate attributes. Correlate metrics with traces without capturing sensitive financial payloads.\n\nEducational document · primary sources · illustrative examples | 5 / 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative k6 script retained, including thresholds and isolated-environment constraint; descriptive check label translated; script not executed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 211,
+      "source_text_sha256": "e2c1c2f97e681187c54d0d5cedb335eb17e52af93e0eeafd28febed19b3f1c23",
+      "translated_text": "AGENTIC SDLC / LESSON 63 | Autonomous Performance Engineering\n\n05 Downstream application and executive implication\n\nThe bottleneck is not just generating code; it is proving that the change can sustain traffic.\n\nIn the engineering foundation, I would add a Performance Verification Profile to the Task Contract. The Change Impact Graph identifies critical paths; the Risk Classifier selects test depth; the Performance Runner produces evidence; an independent gate decides eligibility for merge and release.\n\nPlatform components\n\nComponent | Responsibility\nWorkload Catalog | Versioned profiles by journey: storefront, cart, authorization, confirmation, and retry.\nBaseline Registry | History by service, commit, JVM, infrastructure, and scenario.\nPerformance Gate | Statistical comparison, tolerance for variability, and risk-based policy.\nSaturation Profiler | CPU, heap, GC, connections, pools, queues, downstream dependencies, and simulated PSP.\nRelease Guardrail | Canary correlating p95/p99, errors, approval, conversion, and reconciliation.\n\nRecommended metrics\n\nCheckout p95/p99, Goodput (useful completed requests), Saturation Headroom, Queue Wait Time, Retry Amplification Factor, Performance Regression Escape Rate, and Cost per Successful Checkout. Do not confuse total RPS with approved authorizations: unproductive traffic also consumes capacity.\n\nExecutive implication\n\nA change that reduces development time but increases authorization latency may degrade conversion, approval, and experience. The business case for agents must consider production performance, not just PR lead time.\n\nRollout recommendation: start with checkout paths that have the strongest observability and deterministic tests; define budgets with product, payments, and SRE; require performance evidence for high-risk changes; correlate regressions with CVR, approval rate, and payment failures. The economic gain is delivering changes faster without buying that speed at the expense of the customer journey.\n\nBeware of false precision: latency and conversion can be correlated, but attributing causality to a change requires experimental design and control of external factors, a direct connection to Lesson 51.\n\nEducational document · primary sources · illustrative examples | 6 / 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Platform components table and metrics retained; recommendations are translated, not independently evaluated.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 212,
+      "source_text_sha256": "782f6822bb8bae445bf93265b2431c6921c856d4259e5cb590276d615bffdf9e",
+      "translated_text": "AGENTIC SDLC / LESSON 63 | Autonomous Performance Engineering\n\n06 Technical sources and concept review\n\nPrimary references described in the original as verified, for further study.\n\nOpenJDK | JEP 444: Virtual Threads\nVirtual threads increase the throughput of I/O-bound applications; they do not make individual operations faster.\nhttps://openjdk.org/jeps/444\n\nOpenJDK | JEP 491: Synchronize Virtual Threads without Pinning\nChange introduced in JDK 24, relevant to Java 25; evaluate remaining pinning.\nhttps://openjdk.org/jeps/491\n\nGrafana k6 | Open and Closed Models\nIndependent arrivals and coordinated omission.\nhttps://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/\n\nGrafana k6 | Constant Arrival Rate\nOpen-model executor and VU requirements to sustain the rate.\nhttps://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/\n\nGrafana k6 | Thresholds\nAutomated pass and fail criteria.\nhttps://grafana.com/docs/k6/latest/using-k6/thresholds/\n\nOpenTelemetry | HTTP Metrics\nStandardized request duration histograms.\nhttps://opentelemetry.io/docs/specs/semconv/http/http-metrics/\n\nGoogle SRE | Handling Overload\nControlled degradation, limits, and resource modeling.\nhttps://sre.google/sre-book/handling-overload/\n\nPractice questions\n\n1. A PR passes unit tests, but p99 doubles in the canary. Which gates and evidence should prevent promotion?\n2. Why does increasing the number of virtual threads not increase PSP capacity?\n3. The test was configured for 100 RPS but recorded dropped_iterations. Is the result valid for asserting capacity of 100 RPS?\n4. How can retries be prevented from improving apparent throughput while generating duplicate financial effects?\n5. Which business KPIs would you correlate with p95/p99 before concluding that conversion was affected?\n\nEducational document · primary sources · illustrative examples | 7 / 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Reference titles and URLs retained; verification status is attributed to the original, not independently confirmed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 213,
+      "source_text_sha256": "01c14ca3d02afd9a986b29ba30e462ade2ebd97782b0ae4e3893bc06a7f0be9e",
+      "translated_text": "AGENTIC SDLC / LESSON 63 | Autonomous Performance Engineering\n\nSummary for retention\n\nA change succeeds only when it preserves performance, integrity, and outcomes.\n\n01. Performance is part of the change contract; correct functionality does not guarantee correct behavior under load.\n02. p95/p99 capture tail latency; the average alone may conceal significant degradation.\n03. Open-model load decouples request arrivals from system slowdowns and reduces coordinated omission.\n04. Virtual threads help I/O-bound workloads; they do not increase CPU, connections, or PSP capacity.\n05. Java 25 already incorporates the JEP 491 improvement for synchronized; old pinning recommendations need review.\n06. Retries and timeouts must preserve idempotency; an unknown outcome is not equivalent to a declined payment.\n07. Performance gates require a comparable baseline, reproducible environment, and analysis of variability.\n08. The foundation must connect workload, Task Contract, evidence, merge, canary, and outcomes.\n09. The executive objective is not to increase RPS at any cost, but to protect CVR, approval, cost, and reliability.\n10. Instructions tell; mechanisms enforce. The agent may propose optimizations; the independent gate proves their effect.\n\nExecutive question: “How much performance and reliability can we preserve while increasing delivery speed?”\n\nEducational document · primary sources · illustrative examples | 8 / 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Summary and lesson numbering retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 214,
+      "source_text_sha256": "be44f22d0c83a494cfaf99cdb4e3c7d6904520dea282447555f431b32e912eac",
+      "translated_text": "LESSON 63 | VISUAL LABORATORY\n\nPerformance as a contract\n\nFrom code change to objective evidence of capacity.\n\n1. Change: The agent changes the authorization client.\n2. Load: k6 executes reproducible traffic.\n3. Gate: CI evaluates SLO, errors, and regression.\n\nMEASUREMENT MODEL\n\nTail latency\nCompare p95 and p99 before and after, by endpoint.\n\nFinancial correctness\nCheck duplicate captures, timeouts, and retries.\n\nBUDGET EXAMPLE (EDUCATIONAL)\nAuthorization p95: < 800 ms\nHTTP 5xx errors: < 0.5%\nDuplicate captures: 0\nMinimum evidence: traceId + k6 report\n\nCaution: the limits above are examples, not production SLOs.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM V0.6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as structured text; decimal separator localized from 0,5% to 0.5%; thresholds remain educational examples.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 215,
+      "source_text_sha256": "d91098834b3b3c549b008a66356a201497854c4da810fd52e75b657a9c39002d",
+      "translated_text": "LESSON 63 | GUIDED PRACTICE\n\nTest, interpret, and decide\n\nThe result must be reproducible and auditable.\n\nk6 EXAMPLE: OPEN LOAD\n\nimport http from \"k6/http\";\nimport { check } from \"k6\";\nexport const options = {\n  scenarios: { checkout: {\n    executor: \"constant-arrival-rate\",\n    rate: 30, timeUnit: \"1s\", duration: \"1m\",\n    preAllocatedVUs: 50, maxVUs: 150\n  } }\n};\nexport default function () {\n  check(http.get(__ENV.TEST_URL), { \"200\": r => r.status === 200 });\n}\n\nEVIDENCE CHECKLIST\n1. Same environment, data set, and test version.\n2. Record throughput, p95, p99, 5xx, and saturation.\n3. Correlate traceId with retries and a single capture.\n4. Block release if the budget is breached or evidence is missing.\n\nEXERCISE\nRun two versions of the endpoint with the same arrival rate. Compare p95, errors, and idempotency. Record the acceptance criterion and justify PASS or BLOCK.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM V0.6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Guided practice with illustrative k6 code; script not executed.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 216,
+      "source_text_sha256": "f942218cbbcf48415a7fdebeb23ac731cf3e7ed830e68ac115108f7c244c9b61",
+      "translated_text": "AGENTIC SDLC | PREMIUM EDITION V0.6\n\nLesson 64: Test environment fidelity and Service Virtualization\n\nAgentic SDLC | Java 25, checkout, PSP integrations, and downstream\n\nLearning outcome\n\nDistinguish fast tests from representative tests, design simulators with verifiable states and contracts, and create a fidelity gate to prevent agents from obtaining a false PASS in unrealistic environments.\n\n1. Concept\n\nA coding agent may deliver a change that passes CI because the PSP mock always returns 200, yet fails in production when faced with delayed responses, declines, additional authentication, timeouts, and asynchronous states. The problem is not a lack of tests; it is a lack of fidelity between simulated behavior and observed contracts.\n\nTest Environment Fidelity is the degree to which the test environment represents relevant production properties. Service Virtualization replaces external dependencies with controlled services that preserve contracts, sequences of states, failures, and business semantics. The goal is not to copy production in its entirety; it is to simulate the properties that determine whether a change is safe.\n\n2. Reference architecture\n\nTask Contract + Risk Tier → Dependency Inventory → Contract Registry → Scenario Catalog → Test Environment Builder → Agent Change → Deterministic Tests → Provider Contract Verification → Fidelity Gate → Evidence Bundle → Merge Queue → Canary\n\nThe scenario catalog is versioned and has an owner. An agent may propose new scenarios, but must not delete regression scenarios or change approval criteria to make its PR pass.\n\n3. Terminology\n\nTest Double: a substitute for a dependency. Stub: returns predefined responses. Mock: also allows interactions to be verified. Service Virtualization: a substitute service with representative behavior. Stateful Scenario: a simulated state machine. Contract Fidelity: compatibility of interface and meaning.\n\nEnvironment Drift: divergence between the test environment and the actual dependency. False Green: CI passes without covering relevant behavior. Golden Scenario: a versioned regression case validated by an owner.\n\n4. Java/checkout example\n\nProposed change: an agent changes the card authorization retry in the Java 25 checkout. The PSP receives the authorization and returns a timeout before the response. On the second attempt, the same idempotencyKey must retrieve the previous outcome without creating another authorization.\n\nSupplement page 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Supplement page 1; stateful example continues on PDF page 217.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 217,
+      "source_text_sha256": "9a9707921fbee79c3a344fa6e5ae87d54be43a66965477f7b9f314f23b888c74",
+      "translated_text": "AGENTIC SDLC | PREMIUM EDITION V0.6\n\nConceptual JUnit 5 test example with WireMock:\n\n@Test\nvoid timeoutAfterAuthorizationDoesNotDuplicate() {\n    pspScenario.respondWithTimeoutAfterProcessing(\"pay-42\");\n    var result = checkout.authorize(\"order-42\", \"key-42\");\n    assertEquals(APPROVED, result.status());\n    assertEquals(1, pspScenario.countDistinctAuthorizations(\"key-42\"));\n}\n\nThe example is test pseudocode: pspScenario is a domain fixture to be implemented. The crucial requirement is that the simulation distinguishes “processed and did not respond” from “did not process.” Testing only HTTP 500 followed by HTTP 200 does not cover this ambiguity.\n\n5. Downstream verification profiles\n\nLOW: unit tests and simple stubs. MEDIUM: integration with a real database via Testcontainers, stateful WireMock, and contract tests. HIGH/payment: ambiguous timeout scenarios, retry, deduplication, out-of-order events, authentication, replay, and reconciliation. CRITICAL: in addition to the HIGH profile, validation with the actual PSP's sandbox and human approval for fidelity exceptions.\n\nTestcontainers allows real, ephemeral dependencies to be started in the test environment; readiness requires appropriate wait strategies. The documentation warns that reusable containers are experimental and not suitable for CI. WireMock offers stateful scenarios; Pact verifies contracts against real providers. Each tool addresses a distinct part of the problem.\n\n6. Evidence Contract\n\nEach PR must attach: contract version; scenario catalog version; dependency image and digest; fixtures and synthetic data; executed scenarios; known fidelity gaps; Pact verification; and an indication of what only the external sandbox or canary can validate.\n\nMetrics: Scenario Coverage by Risk, False-Green Escape Rate, Provider Contract Verification Pass Rate, Environment Drift Age, Flaky Test Rate, External Sandbox Dependency Rate, and CI Cost per Successful Change.\n\n7. Executive implication\n\nA foundation that accelerates agents but relies on unstable external sandboxes and naive mocks shifts the bottleneck to validation and production. Investing in reproducible environments reduces waiting time, rework, and financial risk. Gains should be measured by successful changes and avoided incidents, not the number of generated tests.\n\n8. Primary sources described in the original as verified\n\nWireMock | Stateful Behaviour: https://wiremock.org/docs/stateful-behaviour/\n\nTestcontainers Java | Startup and Wait Strategies:\nhttps://java.testcontainers.org/features/startup_and_waits/\n\nTestcontainers Java | Reusable Containers (Experimental): https://java.testcontainers.org/features/reuse/\n\nPact | Provider Verification: https://docs.pact.io/provider\n\nSupplement page 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative JUnit pseudocode not executed. Source URLs retained; original verification claim attributed to the source, not independently confirmed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 218,
+      "source_text_sha256": "d484f36a31b32a95cfeb83d3eb0bd88bc5f28e2aa55ebc32dcdf6300936ad722",
+      "translated_text": "Laboratory | Environment fidelity\n\nService virtualization, contracts, and payment invariants\n\nPRESERVED REFERENCE\nPact - Verifying Pacts: https://docs.pact.io/getting_started/verifying_pacts\n\nORIGINAL SUMMARY FOR RETENTION\n1. A green test is not proof of real behavior.\n2. A simple mock does not replace a stateful scenario.\n3. Contracts verify compatibility; invariants verify semantics.\n4. Payment must cover timeout after processing and idempotency.\n5. The agent proposes tests; an independent gate evaluates their sufficiency.\n6. Reproducible environments support safe autonomy.\n\nFIDELITY GATE CHECKLIST\n[ ] The simulator distinguishes processed-without-response from not-processed.\n[ ] Retry uses the same idempotency key.\n[ ] The contract verifies payloads and error codes.\n[ ] Invariants verify business effects and asynchronous states.\n[ ] PSP failure is recorded with a correlatable trace.\n\nTEST CASE\nGiven a timeout after authorization, when checkout repeats the query, then no second authorization must be created.\n\nEXPLAINED ANSWER\nA mock that returns only HTTP 200 does not exercise the ambiguity. The gate requires persistent simulator state and verification of the effect.\n\nAgentic SDLC Premium V0.6 | Additional educational example",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Checklist and preserved Pact reference retained; link not independently verified.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 219,
+      "source_text_sha256": "35da420da81c58d4a09b3b74b4fd5ec0267e1ab2ffae4c4e9b11f5b33ce2fb48",
+      "translated_text": "LESSON 64 | SERVICE VIRTUALIZATION\n\nTest without depending on the partner\n\nSimulate real payment provider failures in an isolated environment.\n\nSystem under test: Checkout sends authorization and receives the result.\nHTTP adapter: Contract, timeout, retry, and correlation.\nVirtual server: Controlled responses and call logs.\n\nCONTROLLED SCENARIOS\n\n01 Response 200\nAuthorization approved, unique identifier.\n\n02 Response 429\nRate limit; respect the retry policy.\n\n03 Timeout\nUncertain outcome; query before repeating capture.\n\n04 Duplicate webhook\nSame event received twice; activate only once.\n\nWHAT VIRTUALIZATION DOES NOT PROVE\n\nIt validates our system's behavior against simulated contracts. It does not replace integration tests with the actual provider or guarantee that the simulation represents every production failure.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM V0.6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Diagram and controlled scenarios converted to structured labels; examples not executed.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 220,
+      "source_text_sha256": "456e47d284b840b380ef7e0f142c78e715b08117dd23dab434704e1b484bf15c",
+      "translated_text": "LESSON 64 | LABORATORY\n\nFrom contract to evidence\n\nA reproducible QA procedure for payment and activation.\n\nILLUSTRATIVE TEST EXAMPLE (JAVA / JUNIT)\n\n@Test\nvoid duplicateWebhookDoesNotActivateTwice() {\n    var event = approvedPayment(\"pay-123\");\n    webhook.handle(event);\n    webhook.handle(event);\n    verify(subscription, times(1)).activate(\"pay-123\");\n}\n\nEXECUTION PROCEDURE\n\n01 Prepare\nStart the HTTP mock, test database, and correlation identifier.\n\n02 Execute\nInject a timeout and duplication of the same webhook.\n\n03 Observe\nRecord requests, traces, events, and subscription state.\n\n04 Validate\nRequire a single capture and a single activation, without side effects.\n\nEXERCISE\n\nAdd a 429 case with limited retry and a timeout with unknown outcome. What evidence allows the change to be released safely?\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM V0.6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative Java/JUnit code not executed.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 221,
+      "source_text_sha256": "aa266fa26e1ac8246d74de3318d1647f6db958752027375a324c9241456c161e",
+      "translated_text": "LESSON 65 / PART VIII · ADVANCED ENGINEERING\n\nModel Checking and Formal Verification of Financial Workflows\n\nHow to prove critical checkout properties before allowing agents to change payment flows.\n\nThe question for this session\n\nA coding agent modifies the authorization flow and adds a retry after a timeout. The unit tests pass. But is there a sequence of events in which the customer is charged twice, or the order becomes approved without confirmation from the PSP?\n\nLearning objective: distinguish example-based testing from systematic state exploration; model safety and liveness; connect counterexamples to regression tests, agent contracts, and independent gates.\n\nWhy this lesson does not repeat the previous ones\n\nEarlier lessons addressed business invariants, metamorphic tests, service virtualization, retry, and resilience. Here we move on to explicit models of states and transitions, capable of exploring interleavings that a conventional test suite may not reach.\n\nExpected outcome\n- Describe the authorization flow as a finite state machine.\n- Define at least two safety properties and one progress condition.\n- Interpret a counterexample and transform it into an executable test.\n- Know when model checking is worth the engineering cost.\n\nAGENTIC SDLC | PROGRESSIVE LEARNING PATH | LESSON 65 | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Lesson 65 opening page, with original learning objectives.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 222,
+      "source_text_sha256": "6c039f0425d130cb1a832e15e2b53ca72aef395b9e417ccbdc305c7cda6968e1",
+      "translated_text": "1. Concept: from tests to properties\n\nModel checking systematically explores states and transitions of a finite model to look for property violations. Instead of asking only “did this test pass?”, we ask “is there any permitted sequence of events that violates a rule?”\n\nThe method is especially useful in concurrent and distributed systems, where event order matters: timeout after commit, lost response, retry, delayed webhook, failover, queue reprocessing, and two simultaneous requests.\n\nIndependent verification architecture\n\n1. Business intent: Do not duplicate authorization; preserve status and amount.\n2. State model: NEW -> SENT -> UNKNOWN / APPROVED / DECLINED.\n3. Properties: Safety, liveness, and explicit PSP assumptions.\n4. State explorer: TLC/TLA+ or another verifier; generate a counterexample.\n5. Regression mapping: Counterexample -> test scenario + PSP fixture.\n6. Independent gate: Evidence Bundle -> risk review -> merge queue.\n\nTrust boundary\n\nThe agent may propose the model and suggest properties, but the catalog of invariants, assumptions about the provider, and verifier result require independent validation. Otherwise, an incomplete model may “prove” nonexistent safety.\n\nLimit: model checking proves properties of the model under its assumptions; it does not automatically prove that the Java code, database, and actual PSP implement that model.\n\nAGENTIC SDLC | PROGRESSIVE LEARNING PATH | LESSON 65 | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Architecture diagram converted to ordered labels; verifier claims remain conditional on the model assumptions.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 223,
+      "source_text_sha256": "44acef4981edbf49232a69aa486fc29cea6b6f852a19d7b0e3755de86b79fd4d",
+      "translated_text": "2. Essential terminology\n\n- State: observable configuration of the system at a logical instant.\n- Transition: an event that transforms one state into another.\n- Safety property: something bad never happens; for example, more than one logical charge.\n- Liveness property: something good eventually happens, under explicit progress conditions.\n- Invariant: a predicate true in all reachable states of the model.\n- Interleaving: a possible execution order among concurrent operations.\n- Counterexample: a sequence of transitions that violates a property.\n- State-space explosion: combinatorial growth in the number of states.\n- Refinement: the relationship between an abstract specification and a more concrete implementation/model.\n\n3. Checkout model: ambiguous timeout\n\nConsider a purchase with a stable idempotency key. The PSP may process the authorization, but the HTTP response may be lost. Checkout must not interpret the absence of a response as a decline or trigger a new authorization with a different key.\n\nStates and transitions\n\nCurrent state | Event | Next state | Effect / risk\nNEW | Send authorization | SENT | PSP receives key\nSENT | PSP processes; response is lost | UNKNOWN | A charge may exist\nUNKNOWN | Query PSP | APPROVED / UNKNOWN | No new financial effect\nUNKNOWN | Retry with the same key | SENT | Depends on the PSP guarantee\nAPPROVED | Replay the same command | APPROVED | Return persisted outcome\n\nProperties: P1: for the same payment intent, at most 1 effective financial authorization. P2: APPROVED status requires verifiable confirmation. P3: given eventual availability of the PSP and fair reconciliation execution, an UNKNOWN intent can reach a terminal state.\n\nAGENTIC SDLC | PROGRESSIVE LEARNING PATH | LESSON 65 | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "State transition table encoded as structured rows; property statements translated without modification of the underlying model.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 224,
+      "source_text_sha256": "67e50b80d8ec329ebbda9c4f46fa1027fb0557ee5294392e1778fd90c768d997",
+      "translated_text": "4. A counterexample that changes the design\n\nIn the naive model, every retry calls a new authorization without deduplication at the PSP. The state explorer finds a short trajectory:\n\nNEW --send--> SENT --PSP_commit+lost_response--> UNKNOWN\nUNKNOWN --retry--> SENT --PSP_commit+lost_response--> UNKNOWN\n\nResult: 2 effective authorizations for 1 payment intent.\n\nThe defect is not in retry syntax, but in the false assumption that a timeout means “the PSP did not process it.” The corrected model requires the same idempotency key and effective provider deduplication; when confirmation is uncertain, querying status and reconciling are preferable to a new blind operation.\n\nIn an educational finite exploration reported for this lesson, the model without deduplication reached 2 charges after four transitions. In the model with deduplication, there was no violation among 10 reachable states. This execution is a Python state simulation, not validation by TLC.\n\nTLA+ specification | educational excerpt\n\n---- MODULE PaymentAuthorization ----\nEXTENDS Naturals\nVARIABLES sent, committed, status\nvars == <<sent, committed, status>>\nInit == /\\ sent = 0 /\\ committed = 0 /\\ status = \"NEW\"\nSend == /\\ status \\in {\"NEW\", \"UNKNOWN\"}\n        /\\ sent' = sent + 1 /\\ status' = \"SENT\"\n        /\\ UNCHANGED committed\nCommitAndLoseResponse == /\\ status = \"SENT\"\n                         /\\ committed' = IF committed = 0 THEN 1\n                                         ELSE committed\n                         /\\ status' = \"UNKNOWN\"\n                         /\\ UNCHANGED sent\nReconcile == /\\ status = \"UNKNOWN\" /\\ committed = 1\n             /\\ status' = \"APPROVED\"\n             /\\ UNCHANGED <<sent, committed>>\nNext == Send \\/ CommitAndLoseResponse \\/ Reconcile\nSpec == Init /\\ [][Next]_vars\nNoDoubleCharge == committed <= 1\nApprovedHasCharge == status = \"APPROVED\" => committed = 1\n=================================================\n\nThis fragment was not executed in TLC in this session, as stated in the original lesson. It makes a strong assumption explicit: the PSP deduplicates operations for the same intent. To detect the problem, replace the commit effect with committed' = committed + 1 and ask the verifier for a counterexample to NoDoubleCharge.\n\nRigor note: the absence of a counterexample in a small model does not guarantee correctness of the real integration. Key scope, TTL, concurrency, payload differences, retries across regions, and PSP contract semantics need review.\n\nAGENTIC SDLC | PROGRESSIVE LEARNING PATH | LESSON 65 | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "TLA+ example and reported Python state exploration retained; neither was executed in this translation round. Original expressly states that TLC was not run.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 225,
+      "source_text_sha256": "cc2cc83b2a7efceae8c59488d3c1190bc72266f76c9e81b8d4165d7d9f9c20f3",
+      "translated_text": "5. Java example: authorization and reconciliation\n\nThe Java contract below illustrates the central decision. It is not a complete production implementation: it assumes that getOrCreate is atomic in the database, with a unique index and fingerprint validation, and that the PSP accepts a stable idempotency key.\n\nrecord PaymentCommand(String orderId, String key,\n                      long amountMinor, String currency) {}\nenum State { NEW, UNKNOWN, APPROVED, DECLINED }\nrecord Attempt(String id, String key, State state) {}\nrecord PspReply(State state, String providerReference) {}\n\ninterface AttemptStore {\n  Attempt getOrCreate(PaymentCommand cmd); // atomic UNIQUE constraint\n  void markUnknown(String attemptId);\n  void markApproved(String attemptId, String providerRef);\n}\n\ninterface PspGateway {\n  PspReply authorize(PaymentCommand cmd, String idempotencyKey)\n      throws java.net.SocketTimeoutException;\n  PspReply lookup(String idempotencyKey);\n}\n\nfinal class CheckoutAuthorizationService {\n  private final AttemptStore store;\n  private final PspGateway psp;\n  CheckoutAuthorizationService(AttemptStore store, PspGateway psp) {\n    this.store = store; this.psp = psp;\n  }\n\n  State authorize(PaymentCommand cmd) {\n    Attempt a = store.getOrCreate(cmd);\n    if (a.state() == State.APPROVED) return State.APPROVED;\n    if (a.state() == State.UNKNOWN) return reconcile(a);\n    try {\n      PspReply reply = psp.authorize(cmd, a.key());\n      if (reply.state() == State.APPROVED) {\n        store.markApproved(a.id(), reply.providerReference());\n        return State.APPROVED;\n      }\n      return reply.state();\n    } catch (java.net.SocketTimeoutException timeout) {\n      store.markUnknown(a.id());\n      return State.UNKNOWN; // never interpret as DECLINED\n    }\n  }\n\n  State reconcile(Attempt a) {\n    PspReply reply = psp.lookup(a.key());\n    if (reply.state() == State.APPROVED) {\n      store.markApproved(a.id(), reply.providerReference());\n    }\n    return reply.state();\n  }\n}\n\nThe retry policy after UNKNOWN, persistence of DECLINED, and concurrency among workers must be defined by the domain contract. A local unique index prevents duplication of the intent; it does not replace deduplication guaranteed by the PSP.\n\nAGENTIC SDLC | PROGRESSIVE LEARNING PATH | LESSON 65 | 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative Java code preserved; not compiled or executed. Original production limitations retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    }
+  ]
+}
