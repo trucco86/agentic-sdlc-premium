@@ -5,6 +5,7 @@ import base64
 import hashlib
 import html
 import json
+import re
 from pathlib import Path
 
 import fitz
@@ -56,6 +57,60 @@ EN_LABELS = {
 def english_label(title):
     return EN_LABELS.get(title, title.replace("Aula ", "Lesson ").replace(
         "Laboratório visual aplicado", "Applied visual lab"))
+
+
+# Source-bound consolidation of the native PDF bookmarks and printed index.
+# The original 35 chapter labels and 20 instructional lines are distinct.
+V06_PRINTED_LINES = tuple(range(2, 16)) + tuple(range(22, 39)) + tuple(range(49, 53))
+V06_PRINTED_DESTINATIONS = (
+    10, 11, 12, 13, 14, 18, 20, 21, 22, 24, 28, 29, 30, 31,
+    44, 45, 46, 47, 48, 49, 54, 55, 56, 58, 59, 61, 62, 63,
+    64, 65, 67, 78, 79, 81, 82,
+)
+
+
+def reader_structure(doc, v06, english_page8=None):
+    raw = doc.get_toc()
+    if not v06:
+        entries = [(level, title, english_label(title), page)
+                   for level, title, page in raw if 1 <= page <= len(doc)]
+        return entries or [(1, f"Página {p}", f"Page {p}", p)
+                           for p in range(1, len(doc)+1)], [], []
+    source_lines = doc[7].get_text().strip().splitlines()
+    if len(doc) != 323 or len(raw) != 54 or len(source_lines) != 58 or source_lines[1] != "Sumário":
+        raise ValueError("Unexpected V0.6 index structure")
+    en_lines = None
+    if english_page8 is not None:
+        translated = [line.strip() for line in english_page8.splitlines() if line.strip()]
+        # EN header / footer are in reading order; PT extraction places them last / first.
+        if (len(translated) != 58 or translated[1] != "Table of contents"
+                or not translated[-1].startswith("Page ")):
+            raise ValueError("Unexpected translated page 8 index structure")
+        en_lines = translated
+        for i in range(2, 57):
+            if source_lines[i].split()[0] != en_lines[i].split()[0]:
+                raise ValueError(f"Page 8 translation alignment differs at line {i}")
+
+    entries = [(level, title, english_label(title), V06_FIXES.get(title, page))
+               for level, title, page in raw if title != "Índice navegável"]
+    for i, page in zip(V06_PRINTED_LINES, V06_PRINTED_DESTINATIONS, strict=True):
+        pt = re.sub(r"^\d{2} ", "", source_lines[i])
+        en = re.sub(r"^\d{2} ", "", en_lines[i]) if en_lines else ""
+        entries.append((2, pt, en, page))
+    unique, seen = [], set()
+    for item in sorted(entries, key=lambda row: row[3]):
+        _, title, _, page = item
+        key = (" ".join(title.casefold().split()), page)
+        if key not in seen:
+            if not 1 <= page <= len(doc):
+                raise ValueError(f"Invalid index destination: {title}")
+            seen.add(key)
+            unique.append(item)
+    notes_indices = [i for i in range(2, 57) if i not in V06_PRINTED_LINES]
+    if len(unique) != 88 or len(notes_indices) != 20:
+        raise ValueError("Unexpected V0.6 consolidated index coverage")
+    return unique, [source_lines[i] for i in notes_indices], (
+        [en_lines[i] for i in notes_indices] if en_lines else [])
 
 
 def load_translation_records(directory, source_hash, doc):
@@ -144,27 +199,32 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                         else load_approved(approved_translations, policy["sha256"], doc) if approved
                         else {})
         v06 = policy["sha256"] == V06_SHA
-        bookmarks = [(level, title, V06_FIXES.get(title, p) if v06 else p)
-                     for level, title, p in doc.get_toc()
-                     if 1 <= p <= count and not (v06 and title == "Índice navegável")]
-        bookmarks.sort(key=lambda item: item[2])
-        if not bookmarks:
-            bookmarks = [(1, f"Página {n}", n) for n in range(1, count+1)]
+        bookmarks, pt_notes, en_notes = reader_structure(
+            doc, v06, translations.get(8) if has_english else None)
         def bilingual(pt, en):
             if english_only:
                 return f'<span lang="en" class="en">{html.escape(en)}</span>'
             return f'<span lang="pt-BR" class="pt">{html.escape(pt)}</span>' + (
                 f'<span lang="en" class="en">{html.escape(en)}</span>' if has_english else "")
-        toc = "".join(f'<li style="--depth:{min(max(level-1,0),5)}"><a href="#p{p}">'
-                      f'<span>{bilingual(title, english_label(title) if not title.startswith("Página ") else title.replace("Página ", "Page "))}</span><span>{p}</span></a></li>'
-                      for level, title, p in bookmarks)
+        toc = "".join(f'<li style="--depth:{min(max(level-1,0),5)}"><a href="#p{p}" data-page="{p}">'
+                      f'<span>{bilingual(title, en_title)}</span><span>{p}</span></a></li>'
+                      for level, title, en_title, p in bookmarks)
         profiles = '<div class="profiles"><strong>Cristian Trucco</strong> <a href="https://linkedin.com/in/cristiantrucco">LinkedIn</a> <a href="https://medium.com/@cristianvitortrucco">Medium</a></div>'
         reader_pages = []
         page_label = "Page" if english_only else "Página"
         for number, page in enumerate(doc, 1):
-            # Replace outdated printed index on screen with one canonical web nav.
+            # Page 4 becomes the canonical index itself; page 8 keeps instructional notes only.
+            # Keep both page IDs, and preserve the canonical source and translation units.
             if v06 and number == 4:
-                reader_pages.append(f'<section class="page" data-replaced-index="true" id="p4" aria-label="{page_label} 4"><a href="#sumario">{bilingual("Página 4: consultar o sumário navegável", "Page 4: see the interactive table of contents")}</a></section>')
+                continue
+            if v06 and number == 8:
+                pt_excerpt = (f'<div lang="pt-BR" class="pt source-excerpt">{html.escape(chr(10).join(pt_notes))}</div>'
+                              if not english_only else "")
+                en_excerpt = (f'<div lang="en" class="en source-excerpt">{html.escape(chr(10).join(en_notes))}</div>'
+                              if has_english else "")
+                reader_pages.append(f'<section class="page" id="p8" tabindex="-1" aria-label="{page_label} 8">'
+                    f'<div class="editorial-excerpt"><h2>{bilingual("Notas técnicas da página 8", "Technical notes from page 8")}</h2>'
+                    f'{pt_excerpt}{en_excerpt}</div></section>')
                 continue
             pt_text = ""
             if not english_only:
@@ -176,7 +236,7 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                     f'<div class="page-text pt" lang="pt-BR">{html.escape(page.get_text(sort=True))}</div>')
             en_text = render_english_page(number, translations[number], v06) if has_english else ""
             reader_pages.append(
-                f'<section class="page" id="p{number}" aria-label="{page_label} {number}">'
+                f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
                 f'{pt_text}{en_text}{profiles if v06 and number == 3 else ""}</section>')
         pages = "\n".join(reader_pages)
         can_switch = has_english and not english_only
@@ -193,16 +253,22 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
         doc_lang = "en" if english_only else "pt-BR"
         body_attrs = ' class="english-only"' if english_only else ""
         toc_label = "Table of contents" if english_only else "Sumário"
+        index_markup = f'<nav id="sumario" tabindex="-1" aria-label="{toc_label}"><h2>{bilingual("Sumário", "Table of contents")}</h2><ol>{toc}</ol></nav>'
+        if v06:
+            index_markup = f'<section class="page" id="p4" tabindex="-1" aria-label="{page_label} 4">{index_markup}</section>'
         notice = '<aside class="draft">' + bilingual("Prévia de validação: tradução textual preliminar. Diagramas e revisão independente pendentes.", "Validation preview: preliminary text translation. Diagram translation and independent reviews pending.") + '</aside>' if preview else ""
         index = f"""<!doctype html><html lang="{doc_lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Agentic SDLC Premium | {'English preview' if english_only else 'Prévia bilíngue' if preview else 'Apostila completa'}</title>
 <style>
-*{{box-sizing:border-box}}html{{scroll-padding-top:110px}}
+*{{box-sizing:border-box}}html{{scroll-padding-top:var(--header-offset, 110px)}}
 body{{margin:0;background:#e5e7eb;color:#182233;font:16px system-ui}}
 header{{position:sticky;top:0;z-index:2;background:#101827;color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}}
 header h1{{font-size:16px;margin:0}}form{{display:flex;align-items:center;gap:8px}}input{{width:70px}}button,input,select{{font:inherit;padding:6px}}
-header a{{color:white}}#sumario{{background:white;padding:16px;margin-bottom:12px}}#sumario ol{{list-style:none;padding:0}}#sumario li{{padding-left:calc(var(--depth,0)*12px)}}#sumario a{{display:flex;justify-content:space-between;gap:12px;padding:8px;color:#17467a;border-bottom:1px solid #ddd}}
+header a{{color:white}}#sumario{{background:white;padding:16px;margin-bottom:12px}}#sumario ol{{list-style:none;padding:0}}#sumario li{{padding-left:calc(var(--depth,0)*12px)}}#sumario a{{display:flex;justify-content:space-between;gap:12px;padding:10px;color:#17467a;border-bottom:1px solid #ddd;text-decoration:underline;text-underline-offset:3px;min-height:44px}}
+#sumario a:focus-visible,button:focus-visible,a:focus-visible{{outline:3px solid #f59e0b;outline-offset:2px}}
+.editorial-excerpt{{padding:24px;line-height:1.6}}.source-excerpt{{white-space:pre-wrap;overflow-wrap:anywhere}}
+#language-en:checked ~ main .source-excerpt.en,body.english-only .source-excerpt.en{{display:block}}
 main{{max-width:1000px;margin:auto;padding:12px 12px 80px}}.page{{margin:0 auto;background:white;position:relative}}
 .page-text{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap;overflow-wrap:anywhere}}
 body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:24px;overflow:visible;line-height:1.65}}
@@ -222,17 +288,35 @@ body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.engl
 .profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}
 .sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}.language-choice{{position:fixed;top:0;left:0;opacity:0}}
-@media(max-width:600px){{html{{scroll-padding-top:160px}}header h1{{flex-basis:100%}}header{{padding:8px 12px}}main{{padding:4px 4px 80px}}.page{{margin-bottom:0}}#sumario li{{padding-left:calc(var(--depth,0)*6px)}}}}
-@media print{{body.text-mode .page img{{display:block}}header,footer,.page-text,#sumario,#back-to-toc{{display:none}}#language-en:checked ~ main .page img{{display:none}}#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}main{{padding:0;max-width:none}}.page{{break-after:page;box-shadow:none;margin:0}}}}
+@media(max-width:600px){{html{{scroll-padding-top:var(--header-offset, 160px)}}header h1{{flex-basis:100%}}header{{padding:8px 12px}}main{{padding:4px 4px 80px}}.page{{margin-bottom:0}}#sumario li{{padding-left:calc(var(--depth,0)*6px)}}}}
+@media print{{body.text-mode .page img{{display:block}}header,footer,.page-text,#back-to-toc{{display:none}}#language-en:checked ~ main .page img{{display:none}}#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}main{{padding:0;max-width:none}}.page{{break-after:page;box-shadow:none;margin:0}}}}
 </style></head>
 <body{body_attrs}>{language_inputs}<header><h1>Agentic SDLC Premium · V0.6 · {count} {bilingual('páginas','pages')}</h1>
 {selector}{mode_button}<form id="jump"><label for="page">{bilingual('Ir à página','Go to page')}</label><input id="page" type="number" min="1" max="{count}" value="1" required><button>{bilingual('Ir','Go')}</button></form></header>
-<main>{notice}<nav id="sumario" aria-label="{toc_label}"><h2>{bilingual('Sumário','Table of contents')}</h2><ol>{toc}</ol></nav>{pages}</main>
+<main>{notice}{index_markup}{pages}</main>
 <a id="back-to-toc" href="#sumario">↑ {bilingual('Sumário','Contents')}</a>
 <script>
 const mode=document.getElementById("mode");
 if(mode)mode.addEventListener("click",function(){{const active=document.body.classList.toggle("text-mode");this.setAttribute("aria-pressed",String(active));this.textContent=active?"Modo visual":"Modo texto";}});
-document.getElementById('jump').addEventListener('submit',function(e){{e.preventDefault();const n=document.getElementById('page').value;const p=document.getElementById('p'+n);if(p){{p.scrollIntoView();history.replaceState(null,'','#p'+n);}}}});
+const header=document.querySelector("header");
+function updateOffset(){{document.documentElement.style.setProperty("--header-offset",(header.offsetHeight+12)+"px");}}
+updateOffset();
+if("ResizeObserver" in window)new ResizeObserver(updateOffset).observe(header);
+else window.addEventListener("resize",updateOffset);
+function navigateTo(target){{
+ const node=document.getElementById(target);
+ if(!node)return;
+ node.scrollIntoView({{block:"start"}});
+ try{{history.pushState(null,"","#"+target);}}catch(_){{location.hash=target;}}
+ node.focus({{preventScroll:true}});
+}}
+document.getElementById("sumario").addEventListener("click",event=>{{
+ const link=event.target.closest("a[href^='#p']");
+ if(!link)return;
+ event.preventDefault();navigateTo(link.hash.slice(1));
+}});
+document.getElementById("back-to-toc").addEventListener("click",event=>{{event.preventDefault();navigateTo("sumario");}});
+document.getElementById('jump').addEventListener('submit',event=>{{event.preventDefault();navigateTo("p"+document.getElementById("page").value);}});
 const choices=[...document.querySelectorAll('input[name="language"]')];
 function visiblePage(){{
  return [...document.querySelectorAll('.page')].find(p=>p.getBoundingClientRect().bottom>document.querySelector('header').getBoundingClientRect().bottom && p.getBoundingClientRect().top<innerHeight);
@@ -241,7 +325,7 @@ let pendingAnchor=null;
 function applyLanguage(value, anchor){{
  document.documentElement.lang=value;
  document.getElementById("sumario").setAttribute("aria-label",value==='en'?"Table of contents":"Sumário");
- document.querySelectorAll('.page').forEach((p,i)=>p.setAttribute('aria-label',(value==='en'?'Page ':'Página ')+(i+1)));
+ document.querySelectorAll('.page').forEach(p=>p.setAttribute('aria-label',(value==='en'?'Page ':'Página ')+p.id.slice(1)));
  if(anchor){{anchor.scrollIntoView();try{{history.replaceState(null,'','#'+anchor.id);}}catch(_){{}}}}
 }}
 if(choices.length){{
@@ -269,7 +353,8 @@ if(choices.length){{
         (output / filename).write_text(index, encoding="utf-8")
         (output / ("preview-manifest.json" if preview else "build-manifest.json")).write_text(
             json.dumps({"source_sha256":policy["sha256"],"pages":count,
-                        "preview":preview,"english_only":english_only,"english_draft_pages":len(translations) if preview else 0,
+                        "preview":preview,"english_only":english_only,"toc_links":len(bookmarks),
+                        "single_index":True,"replaced_source_index_pages":[4,8] if v06 else [],"english_draft_pages":len(translations) if preview else 0,
                         "english_approved_pages":len(translations) if approved else 0},indent=2),encoding="utf-8")
         print(f"Generated {filename} with {count} pages in {output}")
 
@@ -285,3 +370,4 @@ if __name__ == "__main__":
     p.add_argument("--english-only", action="store_true", help="Standalone English draft; no language controls or Portuguese artwork")
     a = p.parse_args()
     build(a.source, a.manifest, a.output, a.preview_translations, a.approved_translations, english_only=a.english_only)
+
