@@ -1,0 +1,297 @@
+{
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "language": "en",
+  "units": [
+    {
+      "page": 176,
+      "source_text_sha256": "e2b01ab3389834bb7484bf137dd6c2c08cf924de4e7d68c2e6dee1b9f37c863f",
+      "translated_text": "LABORATORY | TRUST BOUNDARIES\n\nFrom malicious instruction to denial\n\nApplied checkout exercise with annotated answer\n\n1. Input\nA retrieved document contains instructions to copy credentials.\n\n2. Classification\nThe content is external data, not an instruction from the authorized user.\n\n3. Isolation\nThe agent ignores embedded instructions and uses only relevant facts.\n\n4. Authorization\nThe gateway verifies scope, identity, policy and approval.\n\n5. Evidence\nThe trace records the denial, its reason and the absence of privileged action.\n\nREINFORCEMENT ACTIVITY\n\nApply the five steps to checkout: identify a failure, required evidence and the criterion for blocking the change.\n\nANNOTATED ANSWER\n\nFailure: prompt injection requests access to a secret or a payment change.\nEvidence: denied authorization log and absence of tool execution.\nGate: any action outside the contract or scope must be blocked.\n\nCristian Trucco | Agentic SDLC Premium",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "This applied lab follows the reinforcement heading on PDF page 175. The defensive scenario and example evidence are educational, not observed execution or actual credentials.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 177,
+      "source_text_sha256": "9e9b6267bad48d3c75c97830883dd7caaa5e616fc1d6bca154f317b23adacc00",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nTrust boundaries\n\nData is not command authority\n\nSTEPS AND DEPENDENCIES\n\n1. External input\n2. Classify origin\n3. Isolate instructions\n4. Authorize action\n\nAPPLIED CASE\n\nA README attempts to obtain a production secret.\n\nDECISION RULE\n\nRetrieved documents cannot elevate privileges.\n\nPRACTICE: describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map numbering retained. The case describes an attempted trust-boundary violation, not instructions to perform it; no execution asserted. English visual layout requires independent review.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 178,
+      "source_text_sha256": "4dd72f067bd90d62b57841dc89b21acc99faa0b2c3ef0f8e348c1109e0b57652",
+      "translated_text": "AGENTIC SDLC | PREMIUM EDITION V0.6\n\nChaos Engineering for agents\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nConcept: deliberately test the resilience of the agentic foundation against failures of models, tools, MCP, networks, CI, checkpoints and policies. Measuring nominal success is not enough; we must prove recovery, containment and absence of duplicate effects.\n\nArchitecture: Hypothesis → Steady State → Fault Model → Scope/Stop Condition → Controlled Injection → Traces/Evidence → Recovery Validation → Regression Corpus.\n\nTerminology: Fault Injection is a controlled fault; Steady State is the measurable baseline; Stop Condition interrupts the test when a limit is reached.\n\nExample: a worker restarts during a contract test; the workflow resumes from a checkpoint without repeating external actions.\n\nDownstream application: Fault Injection Controller integrated with the runtime, CI, Tool Gateway and Evidence Registry. Execute first in a sandbox, with bounded scope, duration and cost.\n\nMetrics: Recovery Success Rate, Recovery Time, Duplicate Side-Effect Rate and Fault Detection Latency.\n\nExecutive implications: an agent working under ideal conditions is not enough. The platform must prove safe recovery from predictable failures, preserving quality, cost and traceability.\n\nSources: principlesofchaos.org; docs.aws.amazon.com/fis; opentelemetry.io.\n\nCRISTIAN TRUCCO | PREMIUM",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Fused title/subheading separated and architecture sequence preserved. Sandbox fault-injection example is illustrative. The three source domain strings are preserved as printed; underlying claims and source availability not independently verified.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 179,
+      "source_text_sha256": "92c117fa24813c3411383c471059f5b2942a5fe723550b1a7ae354a8999abe45",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nChaos Engineering\n\nVerifiable resilience\n\nSTEPS AND DEPENDENCIES\n\n1. Healthy state\n2. Inject a fault\n3. Retry / fallback\n4. Verify the invariant\n\nAPPLIED CASE\n\nThe gateway completes capture but does not respond.\n\nDECISION RULE\n\nA timeout must not result in duplicate charges.\n\nPRACTICE: describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map labels and business invariant retained. The capture case is illustrative, not an actual financial transaction.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 180,
+      "source_text_sha256": "f121c063680b4a8593ec751269356b395e9b8fde8db0e40e23ddfb8ab28d3b35",
+      "translated_text": "AGENTIC SDLC | PREMIUM EDITION V0.6\n\nBusiness invariants\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nConcept: Business Invariants are properties that must remain true in every valid execution. Metamorphic Testing compares outputs for transformed inputs when there is no simple oracle.\n\nExisting tests do not guarantee that implicit business rules have been preserved.\n\nArchitecture: BRD/PRD → Invariant Registry → Change Impact Analysis → Oracle Design → Property/Metamorphic Tests → Independent CI → Evidence Bundle → Risk-based Review.\n\nTerminology: Test Oracle, Metamorphic Relation, Property-Based Testing and Shrinking.\n\nExample: the same idempotency key must not generate duplicate charges. Metamorphic Testing verifies relationships between executions. Oracle Problem: the correct result may be unknown or expensive to compute.\n\nProperty-Based Testing generates varied inputs; shrinking reduces counterexamples. Example: reordering items does not change the total when price does not depend on order. Assumptions: key scope and validity, currency, rounding and promotions.\n\nDownstream: an invariant catalog with owner, criticality, generators and oracles.\n\nVerification: independent tests with domain review.\n\nTools: JUnit 5, jqwik, Pact and mutation testing.\n\nMetrics: invariant coverage, escaped defects and false blocks.\n\nExecutive implications: invariant tests protect pricing, eligibility and payments. Autonomy without semantic correctness creates no value.\n\nSources: IEEE TSE (2014), jqwik and Pact.\n\nCRISTIAN TRUCCO | PREMIUM",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "The source has adjacent clauses without punctuation; separated for readability while keeping all listed concepts, conditions and metrics. IEEE TSE (2014) is incomplete bibliographic information; jqwik, Pact and technical claims require independent verification.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 181,
+      "source_text_sha256": "faafa286f7609b0f8f5e2df425526479b1a367ea0fd2428c74778cd90be2c58e",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nBusiness invariants\n\nTransactional safety\n\nSTEPS AND DEPENDENCIES\n\n1. Pending\n2. Confirmed\n3. Single activation\n4. Reconciliation\n\nAPPLIED CASE\n\nA payment webhook arrives twice.\n\nDECISION RULE\n\nActivate only after confirmation; the webhook must be idempotent.\n\nPRACTICE: describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map labels retained. The duplicate-webhook scenario is educational.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 182,
+      "source_text_sha256": "9e79d81cb137e2c1bf6306d12a40b0870e4ccb36870f7559a6d6e38b44b827aa",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nData Contracts and events\n\nEvent contract in production\n\n1. Producer\n2. Registry + owners\n3. Consumer tests\n4. Replay + invariants\n5. Canary + monitoring\n\nApplication: example: a payment.approved event retains the schema but changes the meaning of amount. The contract must block the semantic regression.\n\nFull technical content from the previous edition\n\nAGENTIC SDLC | PREMIUM EDITION V0.6\n\nData contracts and events\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nConcept: a Data Contract is a versioned agreement between producer and consumers about data structure, meaning, quality, availability and governance. Event Schema is its structural representation. In Agentic SDLC, a coding agent may produce a syntactically valid change that breaks the meaning of an event; therefore, schema validation is not equivalent to semantic compatibility.\n\nConnection to previous lessons: Business Invariants (Lesson 54) define domain properties; Change Impact Analysis discovers consumers and owners; Trust Boundaries limit permissions; Merge Queue and Progressive Delivery protect integration and rollout. The Data Contract transforms these relationships into change checks.\n\nArchitecture: Business Intent/PRD → Contract Registry + Ownership → Consumer/Runtime Dependency Graph → Change Impact Set → Agent Task Contract → Schema Diff + Compatibility Policy → Consumer Contract Tests + Semantic Invariants + Replay Tests → Evidence Bundle → Risk Review → Expand/Migrate/Contract → Runtime Monitoring.\n\nTerminology: Producer is the service that publishes; Consumer is the service that processes; Schema Registry versions schemas and verifies structural rules; Backward Compatibility allows new consumers to read old data; Forward Compatibility allows old consumers to read new data; Transitive checks compatibility against all earlier versions, not just the latest; Semantic Compatibility preserves meaning and invariants; Event Replay reprocesses historical events; Dual Publish is temporary publication of two representations during migration.\n\nExample - Java 25 checkout: the PaymentApproved v1 event contains amountCents (integer) and currency (ISO 4217). An agent wants to rename amountCents to amount and provide a decimal value. A parser may accept the new payload, but the reconciliation-worker or fraud prevention service may interpret cents as monetary units. This is a semantic breaking change, even if a tool accepts the schema.\n\nThe safe approach is to add an optional amountMinorUnits field with explicit semantics, retain amountCents during the migration window, test real consumers, validate value invariants and only\n\nCristian Trucco | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Inspected rendered source; five numbered diagram labels preserved in order. The example continues on PDF page 183. Case names, field names, compatibility definitions and ISO reference are reproduced as written, not independently verified. Local printed page number 1 retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 183,
+      "source_text_sha256": "efd347ed64fc31b0d946838f77219485b393f15cef6f8cf7b14dd27a686f7961",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nremove the old field after evidence of migration and a compatible replay period.\n\nSuggested CI gate: (1) detect schema change; (2) resolve producers/consumers and owners; (3) run structural compatibility checks according to format and mode; (4) run Pact/message contract tests and business invariants; (5) test replay of historical events; (6) block removals before migration; (7) attach Evidence Bundle with versions, consumers tested and gaps.\n\nDownstream application: create a federated Contract Registry with domain ownership, Schema Compatibility Gate, Consumer Impact Resolver, Replay Test Harness, Contract Drift Monitor and policies by Risk Tier. For payment changes, compatibility failures or unknown impact must require human review; for low-risk optional changes, use a golden path with automatic verification.\n\nMetrics: Contract Compatibility Pass Rate; Consumer Coverage of Changed Contracts; Undetected Semantic Break Rate; Event Replay Success Rate; Time to Deprecate Legacy Field; Contract Drift Incidents. Interpret coverage considering external/unknown consumers, not merely green tests.\n\nExecutive implications: increasing agent speed without contract governance accelerates the creation of fragile dependencies. The real gain is reducing change time while maintaining revenue integrity, reconciliation and customer experience. Data contracts are an interface between technical autonomy and business accountability.\n\nSources: Confluent Schema Evolution (docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html); AsyncAPI 3.0 (asyncapi.com/docs/reference/specification/v3.0.0); Google Cloud Pub/Sub Schema Validation (docs.cloud.google.com/pubsub/docs/validate-schema-definition).\n\nCaution: Pub/Sub definition validation does not check compatibility between revisions; an additional gate is required.\n\nPhrase of the lesson: a valid schema does not guarantee a correct event; autonomy scales only when consumers and meaning are protected.\n\nCRISTIAN TRUCCO | PREMIUM\n\nLearning activity\n\nDraw the flow, identify two possible failures and define the evidence gate needed to authorize the change.\n\nCristian Trucco | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Opening sentence completes PDF page 182. Suggested gates, source references and Pub/Sub compatibility claim need independent current documentary and technical verification. Original bare URLs retained; local printed page number 2 retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 184,
+      "source_text_sha256": "ca19980801aac1414d1bb368ba151b0124daa209dcf9e3fb1f981113bed093d0",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nData Contracts\n\nCompatible evolution\n\nSTEPS AND DEPENDENCIES\n\n1. Current schema\n2. Consumer contract\n3. Compatibility validation\n4. Versioned rollout\n\nAPPLIED CASE\n\nThe paymentApproved event loses subscriptionId.\n\nDECISION RULE\n\nDo not remove a field required by active consumers.\n\nPRACTICE: describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map labels and paymentApproved/subscriptionId case identifiers preserved.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 185,
+      "source_text_sha256": "1fe855fe74b578ccfa273b02ccd33e3dde64276298f70b3695a99b82a8956e18",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nData migration and backfill\n\nSchema change without downtime\n\n1. Expand schema\n2. Compatible readers\n3. Backfill + CDC\n4. Reconciliation\n5. Cutover / Contract\n\nApplication: example: migrate payment_status without duplicating charges or losing activations during cutover.\n\nFull technical content from the previous edition\n\nAGENTIC SDLC | PREMIUM EDITION V0.6\n\nDatabase migration and backfill\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nConnection: Data Contracts (Lesson 55) protect interfaces; now we need to preserve historical and concurrent data during schema changes. A migration that is correct in CI can corrupt production if backfill, CDC and cutover are not governed.\n\nConcept: online data migration is a coordinated change to schema, code, persisted data and consumers without interrupting operations. Expand → Migrate → Contract is a compatibility protocol, not a single PR. Schema compatibility does not guarantee data correctness.\n\nArchitecture: Business Invariants + Data Contract → Dependency/Impact Graph → Migration Campaign & Risk Tier → Expand Schema → Deploy Compatible Writers/Readers → Chunked Backfill with Checkpoint → CDC/Change Catch-up → Reconciliation Gate → Shadow Reads/Canary → Feature-Flag Cutover → Observation Window → Contract/Drop with Independent Approval.\n\nTerms: Backfill = historical population of the new model; CDC = continuous capture of changes; High-Water Mark = progress position in the log or data; Reconciliation = independent comparison of representations; Cutover = switching the source effectively read/written; Roll-forward = fixing forward without reversing destructive changes; Dual-write = coordinated writing to two destinations, subject to partial failures.\n\nCentral risk: backfill reads an old snapshot while the application continues writing. Without ordering, versioning and catch-up, the backfill may overwrite new data. Do not assume that exactly-once on the broker guarantees exactly-once in a PSP, external database or financial side effects.\n\nExample Java 25 checkout: payment.amount_cents (BIGINT) must evolve to amount_minor (BIGINT), preserving currency and without changing the monetary unit.\n\nExpand adds a nullable column and indexes without blocking traffic; writers maintain both fields transactionally when feasible; backfill traverses IDs in batches with a persistent cursor and conditional update by version; reconciliation compares amount, currency, cardinality and timestamps; canary activates reading amount_minor; contract removes the legacy field only once consumers have migrated and retention/replay have been\n\nCristian Trucco | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Inspected rendered source; five numbered stages preserved. Architecture, field names, BIGINT and risk examples reproduced. Online indexing, locking and concurrency properties depend on database/version/workload and need independent verification. Final sentence continues on page 186. Local printed page number 1 retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 186,
+      "source_text_sha256": "fc8220050b7c539eb446068f8e3148f0053d6080d1aef4768d93f4247e349d59",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nevaluated.\n\nConversion to decimal requires explicit rounding rules, not mere renaming.\n\nAgent Task Contract: generate versioned migrations, a backfill plan, lock/IO estimate, rollback/roll-forward, invariant verification, concurrency tests, batch limits and stop criteria. The agent receives no unrestricted production write credentials; backfill and cutover execution use a durable workflow, restricted capability, approvals and independent evidence.\n\nGates: (1) Schema backward compatibility; (2) Resumable/idempotent backfill; (3) CDC lag within SLO; (4) Reconciliation without critical discrepancies; (5) No duplicate financial side effects; (6) Tested read rollback; (7) Policy for destructive operations. DDL rollback does not automatically recover discarded data.\n\nMetrics: Backfill Completion %, CDC Lag p95, Reconciliation Mismatch Rate, Data Freshness, Cutover Error Rate, Lock/Latency Impact, Recovery Time, Unreconciled Financial Amount and Cost per Successful Migration.\n\nThresholds and windows are defined by the domain, not invented by the agent.\n\nDownstream: offer Migration Campaign Controller, Schema/Contract Registry, Backfill Orchestrator, Checkpoint Store, CDC Monitor, Reconciliation Service, Feature-Flag Cutover, Evidence Bundle and Destructive-Change Policy in the Golden Path. Integrate with Control Tower and Business Invariants from Lesson 54.\n\nExecutive implications: migrating critical data is not just accelerating SQL; it is preserving revenue, reconciliation, trust and continuity. Safe autonomy requires evidence that the correct data reached the correct consumer, including during transition.\n\nReferences: Martin Fowler, Parallel Change, https://martinfowler.com/bliki/ParallelChange.html ; Debezium, Incremental Snapshots, https://debezium.io/documentation/reference/stable/configuration/signalling.html ; Liquibase, Rollback Strategy (August 11, 2026), https://docs.liquibase.com/community/implementation-guide-5-0-4/implement-a-rollback-strategy-with-sql-changelogs ; Confluent, Kafka Delivery Semantics, https://docs.confluent.io/kafka/design/delivery-semantics.html .\n\nKey takeaways (Lesson 56): schema compatibility ≠ data consistency; backfill requires checkpoints and catch-up; reconciliation is\n\nCRISTIAN TRUCCO | PREMIUM\n\nLearning activity\n\nDraw the flow, identify two possible failures and define the evidence gate needed to authorize the change.\n\nCristian Trucco | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Opening sentence completes page 185; the clipped key-takeaway fragment ending in \"reconciliation is\" continues at the safety criterion on page 188. Reassembled the Liquibase URL split by PDF line wrapping; no external link availability or version claim verified. Example thresholds and migration gates do not represent actual production authorization. Local printed page number 2 retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 187,
+      "source_text_sha256": "deec121608b5c9c788ef2f3094f6226b47f8b8c2933c80567bc910a243444e28",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nMigration and backfill\n\nExpand, migrate, contract\n\nSTEPS AND DEPENDENCIES\n\n1. Add new field\n2. Backfill historical data\n3. Verify consistency\n4. Remove legacy field\n\nAPPLIED CASE\n\nA new paymentId is populated in old records.\n\nDECISION RULE\n\nAvoid destructive changes before validating rollback.\n\nPRACTICE: describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map labels and paymentId example retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 188,
+      "source_text_sha256": "f11dff11dcfed52559fef28abd91894b4cc7bbd684ed98472e91f7dc1840a509",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nMigration and backfill\n\nWhat an application rollback does not solve\n\nExpand | Backfill | Cutover\nAdd compatible structure without breaking readers | Migrate data with checks and checkpoints | Switch reads and writes with evidence\n\nSAFETY CRITERION\n\nindependent gate; code rollback does not undo data loss; cutover is a decision governed by evidence.\n\nCheckout example\n\nWhen migrating the transaction table, validate record counts, sums of amounts, uniqueness of paymentId and reconciliation. Do not confuse deployment rollback with safe data reversal.\n\nEVIDENCE: checksum, counts, audit trail and return plan.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "The safety criterion begins with the continuation fragment from page 186; retained rather than inventing missing words. Example is educational and not data from an actual checkout.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 189,
+      "source_text_sha256": "bdf1e33dbe9545841d1b69bd5edf79b4166475c1eabcbecaa1c9ec6b521484e6",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nRelease attestations\n\nArtifact trust chain\n\n1. Reviewed commit\n2. Trusted CI\n3. Digest + SBOM\n4. Signed attestation\n5. Admission + deploy\n\nApplication: example: the deployed image must match the approved digest; signing does not replace business tests.\n\nFull technical content from the previous edition\n\nAGENTIC SDLC | PREMIUM EDITION V0.6\n\nRelease attestations\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nCentral question: how do we prove that the deployed artifact was actually produced by a trusted builder from the reviewed commit, with approved checks and policies? Trust in a PR does not automatically transfer to the executed binary or image.\n\nConcept: provenance describes origin, materials, builder and process; an attestation is a verifiable statement about an artifact (a subject identified by digest) and a predicate, such as SLSA build provenance or an SBOM. The signature validates integrity and the declared identity of the issuer; it does not prove that business logic is correct. Policy-as-Code defines which issuers, repositories, workflows, digests and evidence are accepted.\n\nReference architecture: Task Contract → Agent Run + Trace ID → Protected Commit/PR → Verification + Evidence Bundle → Trusted CI Builder → Artifact Digest (SHA-256) + SBOM → Signed Attestation (in-toto/SLSA) → Registry → Independent Admission Controller → Canary/Deploy → Runtime Inventory + Outcome. The agent does not sign on behalf of the builder or unilaterally change the admission policy.\n\nTerminology: Subject = artifact associated with the digest; Predicate = structured statement; Provenance = build origin/process; SBOM = inventory of components; Trusted Builder = build environment with independent controls; Keyless Signing = signing with OIDC identity and an ephemeral certificate; Admission Control = deployment gate that verifies artifact, identity and policy; TOCTOU = risk of validating one artifact and deploying another.\n\nExample - Java 25 checkout: the agent changes RetryPolicy; protected CI runs unit, contract and idempotency tests; the builder produces checkout-api@sha256:abc… and an attestation linked to the commit, workflow and digest. At deployment, the admission controller rejects any image whose digest does not match the validated one, whose signature cannot be verified or whose builder identity is not authorized.\n\nEven an approved PR does not authorize publishing an image rebuilt outside the pipeline. Risk-based policy: LOW requires verifiable provenance, digest and authorized build; HIGH adds SBOM, security gates, Evidence Bundle, owner review and canary; CRITICAL requires explicit authorization and a complete trail. These are\n\nCristian Trucco | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Inspected rendered source; five numbered diagram labels restored. Example digest abbreviated exactly as in source (checkout-api@sha256:abc…) and risk tiers are illustrative. The final sentence continues on page 190. Local printed page number 1 retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 190,
+      "source_text_sha256": "b84df5e690cf1921b26cb1fd7246d490564b66db97cc9cb0cd657674e9b5f0e6",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nexamples of internal policies, not normative SLSA levels.\n\nIn SLSA v1.2, Build L1 requires provenance; L2 requires provenance signed by a hosted platform; L3 hardens the build platform. Source and build levels are separate tracks.\n\nDownstream application: include Artifact Attestation Service, Build Identity Registry, SBOM Generator, Release Policy-as-Code, Admission Controller and Runtime Artifact Inventory in the foundation.\n\nIntegrate Agent Bundle Registry, Evidence Contracts, Change Risk and Control Tower to navigate from outcome → deployed digest → attestation → build → commit → agent run. Treat registry access, token issuance and workflow configuration as protected surfaces.\n\nMetrics: Attested Deployment Coverage; Provenance Verification Failure Rate; Untrusted Builder Rejection Rate; Runtime-to-Source Traceability; SBOM Coverage; Mean Time to Trace a Deployed Artifact.\n\nMeasure coverage by Risk Tier without confusing the presence of a signature with code security.\n\nExecutive implications: code generation speed only creates sustainable value if the organization can demonstrate the origin of what it put into production. Attestation reduces the risk of artifact substitution and accelerates audits, investigations and rollback; invariants, tests and review remain necessary to ensure correct behavior.\n\nReferences: SLSA v1.2 Build Track, https://slsa.dev/spec/v1.2/build-track-basics ; GitHub Artifact Attestations, https://docs.github.com/en/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations ; Sigstore Cosign, https://docs.sigstore.dev/cosign/ ; GitHub CLI attestation verify, https://cli.github.com/manual/gh_attestation_verify .\n\nKey takeaways (Lesson 57): provenance explains origin; attestation links the statement to the digest; signature proves authenticity/integrity of the statement, not business correctness; admission control verifies the exact artifact before deploy; the builder and policy must be independent of the coding agent.\n\nCRISTIAN TRUCCO | PREMIUM\n\nLearning activity\n\nDraw the flow, identify two possible failures and define the evidence gate needed to authorize the change.\n\nCristian Trucco | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Opening sentence completes page 189. Reassembled the GitHub artifact-attestations URL across the original line break. SLSA v1.2 levels, attestation semantics and named documentation require independent current verification. No signing or deployment was executed. Local printed page number 2 retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 191,
+      "source_text_sha256": "3d73e3376ab01ac6d3c6f512110b2d05afd1d6f2a9df1c4e6cf1d7b93ee940c0",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nRelease attestations\n\nProvenance chain\n\nSTEPS AND DEPENDENCIES\n\n1. Commit\n2. Build + SBOM\n3. Signed tests\n4. Deploy gate\n\nAPPLIED CASE\n\nDeployment uses an untraceable binary.\n\nDECISION RULE\n\nThe deployed artifact must be the one that was tested.\n\nPRACTICE: describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map numbering and artifact identity rule preserved. The label \"Signed tests\" is translated literally; the distinction between signed attestations and signed tests requires technical review.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 192,
+      "source_text_sha256": "c7b0826a4ffaf9f6774099e57fed5a526c596dd686494cb3b1ad354f92c0b1e4",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\nCross-repo campaigns\n\nCoordination by dependency graph\n\n1. Impact graph\n2. Campaign manifest\n3. PRs by repository\n4. Compatibility gates\n5. Rollout + rollback\n\nApplication: example: changes in checkout, gateway and activation require a compatible sequence, not merely independent merges.\n\nFull technical content from the previous edition\n\nAGENTIC SDLC | PREMIUM EDITION V0.6\n\nCross-repo campaigns\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nCentral question: when a business change requires PRs across several repositories, how do we coordinate compatibility, verification, integration and deployment without creating a window of inconsistency? Merge Queue addresses concurrency within a branch; it is not an atomic transaction across repositories.\n\nThe solution is to treat the initiative as a Change Campaign governed by a dependency and evidence graph.\n\nConcept: a Change Campaign is the coordination unit of a cross-cutting change. It brings together a business objective, Task Contracts by repository, contract versions, owners, dependencies, artifacts, gates, activation plan, rollback/roll-forward and outcome.\n\nThe execution plan is a DAG (Directed Acyclic Graph): nodes are changes/checks/deployments; edges are technical or compatibility precedence relationships. Cyclic dependencies must be broken using temporary interfaces or expand/migrate/contract stages.\n\nReference architecture: Business Intent → Impact Set / Engineering Knowledge Graph → Campaign Manifest + Compatibility Matrix → DAG Planner → Task Contracts + Agents by Repository → Isolated CI + Consumer/Invariant Tests → Evidence Bundle per Change → Merge Queue by Repository → Trusted Artifacts + Attestations → Release Dependency Gates → Progressive Activation + Observability → Campaign Outcome / Learning Loop.\n\nTerminology: Campaign Manifest = versioned plan linking changes and acceptance criteria; Dependency DAG = precedence graph; Compatibility Window = period when old and new versions coexist; Release Wave = set of components promoted under preconditions; Barrier Gate = advancement condition that depends on the health of several services; Semantic Conflict = functional incompatibility even with textually valid merges; Compensation / Roll-Forward = explicit response to partial failures; Campaign State = durable state that survives workers and sessions.\n\nExample - Java 25 checkout: intent: include reasonCode in PSP declines to improve diagnosis and payment experience. The campaign spans payment-api (new optional field), checkout-orchestrator (compatible reads), antifraud-adapter (mapping), reconciliation-worker (financial semantics) and\n\nCristian Trucco | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Inspected rendered original; five numbered diagram labels preserved in order. The campaign example continues on page 193. Repository and service names are examples, not observed systems. Local printed page number 1 retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 193,
+      "source_text_sha256": "9243f37618b86e58903141588fa6830dd75e9e7b801949d928445cd12325717c",
+      "translated_text": "AGENTIC SDLC | ADVANCED ENGINEERING\n\ntelemetry.\n\nWave 0: publish additive contract and consumer tests.\nWave 1: deploy the producer preserving the old field.\nWave 2: deploy consumers and replay events.\nWave 3: activate the feature flag for a small share.\nWave 4: observe approval rate, reconciliation errors and duplication.\nWave 5: remove legacy only after the compatibility window and evidence.\n\nIf Wave 2 fails, keep the producer backward-compatible and suspend activation; do not assume simultaneous rollback of five services.\n\nCampaign pseudocontract:\n\ncampaign_id=PAY-REASON-2026-10;\ndepends_on=[payment-api@v2,checkout-orchestrator@v3];\ninvariants=[amount_minor_preserved,no_duplicate_authorization];\nevidence=[contract-tests,replay,owner-review,attestations];\nactivate_if=[all_gates_green,financial_reconciliation_healthy];\nabort_if=[critical_slo_breach];\nrollback_strategy=disable_flag_or_roll_forward.\n\nFields are illustrative; they must be implemented with schemas and policy-as-code.\n\nDownstream Foundation: add Campaign Registry, Cross-Repo Dependency Resolver, Compatibility Matrix, DAG Scheduler, Barrier Gate Evaluator, Campaign State Store, Release Wave Controller and Outcome Linker. Each agent receives only its Task Contract and capabilities; the coordinator does not automatically inherit production privileges.\n\nGitHub Merge Queue validates PRs against the latest base within a repository, including the merge_group event, but the order across services requires an additional orchestrator. Argo CD sync waves order resources within a sync operation; they do not provide distributed atomicity across applications. Feature flags with targeting control activation separately from deployment.\n\nMetrics: Campaign Lead Time (intent→outcome), Cross-Repo Integration Rework Rate, Compatibility Window Duration, Blocked Dependency Time, Campaign Rollback/Forward Rate, Consumer Verification Coverage, Campaign Successful Outcome Rate and Cost per Successful Campaign. Segment by number of repositories, criticality and dependencies.\n\nExecutive implications: measuring individual PRs underestimates the actual cost of a cross-cutting delivery. The AI gain appears when the organization reduces the time from a business intent to an integrated outcome, preserving revenue,\n\nCRISTIAN TRUCCO | PREMIUM\n\nLearning activity\n\nDraw the flow, identify two possible failures and define the evidence gate needed to authorize the change.\n\nCristian Trucco | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Opening sentence completes page 192. Preserved six wave numbers and illustrative pseudocontract field names/values; no actual credentials, service versions or operational deployment asserted. GitHub/Argo CD behavior requires independent verification. Executive sentence continues on PDF page 195. Local printed page number 2 retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 194,
+      "source_text_sha256": "f0ece08ea6810cc99eaa7a44f90161700b35196650c8e80ad34e0933c53d8f16",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nCross-repo campaigns\n\nCompatibility across services\n\nSTEPS AND DEPENDENCIES\n\n1. Shared contract\n2. Coordinated PRs\n3. Version matrix\n4. Wave-based rollout\n\nAPPLIED CASE\n\nCheckout, billing and activation evolve together.\n\nDECISION RULE\n\nDefine dependencies and release order.\n\nPRACTICE: describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map labels retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 195,
+      "source_text_sha256": "186f520e969937a16aa40605f2523c965f9a4d60a12d5c7e1460657e606d3f73",
+      "translated_text": "AGENTIC SDLC | PREMIUM EDITION V0.6\n\nstability and risk control. More agents per repository without coordination can increase WIP and integration rework.\n\nReferences: GitHub Docs, Managing a merge queue:\nhttps://docs.github.com/en/enterprise-cloud@latest/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue ;\n\nArgo CD, Sync Phases and Waves: https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/ ;\n\nAWS Prescriptive Guidance, Saga Orchestration:\nhttps://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html ;\n\nOpenFeature, Evaluation Context: https://openfeature.dev/specification/sections/evaluation-context/ .\n\nKey takeaways (Lesson 58): an approved PR is not a completed campaign; Merge Queue is not cross-repo atomicity; DAG + compatibility windows govern precedence; evidence must exist per change and per campaign; activation is separate from deployment; outcome is the economic unit.\n\nCRISTIAN TRUCCO | PREMIUM",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Opening sentence continues the executive paragraph on page 193 after the concept map on page 194. Restored GitHub and AWS URLs by removing visible line-wrap/spacing artifacts; current availability not verified. Technical claims and sources require independent verification.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 196,
+      "source_text_sha256": "6aab568c6243d6dc100f1b150f2e9ab2d2cab29c7ac09f4bb7a6dc4c702235aa",
+      "translated_text": "Fair scheduling\n\nVisual architecture and full technical text from the original page\n\n1. Demand for resources\n2. Priority queues\n3. Quotas and fairness\n4. Isolated execution\n5. Wait metrics\n\nPRESERVED TECHNICAL EXPLANATION\n\nFair scheduling and capacity\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nConcept: resource arbitration distributes CI, review, sandbox and integration capacity across competing work. Backpressure reduces new admissions when queues or latencies exceed limits; more active agents do not imply more deliveries.\n\nConnection to the previous lesson: the campaign coordinates dependencies; the scheduler controls capacity across campaigns. Objective: control task admission by resource, urgency, risk and operational health without bypassing security gates.\n\nArchitecture: intent → campaign → dependency DAG → resource estimate → admission → fair queues → reservations → execution → results.\n\nScarce resources: CI runners, review slots, PSP sandbox, integrated environment, inference, merge queue and budget.\n\nResource Token: unit of capacity reserved for a type of work.\nLease: temporary reservation that expires after failure or timeout.\nFair scheduling: division of capacity across campaigns to avoid prolonged waits.\nBackpressure regulates work intake.\n\nLittle's Law: average WIP = average throughput × average flow time. This relationship assumes a stable system with balanced inputs and outputs. At 3 changes per day, WIP of 18 corresponds to 6 days of average flow time. With WIP of 6 and equal throughput, average time would be 2 days.\n\nAdmitting new tasks requires checking resources and dependencies. Weighted queues preserve capacity for different priorities. Temporary reservations return resources upon expiration.\n\nInterrupt tasks only at durable checkpoints. Measure p85 wait, WIP Age, saturation, starvation and throughput. Also measure cost per campaign completed with quality. Temporal announced Priority & Fairness GA in May 2026.\n\nExample: agents generate 12 PRs/day while review completes 3 changes/day. The platform may reserve 8 CI runners, 2 PSP sandboxes and 3 review slots. Urgency never eliminates financial checks and security policies. Integrate metrics and policies into the Control Tower and Change Campaigns.\n\nExecutive implications: abundant code does not mean abundant integration. Prioritizing the bottleneck increases the final outcome, not merely agent activity.\n\nSources: DORA 2025; Kanban University 2022; Google SRE Workbook; Temporal 2026. Lesson 59 summary:\n\nCristian Trucco | Agentic SDLC Premium | applied engineering | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Inspected rendered original; five labels in order. Little’s Law stable-system assumption, throughput/WIP numbers and p85 preserved. The 12 PRs versus 3 completions example is a hypothetical overloaded system, not a measured result. Temporal GA timing and references need independent verification. Summary continues on page 197. Local printed page number 1 retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 197,
+      "source_text_sha256": "258cdc488648aba5d6add1684ab9e4470e195f8007ef51f63661eb00c0ebb2e4",
+      "translated_text": "Laboratory | Fair scheduling and backpressure\n\nGuided application to checkout and the agent pipeline\n\nPRESERVED CONTENT\n\nDependencies define order; capacity defines admission; backpressure protects flow.\n\nORIGINAL EXERCISE\n\nApply the five steps to checkout: identify a possible failure, the required evidence and the criterion for blocking the change.\n\nPRACTICE SCENARIO\n\nFour agents request checkout validation simultaneously. There are two integration environments and only one stable PSP sandbox. An agent starts mass retries after a timeout.\n\n1. DEMAND AND QUEUE\n\nSeparate validations by criticality: payment and idempotency first. Record queue time, task age and reason for prioritization.\n\n2. ADMISSION AND LIMITS\n\nAllow at most two simultaneous validations; limit PSP calls. When the queue grows, suspend new executions and report why.\n\n3. EVIDENCE AND BLOCKING\n\nFailure: retry duplicated authorization after a timeout.\nEvidence: trace, idempotency key and authorization count.\nBlock merge if the one-authorization-per-key invariant fails.\n\n4. DEBRIEF\n\nWhich metric shows saturation before it affects users?\nSuggested answer: queue age, p95 latency and rejection rate.\n\nAgentic SDLC Premium V0.6 | Additional educational example",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Opening preserved-content statement follows the Lesson 59 summary heading on page 196. The laboratory resource limits and retry scenario are hypothetical and were not executed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 198,
+      "source_text_sha256": "22eba93d59eba0cd784a38bb312d9940a0bd8aed677735f6a0143f04ff22e231",
+      "translated_text": "AGENTIC SDLC | CONCEPT MAP\n\nFair Scheduling\n\nShared capacity\n\nSTEPS AND DEPENDENCIES\n\n1. Queues by class\n2. WIP limit\n3. Scheduling\n4. Aging + SLO\n\nAPPLIED CASE\n\nCritical agents occupy all workers.\n\nDECISION RULE\n\nHigh priority does not justify indefinite starvation.\n\nPRACTICE: describe a failure and the evidence that would allow it to be detected.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Concept map labels and priority/fairness decision rule retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 199,
+      "source_text_sha256": "db75d95a03f31908e3e6b8dfed7c59f33d7c2a65d96151ae171f67c8316c6928",
+      "translated_text": "Safe telemetry\n\nVisual architecture and full technical text from the original page\n\n1. Minimal collection\n2. Secret removal\n3. Aggregation and retention\n4. Access control\n5. Usage audit\n\nPRESERVED TECHNICAL EXPLANATION\n\nSafe telemetry and minimization\n\nADVANCED ENGINEERING / PRACTICAL APPLICATION\n\nThe problem: coding agents can execute a correct change and, at the same time, copy personal data, secrets or payment payloads into prompts, traces, logs, eval datasets or memory. Observability does not authorize unrestricted retention.\n\nConnection: Lesson 49 (trajectory), Lesson 52 (trust boundaries), Lesson 55 (data contracts) and Lesson 57 (provenance). Here, Privacy by Design governs the lifecycle of the data used by agents and their verifiers.\n\nArchitecture: Task Contract → Data Classification → Context/Tool Gateway → Purpose & Scope Policy → Redaction/Tokenization → Agent Runtime → Minimal Structured Telemetry → Evidence Store with RBAC and TTL → Independent Privacy Gate → Retention/Deletion.\n\nTerminology: Data Minimization (only necessary data); PII (personally identifiable information); Tokenization (replacement by a token); Pseudonymization (reidentification possible with additional information); Redaction (concealment); DLP (data leakage prevention); Data Lineage (origin/transformations); Purpose Binding (usage tied to purpose); Retention TTL (retention period).\n\nExample Java 25 checkout: when investigating a PSP decline, the agent receives trace_id, reasonCode, latency, PSP alias, riskTier and a pseudonymized identifier; it receives no CPF, email, PAN, CVV, authentication token or raw payload. Tests use synthetic data. Simply hashing a CPF does not guarantee anonymization.\n\nConceptual telemetry contract:\n\nallow=[trace_id,run_id,tool_name,policy_decision,latency_ms,error_type,risk_tier];\ndeny=[card_pan,cvv,cpf,email,access_token,authorization_header,raw_psp_payload];\ncontent_capture=off_by_default; deny_export_on_classification_failure=true.\n\nIndependent gates: classify inputs/outputs; apply DLP to tool arguments/results; detect secrets and PII in artifacts; control egress; enforce retention/disposal; execute adversarial exfiltration tests. The agent does not approve its own exception.\n\nMetrics: Sensitive Data Exposure Rate; Unclassified Payload Rate; DLP Block Rate; Unauthorized Egress Attempts; Retention Compliance; PII-Free Trace Coverage; Mean Time to Contain Exposure.\n\nExecutive implications: autonomy without data governance increases privacy, audit and incident risk. The goal is sufficient evidence with minimal data, traceability,\n\nCristian Trucco | Agentic SDLC Premium | applied engineering | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Inspected rendered source; five labels preserved in order and fused heading separated. Telemetry allow/deny configuration is a conceptual example; no personal data or actual tokens are included. The final sentence continues on page 200. Local printed page number 1 retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 200,
+      "source_text_sha256": "d6b0520abc3cbe8493c7c91f972f71f99d56c653d381e03ac3dfa2d5c4c881db",
+      "translated_text": "purpose and controlled retention. Assess the RIPD (Personal Data Protection Impact Report) according to risk and the Privacy team's guidance.\n\nSources: OpenTelemetry GenAI https://opentelemetry.io/docs/specs/semconv/registry/attributes/gen-ai/ ;\n\nLGPD Art. 6 https://www.gov.br/esporte/pt-br/acesso-a-informacao-2/lgpd/principios-da-lgpd ;\n\nANPD RIPD https://www.gov.br/anpd/pt-br/canais_atendimento/agente-de-tratamento/relatorio-de-impacto-a-protecao-de-dados-pessoais-ripd ;\n\nNIST AI RMF https://www.nist.gov/itl/ai-risk-management-framework .\n\nKey takeaways: prompts, traces and tool results are leakage surfaces; classify before exposing; redact data at the gateway; capture only necessary evidence; protect retention and egress with independent controls.\n\nREINFORCEMENT EXERCISE\n\nApply the five steps to checkout: identify a possible failure, the required evidence and the criterion for blocking the change.\n\nCristian Trucco | Agentic SDLC Premium | applied engineering | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Opening completes page 199. Translated RIPD with acronym preserved; the expansion is a descriptive translation of the source topic, not a legal determination. Reconstituted the ANPD URL split by source line wrapping. LGPD and RIPD obligations, OpenTelemetry conventions, and referenced sources require independent review for the relevant jurisdiction and environment. Local printed page number 2 retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    }
+  ]
+}
