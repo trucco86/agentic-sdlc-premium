@@ -111,7 +111,7 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
         for number, page in enumerate(doc, 1):
             # Replace outdated printed index on screen with one canonical web nav.
             if v06 and number == 4:
-                reader_pages.append(f'<section class="page replaced-index" id="p4" aria-label="Página 4"><a href="#sumario">{bilingual("Página 4: consultar o sumário navegável", "Page 4: see the interactive table of contents")}</a></section>')
+                reader_pages.append(f'<section class="page" data-replaced-index="true" id="p4" aria-label="Página 4"><a href="#sumario">{bilingual("Página 4: consultar o sumário navegável", "Page 4: see the interactive table of contents")}</a></section>')
                 continue
             svg = page.get_svg_image(text_as_path=False)
             encoded = base64.b64encode(svg.encode("utf-8")).decode("ascii")
@@ -138,7 +138,7 @@ main{{max-width:1000px;margin:auto;padding:12px 12px 80px}}.page{{margin:0 auto;
 .page-text{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap;overflow-wrap:anywhere}}
 body.text-mode .page-text.pt,body.english .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:24px;overflow:visible;line-height:1.65}}
 body.text-mode .page img,body.english .pt,.en{{display:none}}body.english .en{{display:revert}}.page img{{display:block;width:100%;height:auto}}body.english .page img{{display:none}}
-.profiles,.replaced-index,.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
+.profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}
 .sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:600px){{html{{scroll-padding-top:160px}}header h1{{flex-basis:100%}}header{{padding:8px 12px}}main{{padding:4px 4px 80px}}.page{{margin-bottom:0}}#sumario li{{padding-left:calc(var(--depth,0)*6px)}}}}
