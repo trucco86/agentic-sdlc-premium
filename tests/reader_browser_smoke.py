@@ -42,6 +42,9 @@ def main():
                 expect(page.locator('#sumario h2 .en')).to_be_visible()
                 expect(page.locator('#sumario a[href="#p11"] .en')).to_contain_text("Workflows vs. agents")
                 expect(page.locator('#p11 .page-text.en')).to_contain_text("1. Workflows vs. agents")
+                expect(page.locator('#p12 .page-text.en')).to_contain_text("A long prompt is insufficient.")
+                expect(page.locator('#p12 .page-text.en')).to_contain_text("Key points")
+                expect(page.locator('#p12 .page-text.en')).to_contain_text("Technical references")
                 expect(page.locator('#p323 .page-text.en')).to_contain_text("Key concepts")
                 expect(page.locator('#sumario h2 .pt')).to_be_hidden()
                 expect(page.locator('#p8 .source-excerpt.en')).to_contain_text("The pipeline emits a structured event.")
@@ -83,6 +86,9 @@ def main():
                 assert page.locator("#p2 .map-topic").count() == 12
                 expect(page.locator('#sumario a[href="#p11"]')).to_contain_text("Workflows vs. agents")
                 expect(page.locator('#p11 .page-text.en')).to_contain_text("1. Workflows vs. agents")
+                expect(page.locator('#p12 .page-text.en')).to_contain_text("A long prompt is insufficient.")
+                expect(page.locator('#p12 .page-text.en')).to_contain_text("Key points")
+                expect(page.locator('#p12 .page-text.en')).to_contain_text("Technical references")
                 assert not errors, errors
                 print(f"PASS {engine} {width}x{height}, JavaScript={javascript}: PT/EN, English-only, navigation")
                 context.close()
@@ -91,4 +97,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 

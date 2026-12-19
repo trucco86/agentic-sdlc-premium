@@ -17,7 +17,7 @@ The owner authorized a preliminary public PT/EN reader of the already published 
 
 - Publish only the exact canonical PDF hash and complete translation snapshot recorded in `editorial/public-beta-release.json`. The PDF, Google Docs and raw review artifacts are not deployed.
 - Require source integrity, 323 page IDs, a single 88-link index, bilingual navigation and direct English fallback, privacy screening of English text, and passing Chromium/WebKit desktop/mobile tests with and without JavaScript.
-- A source-bound heading refinement file may revise selected titles in the web reader only, with matching PT visual/text and EN labels. The source PDF and raw translation records stay unchanged; the public-beta authorization binds the exact heading snapshot. Definitive bilingual output excludes these unreviewed presentation edits until they are independently incorporated into the source-bound final edition.
+- Source-bound heading and prose refinement files may revise selected text in the web reader only, with matching PT visual/text and EN passages. These edits must preserve technical claims, source page alignment and existing references. The source PDF and raw translation records stay unchanged; the public-beta authorization binds the exact heading and prose snapshots. Definitive bilingual output excludes these unreviewed presentation edits until they are independently incorporated into the source-bound final edition.
 - Clearly label English as preliminary/public beta in both public HTML files and disclose pending technical, editorial and diagram reviews. Never set review or lesson approval fields on the basis of beta publication.
 - The previous public Portuguese reader is the source baseline. Do not add confidential content, third-party works without rights, or credentials; a pattern scan is not a full privacy/licensing audit.
 - The release guardian records owner authorization and validated snapshot in a PR. A change to the release authorization file on main triggers the gated beta deploy; manual Portuguese, beta and final bilingual release options remain independent. Subsequent corrections may follow this same tested procedure within the owner's standing authorization.
@@ -34,3 +34,4 @@ Keep established terms such as Agentic SDLC, CI/CD, lead time, throughput, guard
 5. Automate incremental translation and review on canonical changes.
 
 This policy is a specification, not an active translation agent or a completed English edition.
+

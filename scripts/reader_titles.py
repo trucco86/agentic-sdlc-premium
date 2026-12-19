@@ -1,4 +1,4 @@
-"""Source-bound editorial headings for the web reader; never mutate the source PDF."""
+"""Source-bound editorial text for the web reader; never mutate the source PDF."""
 import hashlib
 import html
 import json
@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 TITLE_FILE = Path(__file__).resolve().parents[1] / "editorial/reader-title-overrides.json"
+PROSE_FILE = TITLE_FILE.with_name("reader-prose-overrides.json")
 
 
 def load_titles(source_hash, path=TITLE_FILE):
@@ -24,6 +25,14 @@ def title_snapshot(path=TITLE_FILE):
                                      separators=(",", ":")).encode()).hexdigest()
 
 
+def load_prose(source_hash):
+    return load_titles(source_hash, PROSE_FILE)
+
+
+def prose_snapshot():
+    return title_snapshot(PROSE_FILE)
+
+
 def norm(value):
     return " ".join(value.split())
 
@@ -32,7 +41,7 @@ def revise_text(text, edits, language):
     for edit in edits:
         original = edit["pt_original"] if language == "pt" else edit["en_original"]
         revised = "\n".join(edit["pt_lines"]) if language == "pt" else edit["en_revised"]
-        # Match a complete standalone heading, including a PDF-extracted line wrap.
+        # Match a complete standalone text block, including a PDF-extracted line wrap.
         pattern = r"(?m)^[ \t]*" + r"[ \t\r\n]+".join(re.escape(w) for w in original.split()) + r"[ \t]*$"
         text, count = re.subn(pattern, lambda _: revised, text)
         if count != 1:
@@ -52,7 +61,7 @@ def revise_svg(svg, edits):
                 return fragment
             if (any(span.tag != "tspan" for span in tspans)
                     or len(edit["pt_lines"]) > len(tspans)
-                    or float(element.get("font-size", "0")) < 10):
+                    or float(element.get("font-size", "0")) < (9 if edit.get("kind") == "label" else 10)):
                 raise ValueError(f"Unsafe SVG heading shape on page {edit['page']}")
             new = []
             for span, line in zip(tspans, edit["pt_lines"]):
@@ -85,3 +94,4 @@ def revise_index(bookmarks, edits):
         level, _, _, page = bookmarks[i]
         bookmarks[i] = (level, toc["pt_revised"], toc["en_revised"], page)
     return bookmarks
+
