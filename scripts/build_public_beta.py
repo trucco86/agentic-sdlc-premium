@@ -9,10 +9,10 @@ from pathlib import Path
 import fitz
 if __package__:
     from .build_full_html import build, load_translation_records
-    from .reader_titles import TITLE_FILE, load_titles, title_snapshot
+    from .reader_titles import TITLE_FILE, load_titles, title_snapshot, load_prose, prose_snapshot
 else:
     from build_full_html import build, load_translation_records
-    from reader_titles import TITLE_FILE, load_titles, title_snapshot
+    from reader_titles import TITLE_FILE, load_titles, title_snapshot, load_prose, prose_snapshot
 
 EMAIL = re.compile(r"[\w.+%-]+@[\w.-]+\.[A-Za-z]{2,}")
 SECRET = re.compile(r"(?i)\b(?:gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{25,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----)")
@@ -37,9 +37,18 @@ def validate_authorization(source, manifest, translations, authorization):
             or approval.get("pages") != policy["pages"]
             or approval.get("owner_authorized") is not True):
         raise ValueError("Public beta authorization does not match the source and translation snapshot")
-    if load_titles(source_hash):
-        if approval.get("reader_titles_sha256") != title_snapshot():
+    title_edits = load_titles(source_hash)
+    prose_edits = load_prose(source_hash)
+    if title_edits or approval.get("reader_titles_sha256"):
+        if not title_edits or approval.get("reader_titles_sha256") != title_snapshot():
             raise ValueError("Public beta title revision is not part of the authorized snapshot")
+    if prose_edits or approval.get("reader_prose_sha256"):
+        if not prose_edits or approval.get("reader_prose_sha256") != prose_snapshot():
+            raise ValueError("Public beta prose revision is not part of the authorized snapshot")
+    for edit in title_edits + prose_edits:
+        if any(EMAIL.search(text) or SECRET.search(text) for text in
+               [" ".join(edit["pt_lines"]), edit["en_revised"]]):
+            raise ValueError(f"Potential sensitive information in editorial text page {edit['page']}")
     with fitz.open(source) as doc:
         records = load_translation_records(translations, source_hash, doc)
         for page, unit in records.items():
@@ -81,3 +90,4 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, default=Path("build/public-beta"))
     args = parser.parse_args()
     build_beta(args.source, args.manifest, args.translations, args.authorization, args.output)
+

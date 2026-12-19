@@ -1,0 +1,1804 @@
+{
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "intent": "Naturalize repetitive labels and selected introductory passages while preserving technical meaning and source layout.",
+  "overrides": [
+    {
+      "page": 12,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 12,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 13,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 13,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 15,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 15,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 20,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 20,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 21,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 23,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 23,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 27,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 27,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 28,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 28,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 29,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 29,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 30,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 30,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 33,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 33,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 35,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 35,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 36,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 36,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 37,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 39,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 39,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 42,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 42,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 44,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 44,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 45,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 45,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 46,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 46,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 47,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 47,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 48,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 48,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 49,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 49,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 53,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 54,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 54,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 55,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 55,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 56,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 56,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 58,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 58,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 60,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 60,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 61,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 61,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 63,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 64,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 64,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 65,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 65,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 68,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 68,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 69,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 69,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 70,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 70,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 72,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 72,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 73,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 73,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 74,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 74,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 75,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 75,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 76,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 76,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 77,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 77,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 78,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 78,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 80,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 84,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 84,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 87,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 87,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 89,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 89,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 90,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 90,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 91,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 93,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 93,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 96,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 96,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 97,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 97,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 98,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 98,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 99,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 99,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 101,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 101,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 102,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 102,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 103,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 103,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 104,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 104,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 105,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 105,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 106,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 106,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 107,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 107,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 108,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 108,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 109,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 109,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 110,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 110,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 112,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 112,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 113,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 113,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 115,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 115,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 116,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 117,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 117,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 118,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 118,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 121,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 121,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 123,
+      "kind": "label",
+      "pt_original": "Base técnica e fontes deste capítulo",
+      "pt_lines": [
+        "Referências técnicas"
+      ],
+      "en_original": "Technical foundations and sources for this chapter",
+      "en_revised": "Technical references"
+    },
+    {
+      "page": 130,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 133,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 136,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 139,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 141,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 144,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 148,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 152,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 155,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 158,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Key takeaways",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 213,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 228,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 238,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 246,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 254,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 261,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 266,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 274,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 282,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 286,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 291,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 297,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 303,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 310,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 312,
+      "kind": "label",
+      "pt_original": "Resumo para fixar",
+      "pt_lines": [
+        "Pontos principais"
+      ],
+      "en_original": "Summary for retention",
+      "en_revised": "Key points"
+    },
+    {
+      "page": 10,
+      "kind": "label",
+      "pt_original": "Teste se você entendeu",
+      "pt_lines": [
+        "Questões de revisão"
+      ],
+      "en_original": "Test your understanding",
+      "en_revised": "Review questions"
+    },
+    {
+      "page": 11,
+      "kind": "label",
+      "pt_original": "Teste se você entendeu",
+      "pt_lines": [
+        "Questões de revisão"
+      ],
+      "en_original": "Test your understanding",
+      "en_revised": "Review questions"
+    },
+    {
+      "page": 83,
+      "kind": "label",
+      "pt_original": "Teste se você entendeu",
+      "pt_lines": [
+        "Questões de revisão"
+      ],
+      "en_original": "Test your understanding",
+      "en_revised": "Review questions"
+    },
+    {
+      "page": 83,
+      "kind": "label",
+      "pt_original": "Contexto antes do conceito",
+      "pt_lines": [
+        "Agentes no ciclo de desenvolvimento"
+      ],
+      "en_original": "Context before the concept",
+      "en_revised": "Agents in the development lifecycle"
+    },
+    {
+      "page": 7,
+      "kind": "paragraph",
+      "pt_original": "Esta apostila foi desenhada para quem está entrando agora em AI-assisted e Agentic Software Development, mas precisa chegar a uma visão de engenharia de produção - não apenas aprender a usar uma ferramenta de geração de código.",
+      "pt_lines": [
+        "Este guia é para quem está começando em AI-assisted e Agentic Software",
+        "Development e quer entender como aplicar esses conceitos à engenharia de produção,",
+        "além das ferramentas de geração de código."
+      ],
+      "en_original": "This guide was designed for people who are just getting started with AI-assisted and Agentic Software Development but need to develop a production engineering perspective, not merely learn how to use a code generation tool.",
+      "en_revised": "This guide is for readers starting out in AI-assisted and Agentic Software Development who want to apply these concepts to production engineering beyond code generation tools."
+    },
+    {
+      "page": 7,
+      "kind": "paragraph",
+      "pt_original": "A pergunta que guia o material é simples: o que precisa mudar no sistema de engenharia quando um agente deixa de apenas sugerir código e passa a executar trabalho?",
+      "pt_lines": [
+        "O tema do guia é a mudança no sistema de engenharia quando um agente passa da",
+        "sugestão de código para a execução de tarefas."
+      ],
+      "en_original": "The question guiding this material is simple: what needs to change in the engineering system when an agent moves beyond suggesting code and starts executing work?",
+      "en_revised": "The guide examines how engineering systems change when agents move from suggesting code to executing tasks."
+    },
+    {
+      "page": 10,
+      "kind": "paragraph",
+      "pt_original": "Este capítulo parte do SDLC apresentado na introdução. Agentic SDLC não substitui engenharia de software: ele altera quem executa certas etapas e quais controles precisam existir ao redor dessa execução.",
+      "pt_lines": [
+        "No Agentic SDLC, parte da execução passa das pessoas para os agentes. A",
+        "engenharia de software continua necessária para definir os controles dessa",
+        "execução."
+      ],
+      "en_original": "This chapter builds on the SDLC presented in the introduction. Agentic SDLC does not replace software engineering: it changes who executes certain stages and what controls must surround that execution.",
+      "en_revised": "In Agentic SDLC, agents take over some tasks previously performed by people. Software engineering remains necessary to define the controls around that execution."
+    },
+    {
+      "page": 83,
+      "kind": "paragraph",
+      "pt_original": "Este capítulo parte do SDLC apresentado na introdução. Agentic SDLC não substitui engenharia de software: ele altera quem executa certas etapas e quais controles precisam existir ao redor dessa execução.",
+      "pt_lines": [
+        "No Agentic SDLC, parte da execução passa das pessoas para os agentes. A",
+        "engenharia de software continua necessária para definir os controles dessa",
+        "execução."
+      ],
+      "en_original": "This chapter builds on the SDLC presented in the introduction. Agentic SDLC does not replace software engineering: it changes who executes certain stages and what controls must surround that execution.",
+      "en_revised": "In Agentic SDLC, agents take over some tasks previously performed by people. Software engineering remains necessary to define the controls around that execution."
+    },
+    {
+      "page": 11,
+      "kind": "paragraph",
+      "pt_original": "Este capítulo parte do SDLC apresentado na introdução. Agentic SDLC não substitui engenharia de software: ele altera quem executa certas etapas e quais controles precisam existir ao redor dessa execução.",
+      "pt_lines": [
+        "A diferença operacional está em quem executa cada etapa e quais controles",
+        "delimitam essa execução. A engenharia de software continua necessária."
+      ],
+      "en_original": "This chapter builds on the SDLC presented in the introduction. Agentic SDLC does not replace software engineering: it changes who executes certain stages and what controls must surround that execution.",
+      "en_revised": "The operational difference lies in who executes each stage and which controls govern that execution. Software engineering remains necessary."
+    },
+    {
+      "page": 12,
+      "kind": "paragraph",
+      "pt_original": "Um agente útil não é apenas um prompt longo. Ele opera em ciclos: interpreta objetivo e estado, escolhe uma ação, usa uma tool, observa o resultado e decide o próximo passo. Esse ciclo pode ser limitado por número de turnos, tempo, custo, política ou condição de término.",
+      "pt_lines": [
+        "Um prompt longo não basta. O agente opera em ciclos: interpreta objetivo e estado,",
+        "escolhe uma ação, usa uma ferramenta, observa o resultado e decide o próximo",
+        "passo. O ciclo admite limites de turnos, tempo, custo, política ou critério de término."
+      ],
+      "en_original": "A useful agent is not merely a long prompt. It operates in cycles: it interprets the goal and state, chooses an action, uses a tool, observes the result and decides the next step. This cycle can be limited by turn count, time, cost, policy or a termination condition.",
+      "en_revised": "A long prompt is insufficient. An agent operates in cycles: it interprets the goal and state, chooses an action, uses a tool, observes the result and decides the next step. The cycle can be bounded by turns, time, cost, policy or a termination condition."
+    },
+    {
+      "page": 13,
+      "kind": "paragraph",
+      "pt_original": "Um agente útil não é apenas um prompt longo. Ele opera em ciclos: interpreta objetivo e estado, escolhe uma ação, usa uma tool, observa o resultado e decide o próximo passo. Esse ciclo pode ser limitado por número de turnos, tempo, custo, política ou condição de término.",
+      "pt_lines": [
+        "Um prompt longo não basta. O agente opera em ciclos: interpreta objetivo e estado,",
+        "escolhe uma ação, usa uma ferramenta, observa o resultado e decide o próximo",
+        "passo. O ciclo admite limites de turnos, tempo, custo, política ou critério de término."
+      ],
+      "en_original": "A useful agent is not merely a long prompt. It operates in cycles: it interprets the goal and state, chooses an action, uses a tool, observes the result and decides the next step. This cycle can be limited by turn count, time, cost, policy or a termination condition.",
+      "en_revised": "A long prompt is insufficient. An agent operates in cycles: it interprets the goal and state, chooses an action, uses a tool, observes the result and decides the next step. The cycle can be bounded by turns, time, cost, policy or a termination condition."
+    },
+    {
+      "page": 14,
+      "kind": "paragraph",
+      "pt_original": "Com agentes capazes de implementar, testar e iterar, a qualidade da entrada deixa de ser apenas uma questão documental. Ela passa a influenciar diretamente o que será executado. Um agente eficiente também consegue construir rapidamente a coisa errada quando intent, regras e critérios estão ambíguos.",
+      "pt_lines": [
+        "Quando agentes implementam, testam e iteram, a qualidade das informações de",
+        "entrada influencia diretamente a execução. Ambiguidades na intenção, nas regras e",
+        "nos critérios podem levar à implementação rápida da solução errada."
+      ],
+      "en_original": "With agents capable of implementing, testing and iterating, input quality is no longer merely a documentation issue. It directly influences what will be executed. An efficient agent can also build the wrong thing quickly when intent, rules and criteria are ambiguous.",
+      "en_revised": "When agents implement, test and iterate, the quality of their inputs directly affects execution. Ambiguous intent, rules and criteria can lead to rapid implementation of the wrong solution."
+    },
+    {
+      "page": 18,
+      "kind": "paragraph",
+      "pt_original": "Os primeiros usos de LLMs incentivaram uma lógica simples: melhorar o prompt. Quando sistemas passaram a executar tarefas longas, usar tools e navegar por codebases grandes, o problema deixou de ser apenas “como formular a pergunta” e passou a ser “qual estado do mundo o modelo consegue enxergar em cada decisão”. É daí que Context Engineering ganha relevância.",
+      "pt_lines": [
+        "Nos primeiros usos de LLMs, o foco era melhorar o prompt. Com tarefas longas,",
+        "ferramentas e grandes codebases, tornou-se necessário controlar quais informações",
+        "sobre o estado do sistema chegam ao modelo em cada decisão. Esse é o problema",
+        "que Context Engineering ajuda a resolver."
+      ],
+      "en_original": "Early uses of LLMs encouraged a simple approach: improve the prompt. When systems started to execute long-running tasks, use tools and navigate large codebases, the issue was no longer simply “how to formulate the question” but “what state of the world can the model see at each decision?” This is where Context Engineering becomes relevant.",
+      "en_revised": "Early LLM use focused on improving prompts. Long-running tasks, tools and large codebases made it necessary to control which information about the system state reaches the model at each decision. Context Engineering helps address that problem."
+    },
+    {
+      "page": 45,
+      "kind": "paragraph",
+      "pt_original": "Autonomia não é um interruptor “on/off” nem deve ser atribuída apenas à capacidade do modelo. Ela é consequência de escopo, permissões, reversibilidade, validação, observabilidade e recuperação.",
+      "pt_lines": [
+        "O grau de autonomia depende de escopo, permissões, reversibilidade, validação,",
+        "observabilidade e capacidade de recuperação. A capacidade do modelo, sozinha, não",
+        "determina esses limites."
+      ],
+      "en_original": "Autonomy is not an “on/off” switch, nor should it be attributed solely to the model's capability. It is a consequence of scope, permissions, reversibility, validation, observability and recovery.",
+      "en_revised": "The degree of autonomy depends on scope, permissions, reversibility, validation, observability and recovery. Model capability alone does not determine those limits."
+    },
+    {
+      "page": 58,
+      "kind": "paragraph",
+      "pt_original": "O argumento econômico para agentes não é “gerar mais código”. É mover mais mudança útil pelo sistema, com qualidade aceitável, menos espera humana e custo total controlado. Se review, CI, security ou deployment não escalam, a IA apenas desloca o bottleneck.",
+      "pt_lines": [
+        "O valor econômico dos agentes está na entrega de mais mudanças úteis, com",
+        "qualidade aceitável, menos espera humana e custo total controlado. Sem capacidade",
+        "em review, CI, segurança e deploy, o gargalo apenas muda de lugar."
+      ],
+      "en_original": "The economic argument for agents is not “generate more code.” It is to move more useful change through the system, with acceptable quality, less human waiting time and controlled total cost. If review, CI, security or deployment do not scale, AI merely moves the bottleneck.",
+      "en_revised": "The economic value of agents lies in delivering more useful changes with acceptable quality, less human waiting time and controlled total cost. Without capacity in review, CI, security and deployment, the bottleneck simply moves."
+    },
+    {
+      "page": 63,
+      "kind": "paragraph",
+      "pt_original": "Quando um agente chama tools, a pergunta deixa de ser apenas “quem é o usuário?” e passa a ser “qual workload está executando, em nome de qual principal, com qual autoridade delegada, para qual recurso e por quanto tempo?”. Identidade e autorização precisam ser verificadas fora do modelo.",
+      "pt_lines": [
+        "Ao usar uma ferramenta, é preciso identificar o workload, o principal em cujo nome",
+        "atua, a autoridade delegada, o recurso e a duração da autorização. Identidade e",
+        "autorização devem ser verificadas fora do modelo."
+      ],
+      "en_original": "When an agent calls tools, the question is no longer just “who is the user?” It becomes “which workload is executing, on behalf of which principal, with what delegated authority, for which resource and for how long?” Identity and authorization need to be verified outside the model.",
+      "en_revised": "When an agent uses a tool, identify the workload, the principal it acts on behalf of, the delegated authority, the resource and the duration of authorization. Identity and authorization must be verified outside the model."
+    },
+    {
+      "page": 64,
+      "kind": "paragraph",
+      "pt_original": "LLMOps trata o lifecycle operacional de modelos, prompts, context, routing, evals e telemetry. FinOps conecta consumo a valor e accountability. Em agentes, a unidade econômica útil não é “preço por milhão de tokens”, mas custo total por tarefa/mudança aceita ou por outcome alcançado.",
+      "pt_lines": [
+        "LLMOps gerencia o ciclo operacional de modelos, prompts, contexto, roteamento,",
+        "evals e telemetria. FinOps relaciona consumo, valor e responsabilidade. Meça o custo",
+        "total por tarefa ou mudança aceita, ou por resultado alcançado, além do preço por",
+        "token."
+      ],
+      "en_original": "LLMOps addresses the operational lifecycle of models, prompts, context, routing, evals and telemetry. FinOps connects consumption with value and accountability. For agents, the useful economic unit is not “price per million tokens,” but total cost per accepted task/change or achieved outcome.",
+      "en_revised": "LLMOps manages the operational lifecycle of models, prompts, context, routing, evals and telemetry. FinOps connects consumption with value and accountability. Measure total cost per accepted task or change, or achieved outcome, in addition to token prices."
+    },
+    {
+      "page": 65,
+      "kind": "paragraph",
+      "pt_original": "Este laboratório transforma os conceitos anteriores em uma sequência de implementação. O objetivo não é demonstrar que o agente “consegue codar”, mas provar que uma classe limitada de trabalho atravessa o downstream com qualidade, segurança, rastreabilidade, recuperação e economia aceitáveis.",
+      "pt_lines": [
+        "O laboratório propõe uma sequência de implementação para verificar se uma",
+        "classe limitada de trabalho percorre o downstream com níveis aceitáveis de",
+        "qualidade, segurança, rastreabilidade, recuperação e viabilidade econômica."
+      ],
+      "en_original": "This lab turns the previous concepts into an implementation sequence. The goal is not to demonstrate that the agent “can code,” but to prove that a limited class of work traverses downstream with acceptable quality, security, traceability, recovery and economics.",
+      "en_revised": "This lab lays out an implementation sequence to verify that a limited class of work moves through downstream with acceptable quality, security, traceability, recovery and economics."
+    }
+  ]
+}
