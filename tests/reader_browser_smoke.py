@@ -45,6 +45,14 @@ def main():
                 expect(page.locator('#p2 .mind-map.en')).to_be_visible()
                 expect(page.locator('#p2 .mind-map.pt')).to_be_hidden()
                 assert page.locator('#p2 .mind-map.en .map-topic li').count() == 60
+                if javascript:
+                    page.locator('#p1 .cover-art').scroll_into_view_if_needed()
+                    page.wait_for_function("document.querySelector('#p1 .cover-art').naturalWidth > 0")
+                    assert page.locator('#p1 .cover-art').evaluate("img => img.complete && img.naturalWidth > 800")
+                    for card in page.locator('#p2 .mind-map.en .map-topic').all():
+                        assert card.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), "Map card overflows"
+                    assert page.locator('#p2 .mind-map.en').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                    page.locator('#back-to-toc').click()
                 expect(page.locator('#p3 img.pt')).to_be_hidden()
                 expect(page.locator('#p3 .page-text.en')).to_be_visible()
                 expect(page.locator('#sumario h2 .en')).to_be_visible()
