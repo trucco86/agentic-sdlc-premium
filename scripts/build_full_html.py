@@ -122,9 +122,11 @@ def render_english_page(number, content, v06):
 
 
 def build(source: Path, manifest: Path, output: Path, preview_translations: Path = None,
-          approved_translations: Path = None):
+          approved_translations: Path = None, *, english_only: bool = False):
     if preview_translations is not None and approved_translations is not None:
         raise ValueError("Preview and approved release modes are mutually exclusive")
+    if english_only and preview_translations is None:
+        raise ValueError("English-only file is available only as a local draft preview")
     policy = json.loads(manifest.read_text(encoding="utf-8"))
     if not source.is_file():
         raise ValueError("Source PDF missing")
@@ -149,6 +151,8 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
         if not bookmarks:
             bookmarks = [(1, f"Página {n}", n) for n in range(1, count+1)]
         def bilingual(pt, en):
+            if english_only:
+                return f'<span lang="en" class="en">{html.escape(en)}</span>'
             return f'<span lang="pt-BR" class="pt">{html.escape(pt)}</span>' + (
                 f'<span lang="en" class="en">{html.escape(en)}</span>' if has_english else "")
         toc = "".join(f'<li style="--depth:{min(max(level-1,0),5)}"><a href="#p{p}">'
@@ -156,26 +160,43 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                       for level, title, p in bookmarks)
         profiles = '<div class="profiles"><strong>Cristian Trucco</strong> <a href="https://linkedin.com/in/cristiantrucco">LinkedIn</a> <a href="https://medium.com/@cristianvitortrucco">Medium</a></div>'
         reader_pages = []
+        page_label = "Page" if english_only else "Página"
         for number, page in enumerate(doc, 1):
             # Replace outdated printed index on screen with one canonical web nav.
             if v06 and number == 4:
-                reader_pages.append(f'<section class="page" data-replaced-index="true" id="p4" aria-label="Página 4"><a href="#sumario">{bilingual("Página 4: consultar o sumário navegável", "Page 4: see the interactive table of contents")}</a></section>')
+                reader_pages.append(f'<section class="page" data-replaced-index="true" id="p4" aria-label="{page_label} 4"><a href="#sumario">{bilingual("Página 4: consultar o sumário navegável", "Page 4: see the interactive table of contents")}</a></section>')
                 continue
-            svg = page.get_svg_image(text_as_path=False)
-            encoded = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+            pt_text = ""
+            if not english_only:
+                svg = page.get_svg_image(text_as_path=False)
+                encoded = base64.b64encode(svg.encode("utf-8")).decode("ascii")
+                pt_text = (
+                    f'<img class="pt" src="data:image/svg+xml;base64,{encoded}" width="{round(page.rect.width)}" height="{round(page.rect.height)}" '
+                    f'loading="lazy" decoding="async" alt="Página {number} da apostila">'
+                    f'<div class="page-text pt" lang="pt-BR">{html.escape(page.get_text(sort=True))}</div>')
             en_text = render_english_page(number, translations[number], v06) if has_english else ""
             reader_pages.append(
-                f'<section class="page" id="p{number}" aria-label="Página {number}">'
-                f'<img class="pt" src="data:image/svg+xml;base64,{encoded}" width="{round(page.rect.width)}" height="{round(page.rect.height)}" '
-                f'loading="lazy" decoding="async" alt="Página {number} da apostila">'
-                f'<div class="page-text pt" lang="pt-BR">{html.escape(page.get_text(sort=True))}</div>{en_text}'
-                f'{profiles if v06 and number == 3 else ""}</section>')
+                f'<section class="page" id="p{number}" aria-label="{page_label} {number}">'
+                f'{pt_text}{en_text}{profiles if v06 and number == 3 else ""}</section>')
         pages = "\n".join(reader_pages)
-        selector = (f'<label for="language" class="sr-only">Idioma / Language</label><select id="language"><option value="pt-BR">Português</option><option value="en">English{" (draft)" if preview else ""}</option></select>' if has_english else "")
+        can_switch = has_english and not english_only
+        language_inputs = (
+            '<input class="sr-only language-choice" type="radio" name="language" id="language-pt" value="pt-BR" checked>'
+            '<input class="sr-only language-choice" type="radio" name="language" id="language-en" value="en">'
+            if can_switch else "")
+        selector = (
+            '<div id="language" role="group" aria-label="Idioma / Language">'
+            '<label for="language-pt">Português</label>'
+            f'<label for="language-en">English{" (draft)" if preview else ""}</label></div>'
+            if can_switch else "")
+        mode_button = '<button type="button" id="mode" aria-pressed="false">Modo texto</button>' if not english_only else ""
+        doc_lang = "en" if english_only else "pt-BR"
+        body_attrs = ' class="english-only"' if english_only else ""
+        toc_label = "Table of contents" if english_only else "Sumário"
         notice = '<aside class="draft">' + bilingual("Prévia de validação: tradução textual preliminar. Diagramas e revisão independente pendentes.", "Validation preview: preliminary text translation. Diagram translation and independent reviews pending.") + '</aside>' if preview else ""
-        index = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+        index = f"""<!doctype html><html lang="{doc_lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agentic SDLC Premium | {'Prévia bilíngue' if preview else 'Apostila completa'}</title>
+<title>Agentic SDLC Premium | {'English preview' if english_only else 'Prévia bilíngue' if preview else 'Apostila completa'}</title>
 <style>
 *{{box-sizing:border-box}}html{{scroll-padding-top:110px}}
 body{{margin:0;background:#e5e7eb;color:#182233;font:16px system-ui}}
@@ -184,53 +205,71 @@ header h1{{font-size:16px;margin:0}}form{{display:flex;align-items:center;gap:8p
 header a{{color:white}}#sumario{{background:white;padding:16px;margin-bottom:12px}}#sumario ol{{list-style:none;padding:0}}#sumario li{{padding-left:calc(var(--depth,0)*12px)}}#sumario a{{display:flex;justify-content:space-between;gap:12px;padding:8px;color:#17467a;border-bottom:1px solid #ddd}}
 main{{max-width:1000px;margin:auto;padding:12px 12px 80px}}.page{{margin:0 auto;background:white;position:relative}}
 .page-text{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap;overflow-wrap:anywhere}}
-body.text-mode .page-text.pt,body.english .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:24px;overflow:visible;line-height:1.65}}
-body.text-mode .page img,body.english .pt,.en{{display:none}}body.english .en{{display:revert}}.page img{{display:block;width:100%;height:auto}}body.english .page img{{display:none}}
-body.english .en-cover{{background:linear-gradient(145deg,#08182c,#153e62);color:#f0f7ff;padding:clamp(20px,5vw,55px);white-space:normal}}
+body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:24px;overflow:visible;line-height:1.65}}
+.page img{{display:block;width:100%;height:auto}}body.text-mode .page img,.en{{display:none}}
+#language-en:checked ~ header .pt,#language-en:checked ~ main .pt,#language-en:checked ~ #back-to-toc .pt,#language-en:checked ~ header #mode{{display:none}}
+#language-en:checked ~ header .en,#language-en:checked ~ main .en,#language-en:checked ~ #back-to-toc .en,body.english-only .en{{display:inline}}
+#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}
+#language-en:checked ~ main .pt{{display:none}}
+#language{{display:flex;gap:4px;background:#24354a;padding:4px;border-radius:9px}}#language label{{cursor:pointer;display:block;padding:10px 12px;border-radius:6px;line-height:1.15;font-size:14px}}
+#language-pt:checked ~ header label[for="language-pt"],#language-en:checked ~ header label[for="language-en"]{{background:#fff;color:#101827;font-weight:700}}
+#language-pt:focus-visible ~ header label[for="language-pt"],#language-en:focus-visible ~ header label[for="language-en"]{{outline:2px solid #8fe1ff;outline-offset:3px}}
+#language-en:checked ~ main .en-cover,body.english-only .en-cover{{background:linear-gradient(145deg,#08182c,#153e62);color:#f0f7ff;padding:clamp(20px,5vw,55px);white-space:normal}}
 .en-cover p{{max-width:65ch;margin:0 0 1.2rem}}.en-cover p:nth-child(2){{font-size:clamp(26px,6vw,52px);font-weight:750;line-height:1.1;color:#8fe1ff}}.en-cover p:nth-child(5),.en-cover p:nth-child(6){{background:#ffffff14;border:1px solid #81d9f064;border-radius:12px;padding:16px}}
-body.english .en-map{{background:#f6f9fd;white-space:normal}}.en-map>p:first-child{{color:#31506d;font-weight:650}}.en-map>p:nth-child(2){{font-size:1.25rem}}
+ #language-en:checked ~ main .en-map,body.english-only .en-map{{background:#f6f9fd;white-space:normal}}.en-map>p:first-child{{color:#31506d;font-weight:650}}.en-map>p:nth-child(2){{font-size:1.25rem}}
 .map-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0}}
 .map-topic{{background:white;border:1px solid #c9d9ea;border-top:4px solid #276da1;border-radius:10px;padding:12px;break-inside:avoid}}.map-topic h3{{font-size:1rem;margin:0 0 8px}}.map-topic ul{{list-style:none;padding:0;margin:0;line-height:1.7}}
 .profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}
-.sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+.sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}.language-choice{{position:fixed;top:0;left:0;opacity:0}}
 @media(max-width:600px){{html{{scroll-padding-top:160px}}header h1{{flex-basis:100%}}header{{padding:8px 12px}}main{{padding:4px 4px 80px}}.page{{margin-bottom:0}}#sumario li{{padding-left:calc(var(--depth,0)*6px)}}}}
-@media print{{body.text-mode .page img{{display:block}}header,footer,.page-text,#sumario,#back-to-toc{{display:none}}body.english .page img{{display:none}}body.english .page-text.en{{display:block}}main{{padding:0;max-width:none}}.page{{break-after:page;box-shadow:none;margin:0}}}}
+@media print{{body.text-mode .page img{{display:block}}header,footer,.page-text,#sumario,#back-to-toc{{display:none}}#language-en:checked ~ main .page img{{display:none}}#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}main{{padding:0;max-width:none}}.page{{break-after:page;box-shadow:none;margin:0}}}}
 </style></head>
-<body><header><h1>Agentic SDLC Premium · V0.6 · {count} {bilingual('páginas','pages')}</h1>
-{selector}<button type="button" id="mode" aria-pressed="false">Modo texto</button><form id="jump"><label for="page">{bilingual('Ir à página','Go to page')}</label><input id="page" type="number" min="1" max="{count}" value="1" required><button>{bilingual('Ir','Go')}</button></form></header>
-<main>{notice}<nav id="sumario" aria-label="Sumário"><h2>{bilingual('Sumário','Table of contents')}</h2><ol>{toc}</ol></nav>{pages}</main>
+<body{body_attrs}>{language_inputs}<header><h1>Agentic SDLC Premium · V0.6 · {count} {bilingual('páginas','pages')}</h1>
+{selector}{mode_button}<form id="jump"><label for="page">{bilingual('Ir à página','Go to page')}</label><input id="page" type="number" min="1" max="{count}" value="1" required><button>{bilingual('Ir','Go')}</button></form></header>
+<main>{notice}<nav id="sumario" aria-label="{toc_label}"><h2>{bilingual('Sumário','Table of contents')}</h2><ol>{toc}</ol></nav>{pages}</main>
 <a id="back-to-toc" href="#sumario">↑ {bilingual('Sumário','Contents')}</a>
 <script>
-const mode=document.getElementById("mode"), language=document.getElementById("language");
-mode.addEventListener("click",function(){{const active=document.body.classList.toggle("text-mode");this.setAttribute("aria-pressed",String(active));this.textContent=active?"Modo visual":"Modo texto";}});
+const mode=document.getElementById("mode");
+if(mode)mode.addEventListener("click",function(){{const active=document.body.classList.toggle("text-mode");this.setAttribute("aria-pressed",String(active));this.textContent=active?"Modo visual":"Modo texto";}});
 document.getElementById('jump').addEventListener('submit',function(e){{e.preventDefault();const n=document.getElementById('page').value;const p=document.getElementById('p'+n);if(p){{p.scrollIntoView();history.replaceState(null,'','#p'+n);}}}});
-function applyLanguage(value, preservePage){{
- const current=location.hash && document.getElementById(location.hash.slice(1));
-
- const anchor=[...document.querySelectorAll('.page')].find(p=>p.getBoundingClientRect().bottom>document.querySelector('header').getBoundingClientRect().bottom && p.getBoundingClientRect().top<innerHeight);
- const english=value==='en';document.body.classList.toggle('english',english);document.documentElement.lang=value;
- mode.hidden=english;document.getElementById("sumario").setAttribute("aria-label",english?"Table of contents":"Sumário");
- document.querySelectorAll('.page').forEach((p,i)=>p.setAttribute('aria-label',(english?'Page ':'Página ')+(i+1)));
- if(preservePage&&anchor){{anchor.scrollIntoView();history.replaceState(null,'','#'+anchor.id);}}
- else if(current)current.scrollIntoView();
+const choices=[...document.querySelectorAll('input[name="language"]')];
+function visiblePage(){{
+ return [...document.querySelectorAll('.page')].find(p=>p.getBoundingClientRect().bottom>document.querySelector('header').getBoundingClientRect().bottom && p.getBoundingClientRect().top<innerHeight);
 }}
-if(language){{
- let savedLanguage=null;
- try{{savedLanguage=localStorage.getItem('adlc-language');}}catch(_){{}}
- if(savedLanguage==='en'){{language.value='en';applyLanguage('en',false);}}
- language.addEventListener("change",function(){{
- applyLanguage(this.value,true);
+let pendingAnchor=null;
+function applyLanguage(value, anchor){{
+ document.documentElement.lang=value;
+ document.getElementById("sumario").setAttribute("aria-label",value==='en'?"Table of contents":"Sumário");
+ document.querySelectorAll('.page').forEach((p,i)=>p.setAttribute('aria-label',(value==='en'?'Page ':'Página ')+(i+1)));
+ if(anchor){{anchor.scrollIntoView();try{{history.replaceState(null,'','#'+anchor.id);}}catch(_){{}}}}
+}}
+if(choices.length){{
+ document.getElementById('language').addEventListener('pointerdown',()=>{{pendingAnchor=visiblePage();}});
+ choices.forEach(choice=>{{
+ choice.addEventListener('keydown',()=>{{pendingAnchor=visiblePage();}});
+ choice.addEventListener('change',function(){{
+ if(!this.checked)return;
+ applyLanguage(this.value,pendingAnchor);
+ pendingAnchor=null;
  try{{localStorage.setItem('adlc-language',this.value);}}catch(_){{}}
  }});
+ }});
+ let savedLanguage=null;
+ try{{savedLanguage=localStorage.getItem('adlc-language');}}catch(_){{}}
+ const saved=choices.find(choice=>choice.value===savedLanguage);
+ if(saved){{
+ saved.checked=true;
+ applyLanguage(saved.value,location.hash && document.getElementById(location.hash.slice(1)));
+ }}
 }}
 </script></body></html>"""
         # Never write the release filename when exposing unapproved translations.
-        filename = "preview.html" if preview else "index.html"
+        filename = "english-preview.html" if english_only else "preview.html" if preview else "index.html"
         (output / filename).write_text(index, encoding="utf-8")
         (output / ("preview-manifest.json" if preview else "build-manifest.json")).write_text(
             json.dumps({"source_sha256":policy["sha256"],"pages":count,
-                        "preview":preview,"english_draft_pages":len(translations) if preview else 0,
+                        "preview":preview,"english_only":english_only,"english_draft_pages":len(translations) if preview else 0,
                         "english_approved_pages":len(translations) if approved else 0},indent=2),encoding="utf-8")
         print(f"Generated {filename} with {count} pages in {output}")
 
@@ -243,5 +282,6 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--preview-translations", type=Path, help="Generate local preview.html only; draft, never release")
     mode.add_argument("--approved-translations", type=Path, help="Generate bilingual index.html only after all independent reviews pass")
+    p.add_argument("--english-only", action="store_true", help="Standalone English draft; no language controls or Portuguese artwork")
     a = p.parse_args()
-    build(a.source, a.manifest, a.output, a.preview_translations, a.approved_translations)
+    build(a.source, a.manifest, a.output, a.preview_translations, a.approved_translations, english_only=a.english_only)
