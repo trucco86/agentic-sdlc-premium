@@ -9,6 +9,10 @@ import re
 from pathlib import Path
 
 import fitz
+if __package__:
+    from .reader_titles import load_titles, revise_text, revise_svg, revise_index
+else:
+    from reader_titles import load_titles, revise_text, revise_svg, revise_index
 
 # The canonical V0.6 PDF contains outdated bookmark destinations. These
 # page numbers were checked against the headings in the approved source.
@@ -201,8 +205,11 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                         else load_approved(approved_translations, policy["sha256"], doc) if approved
                         else {})
         v06 = policy["sha256"] == V06_SHA
+        # These web-only edits have not been independently approved for a definitive EN release.
+        title_edits = load_titles(policy["sha256"]) if v06 and not approved else []
         bookmarks, pt_notes, en_notes = reader_structure(
             doc, v06, translations.get(8) if has_english else None)
+        bookmarks = revise_index(bookmarks, title_edits)
         def bilingual(pt, en):
             if english_only:
                 return f'<span lang="en" class="en">{html.escape(en)}</span>'
@@ -228,15 +235,17 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                     f'<div class="editorial-excerpt"><h2>{bilingual("Notas técnicas da página 8", "Technical notes from page 8")}</h2>'
                     f'{pt_excerpt}{en_excerpt}</div></section>')
                 continue
+            edits = [item for item in title_edits if item["page"] == number]
             pt_text = ""
             if not english_only:
-                svg = page.get_svg_image(text_as_path=False)
+                svg = revise_svg(page.get_svg_image(text_as_path=False), edits)
+                revised_pt = revise_text(page.get_text(sort=True), edits, "pt")
                 encoded = base64.b64encode(svg.encode("utf-8")).decode("ascii")
                 pt_text = (
                     f'<img class="pt" src="data:image/svg+xml;base64,{encoded}" width="{round(page.rect.width)}" height="{round(page.rect.height)}" '
                     f'loading="lazy" decoding="async" alt="Página {number} da apostila">'
-                    f'<div class="page-text pt" lang="pt-BR">{html.escape(page.get_text(sort=True))}</div>')
-            en_text = render_english_page(number, translations[number], v06) if has_english else ""
+                    f'<div class="page-text pt" lang="pt-BR">{html.escape(revised_pt)}</div>')
+            en_text = render_english_page(number, revise_text(translations[number], edits, "en"), v06) if has_english else ""
             reader_pages.append(
                 f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
                 f'{pt_text}{en_text}{profiles if v06 and number == 3 else ""}</section>')
@@ -363,7 +372,7 @@ if(choices.length){{
         (output / ("english-manifest.json" if public_beta and english_only else "build-manifest.json" if public_beta else "preview-manifest.json" if preview else "build-manifest.json")).write_text(
             json.dumps({"source_sha256":policy["sha256"],"pages":count,
                         "preview":preview,"public_beta":public_beta,"english_only":english_only,"toc_links":len(bookmarks),
-                        "single_index":True,"replaced_source_index_pages":[4,8] if v06 else [],"english_draft_pages":len(translations) if preview else 0,
+                        "single_index":True,"title_overrides":len(title_edits),"replaced_source_index_pages":[4,8] if v06 else [],"english_draft_pages":len(translations) if preview else 0,
                         "english_approved_pages":len(translations) if approved else 0},indent=2),encoding="utf-8")
         print(f"Generated {filename} with {count} pages in {output}")
 
