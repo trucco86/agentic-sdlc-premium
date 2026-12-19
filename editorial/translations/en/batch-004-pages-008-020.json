@@ -82,11 +82,12 @@
     {
       "page": 19,
       "source_text_sha256": "dd701301fa3f5496c953b79172caecd192a533bc05bf4195d64782840a634f00",
-      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nContext Engineering\n\nDecision map: useful context\n\nREASONING SEQUENCE\n\n1 Goal and criteria\n2 Versioned sources\n3 Selective retrieval\n4 Minimum context\n5 Output validation\n\nAPPLIED CASE\nA checkout change needs the current contract, tests and policy, not the entire repository.\n\nPRACTICE\nExercise: which three sources should be included in context, and which should be excluded?\n\nCristian Trucco | cristianvitortrucco@gmail.com",
+      "translated_text": "VISUAL GUIDE / AGENTIC SDLC PREMIUM\n\nContext Engineering\n\nDecision map: useful context\n\nREASONING SEQUENCE\n\n1 Goal and criteria\n2 Versioned sources\n3 Selective retrieval\n4 Minimum context\n5 Output validation\n\nAPPLIED CASE\nA checkout change needs the current contract, tests and policy, not the entire repository.\n\nPRACTICE\nExercise: which three sources should be included in context, and which should be excluded?\n\nCristian Trucco",
       "author": "chatgpt-translation",
       "reviews": {},
       "source_notes": [
-        "All five nodes and example/exercise were checked against the rendered source. English visual layout is not yet created or reviewed."
+        "All five nodes and example/exercise were checked against the rendered source. English visual layout is not yet created or reviewed.",
+        "Author contact email omitted from English draft, consistent with later batches; public professional profiles are linked in the web reader. Author attribution retained."
       ]
     },
     {
