@@ -1,0 +1,264 @@
+{
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "language": "en",
+  "units": [
+    {
+      "page": 301,
+      "source_text_sha256": "fe43f40e7d0d65cbc967f2bf04a91366b214acf2b34942fec2e7b5584847ee2b",
+      "translated_text": "AGENTIC SDLC / PROGRESSIVE LEARNING PATH | LESSON 75 · 02 NOV 2026\n\n3. Terminology and validity contract\n\nTerm | Operational definition\nEvidence binding | Bind tests and approval to head SHA, base SHA, and policy.\nStale approval | Approval that has lost validity after a change to the diff or base.\nEvidence TTL | Maximum allowed time since last verification.\nPolicy drift | Rule change between verification and integration.\nRevalidation trigger | Event requiring one or more checks to be repeated.\nFail-closed | Block when evidence is missing or mismatched.\n\n4. Invalidation matrix\n\nNew commit in PR: dismiss approval bound to previous diff and repeat affected tests. New base: revalidate compatibility in the combined result. New policy version: rerun gate. Expired TTL: obtain recent evidence. Payment contract failed: block without automatic exception.\n\nGitHub documents stale approval dismissal and strict checks; merge queues test the result against the current base and changes already queued. TTL and policy-version invalidation are proposals of this architecture, not native features attributed to GitHub.\n\nCristian Trucco | Agentic SDLC Premium | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Terminology and invalidation rules retained; official GitHub behavior and proposed policy distinguished.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 302,
+      "source_text_sha256": "c9975b44cc0af01368c9110d5b597795dda5b8debc2f75ce3d1ee157866cf83e",
+      "translated_text": "AGENTIC SDLC / PROGRESSIVE LEARNING PATH | LESSON 75 · 02 NOV 2026\n\n5. Java example: checkout and payment authorization\n\nAn idempotency change passed the contract test, but another PR modified the base before merge. The gate compares current context with the context that generated the evidence.\n\nCore Java policy (the original states that the full laboratory is in a separate .java file):\n\nrecord Evidence(String head, String base, String policy,\n                Instant verifiedAt, boolean paymentOk,\n                boolean reviewerOk) {}\n\nboolean eligible(Evidence e, Context c) {\n    Duration age = Duration.between(e.verifiedAt(), c.now());\n    return e.head().equals(c.head())\n        && e.base().equals(c.base())\n        && e.policy().equals(c.policy())\n        && !age.isNegative()\n        && age.compareTo(c.maxAge()) <= 0\n        && e.paymentOk() && e.reviewerOk();\n}\n\nLaboratory: the original reports eight scenarios executed in OpenJDK 21 with Java 25-compatible syntax: valid evidence; changed commit; changed base; changed policy; expired TTL; future timestamp; failed payment contract; independent review missing.\n\n6. Downstream application\n\nIn the foundation, the orchestrator records an Evidence Manifest per task with identifiers for diff, base, policy, tests, and review. Before integrating, the Freshness Gate compares the manifest with current state and requests only necessary revalidations, always preserving mandatory controls.\n\nExample: an agent changes the discount rule in checkout; after a parallel merge in the promotions service, prior integration evidence cannot be reused without revalidating the combined contract.\n\nCristian Trucco | Agentic SDLC Premium | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Java excerpt and original report of eight OpenJDK 21 scenarios preserved, not reexecuted.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 303,
+      "source_text_sha256": "f4c977e55bda041d23e2ac2b23b05ed7f1eb523039ef191d3d2590f09058af55",
+      "translated_text": "AGENTIC SDLC / PROGRESSIVE LEARNING PATH | LESSON 75 · 02 NOV 2026\n\n7. Executive implication and metrics\n\nIn digital channels, the concern is not only increasing agent throughput. It is preventing technically approved changes from being integrated into a reality that has already changed. The hidden cost appears as rework, payment incidents, and waiting for review.\n\nMetrics: percentage of evidence invalidated by context changes; average revalidation time; failure rate after merge; merge queue waiting time; cost per successful change. The executive decision is to calibrate rigor by criticality without turning arbitrary TTL into bureaucracy.\n\n8. Primary sources described in the original as verified on 02/11/2026\n\n1. GitHub Docs | About protected branches: stale approvals, strict checks, and base updates.\n2. GitHub Docs | Managing a merge queue: checks against the merge group and current base.\n3. GitHub Docs | Events that trigger workflows: merge_group event and integration group SHA.\n\nLimitation: TTL policy, manifest, and invalidation by policy drift are architectural decisions proposed in this lesson; cited documentation supports official review and integration mechanisms, not the complete gate design.\n\nSummary for retention\n\n1. Valid evidence does not mean current evidence.\n2. The validity contract must bind commit, base, policy, and verification time.\n3. Changes to diff or base may invalidate previous approvals and tests.\n4. Selective revalidation reduces rework, but critical contracts remain mandatory.\n5. The agent proposes; the independent gate decides; merge occurs only with current evidence.\n\nImmediate application: incorporate a Freshness Gate into the checkout downstream path, measuring revalidation cost per accepted change.\n\nCristian Trucco | Agentic SDLC Premium | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Original source names and date retained; no literal URLs in original and none invented.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 304,
+      "source_text_sha256": "67eeec63bc38c91b6ad03fa446bf26ba28b0840d42eeddb09313b9ca68d5ddff",
+      "translated_text": "LESSON 75 | VISUAL LABORATORY\n\nEvidence Freshness & Approval Invalidation\n\nPractical application aligned with lesson content.\n\nVERIFICATION FLOW\n\n1. Approval\n2. Context change\n3. Invalidation\n4. New tests\n5. New decision\n\nCHECKOUT EXAMPLE\n\nChange to integration base after acceptance.\n\nACCEPTANCE CRITERION\n\nNo old approval authorizes a different commit or policy.\n\nEXERCISE: which change requires new human approval?\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as ordered labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 305,
+      "source_text_sha256": "1e5fee7ecf3c9f1b55e2d20ff7c9ca475930fc5ba302a1b54dff8585143a858c",
+      "translated_text": "PROGRESSIVE LEARNING PATH · LESSON 76\n\nConsumer-Driven Contract Testing\n\nCompatibility between checkout and payments before promoting changes produced by agents.\n\nToday's problem. An agent changes the payment adapter. Unit tests pass, but the new response removes paymentId, a field used by the activation journey. Provider deployment may break the consumer even without a compilation error.\n\nObjective. Understand how the consumer defines verifiable expectations, the provider validates them, and the platform blocks incompatible version combinations.\n\nConnection to previous lessons. Lesson 74 addressed published artifact identity; Lesson 75 addressed temporal validity of evidence. Now we study functional compatibility between services, a different dimension of quality.\n\nBy the end, you should be able to:\n\n1. Distinguish an API contract from an end-to-end test.\n2. Design a compatibility gate between consumers and providers.\n3. Apply the approach in payments, retry, and activation.\n4. Define adoption and risk metrics for leadership.\n\nAGENTIC SDLC / LESSON 76 / 03 NOV 2026 | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Lesson opening problem and objectives retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 306,
+      "source_text_sha256": "3c444290e45b404a5eb2d9e141f775d01695e38b739c52462af1e236d3d76e54",
+      "translated_text": "1. Concept and terminology\n\nIn Consumer-Driven Contract Testing (CDC), the consumer makes explicit the API interactions on which it depends. A contract artifact is generated and verified against the provider implementation. The goal is to discover incompatibilities early without requiring a complete integrated environment for each change.\n\nA contract is not the same as an OpenAPI specification. OpenAPI describes the interface and may support schema validation. CDC records concrete consumer expectations and compares them with actual versions of the provider. The two mechanisms are complementary.\n\nTerms you need to master\n\nConsumer | Service that depends on the API. Example: checkout-web.\nProvider | Service that implements the API. Example: payment-service.\nInteraction | Expected request and response in a scenario.\nProvider State | Controlled precondition for reproducing a scenario during verification.\nPact Broker / Matrix | Registry of contracts, versions, and compatibility results.\nCan-I-Deploy | Compatibility query for a version and target environment.\n\n2. Verification architecture\n\nAgent: changes checkout → Contract: consumer → Broker: versions → Verification: provider → Matrix: compatible? → Gate: can-i-deploy → Release: + journey\n\nEvidence: versioned contract + provider verification + deployed versions\n\nThe agent may produce the change and suggest new scenarios; provider verification and promotion decision must run through independent mechanisms. The contract must be associated with actual component versions, not merely the branch name.\n\nAGENTIC SDLC / LESSON 76 / 03 NOV 2026 | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Architecture converted to structured labels; Pact-specific claims translated as written.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 307,
+      "source_text_sha256": "80fefdcc01a54078a2b94777bdf5e3f1fbfc64586cb5bff9a19939d27f836673",
+      "translated_text": "3. Java example: checkout and payments\n\nHypothetical platform contract: POST /payments requires an idempotency key. On authorization, it returns 201 with paymentId and status. On decline, it returns 402 with code and retryable. These are laboratory conventions, not universal HTTP rules.\n\nEducational verifier excerpt (Java 21+, compatible with Java 25)\n\nrecord Contract(int expectedStatus, Set<String> requiredFields) {}\n\nrecord PaymentResponse(int httpStatus, Map<String,String> body) {}\n\nstatic boolean matches(Contract expected, PaymentResponse actual) {\n    return actual.httpStatus() == expected.expectedStatus()\n        && actual.body().keySet().containsAll(expected.requiredFields());\n}\n\n// Example: checkout needs paymentId and status.\n\nvar success = new Contract(201, Set.of(\"paymentId\", \"status\"));\n\nvar response = new PaymentResponse(201,\n    Map.of(\"paymentId\", \"pay-873\", \"status\", \"AUTHORIZED\"));\n\nassert matches(success, response);\n\nWhat does this code demonstrate? The test fails if the provider changes HTTP status or removes a required field. The laboratory also verifies idempotent replay, typed declines, and compatibility between versions.\n\nTechnical limitation. This is a local simulator, without external dependencies. It does not generate Pact files, execute HTTP requests, or verify a real provider. In production, use Pact JVM/JUnit 5 or Spring Cloud Contract with provider verification.\n\nExample of evidence the gate must require\n\nContract checkout-web@12 → payment-service@8 verified: PASS. Contract checkout-web@12 → payment-service@9 verified: FAIL. A compatibility matrix prevents promotion of the second combination.\n\nReported laboratory execution: 8/8 checks PASS in OpenJDK 21. The original states that complete code was delivered separately, with javac and java commands.\n\nAGENTIC SDLC / LESSON 76 / 03 NOV 2026 | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Java example and reported 8/8 checks retained; not reexecuted; hypothetical HTTP status convention explicitly preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 308,
+      "source_text_sha256": "39f9ff8fed154b548e8d3e001087024bd0fa3180b342e0a78f025ee3ea26f548",
+      "translated_text": "4. Downstream application\n\nIn Agentic SDLC downstream, an agent modifies code, but the contract is produced from actual consumer needs and verified by an independent pipeline. The change only proceeds if the provider version remains compatible with deployed consumer versions.\n\nApplication in the D2C journey\n\nCheckout Web / App / TV. Consumers with distinct publication cycles: maintain contracts per supported version and cover essential authorization fields.\n\nPayments and partners. Verify semantics of declines, idempotency, payment status, correlation, and retry policy, not merely the happy-path schema.\n\nActivation and post-sale. Ensure that events and responses contain identifiers needed to complete subscription, entitlement, and reconciliation.\n\nPromotion gate. Query the compatibility matrix for the target environment; do not promote merely because the current consumer passed locally.\n\n5. Executive implication\n\nThe objective is not to add another test suite. It is to reduce reliance on coordinated releases among squads and partners, keeping changes small and reversible. The gain needs to be demonstrated in production, not inferred from the number of written contracts.\n\nProposed indicators\n\nCritical contract coverage | % of critical checkout/payment interactions covered and verified.\nCompatibility gate pass rate | % of version combinations eligible for promotion.\nPre-production breaking changes | Incompatible changes detected before deployment.\nChange failure rate by integration | Incidents attributed to service incompatibility.\nCost per Successful Change | Total cost of delivering a stable change with evidence.\n\nRecommended decision: begin with one critical payment authorization contract, with one consumer and one provider; automate verification in the PR; only then expand to cancellation, refund, activation, and partners.\n\nAGENTIC SDLC / LESSON 76 / 03 NOV 2026 | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Proposed metrics and D2C examples translated.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 309,
+      "source_text_sha256": "20cb90534970b8d9ece8f1472eea69dd7509de3f8b1a20c8cb647eda98e921b3",
+      "translated_text": "LESSON 76 | VISUAL LABORATORY\n\nConsumer-Driven Contract Testing\n\nPractical application aligned with lesson content.\n\nVERIFICATION FLOW\n\n1. Consumer\n2. Contract\n3. Provider\n4. Verification\n5. Compatibility\n\nCHECKOUT EXAMPLE\n\nPayment response loses paymentId.\n\nACCEPTANCE CRITERION\n\nBlock deployment if the contract required by activation is broken.\n\nEXERCISE: how can you prove that paymentId remains compatible?\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual laboratory translated as ordered labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 310,
+      "source_text_sha256": "3b35d54e10e2e3a44b2f355b3cbc0d8aab3709222fe0cd7ea97ced3266ed113d",
+      "translated_text": "6. Primary sources described in the original as verified\n\nConsulted on 03/11/2026 according to the original. The sources underpin CDC, provider verification, compatibility between versions, and API description. The checkout example and metrics are educational proposals, not functionality automatically offered by the tools.\n\nPact | Consumer JUnit 5\nHow consumer tests produce contracts in Java.\nhttps://docs.pact.io/implementation_guides/jvm/consumer/junit5\n\nPact | Provider JUnit 5\nHow the provider verifies contracted interactions.\nhttps://docs.pact.io/implementation_guides/jvm/provider/junit5\n\nPact Broker | Can I Deploy\nCompatibility matrix and promotion decision.\nhttps://docs.pact.io/pact_broker/can_i_deploy\n\nSpring Cloud Contract | CDC\nStubs by consumer and versioned contracts.\nhttps://docs.spring.io/spring-cloud-contract/reference/project-features-stubrunner/stub-runner-stubs-per-consumer.html\n\nOpenAPI Specification 3.1.1\nStandardized description of HTTP interfaces; complementary to CDC.\nhttps://spec.openapis.org/oas/v3.1.1.html\n\nSummary for retention\n\n- The consumer makes explicit what it actually uses; the provider demonstrates compatibility with that contract.\n- OpenAPI describes the API; CDC verifies concrete consumer expectations. They are complementary.\n- A green unit test does not prove that a change preserves contracts between services.\n- Deployment decisions depend on the combination of deployed versions, not just the current branch.\n- For checkout, idempotency, declines, and activation identifiers are relevant invariants.\n- Executive value is reducing integration incidents and coordinated releases while measuring stable changes.\n\n10-minute exercise: choose the payment authorization response used by checkout. List three mandatory fields, two business errors, and one idempotency rule. Which change would break the journey without breaking compilation?\n\nAGENTIC SDLC / LESSON 76 / 03 NOV 2026 | 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "References and source verification date preserved without independent verification.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 311,
+      "source_text_sha256": "b1fde1337c632c70b33913f3405b502ec2248330ff61f26ebebc96188a156a79",
+      "translated_text": "Agentic SDLC | Lesson 77\n\n04/11/2026 | Supply Chain Risk Gates: how to prevent agents from introducing vulnerable dependencies into checkout.\n\n1. Concept\n\nAgents accelerate implementation, but may also add libraries, plugins, and images without evaluating supply chain risk. A Supply Chain Risk Gate evaluates the dependency delta and evidence of vulnerability, license, provenance, and criticality before merge.\n\nDo not confuse this with contract tests (Lesson 76): here we verify third-party components, not compatibility between APIs.\n\n2. Reference architecture\n\nAgent PR → Dependency diff → CycloneDX SBOM → SCA/Advisories → Risk policy → Contextual human review → Merge gate → Continuous monitoring.\n\nThe policy may block new known critical vulnerabilities, require justification for exceptions, and record waiver expiration. SBOM is an inventory of components; it does not by itself guarantee application safety.\n\n3. Terminology\n\nSBOM: structured list of components. SCA: software composition analysis. Transitive dependency: dependency brought in by another library. VEX: contextual statement about exploitability of vulnerabilities. Risk waiver: documented exception with deadline and owner. Dependency delta: components added, removed, or updated in a change.\n\n4. Java example: checkout\n\nA checkout change adds an HTTP client library. The policy below is an educational simulation; in production, the engine must consume authenticated scanner results and inventory data.\n\nrecord Finding(String component, int cvss10, boolean newDependency,\n               boolean approvedException) {}\n\nstatic boolean canMerge(java.util.List<Finding> findings) {\n    return findings.stream().noneMatch(f ->\n        f.newDependency() && f.cvss10() >= 90 && !f.approvedException());\n}\n\n// Example: CVSS 9.8 represented as 98 -> blocks merge.\nvar findings = java.util.List.of(\n    new Finding(\"checkout-http-client\", 98, true, false));\nSystem.out.println(canMerge(findings)); // false\n\nThe code does not query real CVE, EPSS, or CVSS data and was not executed in the original session. The value 90 is an illustrative policy; CVSS alone does not determine remediation priority.\n\n5. Downstream application",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative CVSS policy and Java example retained; original expressly says code not executed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 312,
+      "source_text_sha256": "1bd97868a331eee40eb5e9bce5c7efa65b237e505b6cabe1e97c9d67fffd92a9",
+      "translated_text": "In the checkout flow: agent proposes dependency → CI generates SBOM and compares it against main → scanner identifies risk → guardrail blocks or requires an exception with owner → QA validates payment, idempotency, and rollback tests → observability monitors already-deployed components. Include Web, apps, and payment services according to their respective stacks.\n\n6. Executive implication\n\nThe measure of value is not alert count, but reduction of new risk introduced per change with sustainable lead time. Track: % of PRs with evaluated dependency delta, new critical vulnerabilities blocked, resolution time, expired exceptions, cost per safe change, and false-positive rate. Separate metrics by criticality of payment journey.\n\n7. Primary sources described in the original as verified on 04/11/2026\n\nGitHub | Reviewing dependency changes in a pull request:\nhttps://docs.github.com/en/pull-requests/how-tos/review-pull-requests/reviewing-dependency-changes-in-a-pull-request\n\nGitHub | Configuring the dependency review action:\nhttps://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/manage-your-dependency-security/configure-dependency-review-action\n\nOWASP | Dependency-Track: https://owasp.org/projects/dependency-track\n\nOWASP | Dependency-Check: https://owasp.org/projects/dependency-check\n\nSummary for retention\n\n1. The agent must not introduce dependencies without traceability.\n2. SBOM inventories; SCA analyzes known risks.\n3. The gate evaluates the delta and blocks risks according to contextual policy.\n4. Exceptions require owner, justification, and deadline.\n5. Downstream security must be monitored after merge, as new vulnerabilities may emerge later.",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Continuation of page 311; two long GitHub URLs reconstructed from visible line wraps; not independently verified.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 313,
+      "source_text_sha256": "eec1b0d02ccd6aa63df13629feee74d9a5b73d84135879670299dac6a1f5ff3b",
+      "translated_text": "LESSON 77 | VISUAL LABORATORY\n\nSupply Chain Risk Gates\n\nPractical application aligned with lesson content.\n\nVERIFICATION FLOW\n\n1. New dependency\n2. SBOM/delta\n3. Vulnerability/license\n4. Gate\n5. Exception\n\nCHECKOUT EXAMPLE\n\nAgent adds a library to checkout.\n\nACCEPTANCE CRITERION\n\nBlock new critical risk without a traceable exception.\n\nEXERCISE: which new dependency should block merge?\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as ordered labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 314,
+      "source_text_sha256": "7ea4f7d49e6ebfea0f3d02d7c2d06aae362fc0e36ad0d880463e9fbf1e695216",
+      "translated_text": "Visual booklet | Agent and QA architecture\n\nV0.6, educational expansion. Integrated complementary material, preserving all original V0.5 pages. The diagrams represent reference architectures, not production systems.\n\nHLD: the versioned specification is the source of truth. The orchestrator invokes tools, collects evidence, and forwards decisions to a verifiable gate.\n\nSpec + acceptance\n  |\nQA orchestrator\n  |-- Playwright / UI\n  |-- Java / API\n  |-- Contract tests\n\nHow to study: identify which decisions are probabilistic and which are deterministic. The agent may propose scenarios, but cannot declare a test passed without evidence.",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered source diagram inspected; hierarchy retained as structured labels.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 315,
+      "source_text_sha256": "1ddec43b5bc25aa71d0c042f3eb843d5bbd9ba6e7c8ed94d34fd46780a1bf50e",
+      "translated_text": "Java example | Checkout idempotency\n\nProblem: the customer repeats confirmation after a timeout. An incorrect implementation may charge twice. The contract must ensure a consistent outcome for the same key and payload.\n\nrecord PaymentRequest(String orderId, long cents) {}\nrecord PaymentResult(String status, String transactionId) {}\n\ninterface PaymentGateway {\n  PaymentResult charge(PaymentRequest request,\n                       String idempotencyKey);\n}\n\n// Mandatory cases:\n// 1. Same key and payload: same transactionId.\n// 2. Same key and different payload: conflict error.\n// 3. Timeout: reconcile before retrying.\n// 4. Logs: no PAN, CVV, or sensitive data.\n\nExercise: implement an in-memory gateway and JUnit tests for the four scenarios. Use one key per payment intent, persist association between key and outcome, and document concurrency handling.\n\nAcceptance criterion: no duplicate transactions, explicit conflict for differing payload, and reproducible test evidence. This excerpt defines interfaces and scenarios, not a complete implementation.",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Java interface and mandatory cases retained; translated comments; not executed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 316,
+      "source_text_sha256": "b556d11736fa238c9464061ba6c921b9341f0b8583f427b531687dcd40985def",
+      "translated_text": "Release Decision Graph | Auditable decision\n\nThe agent produces hypotheses and evidence. The pipeline applies objective rules to decide whether a version can be promoted.\n\nBuild + QA suite\n  |\nValid evidence?\n  |-- No: block / correct\n  |-- Yes: controlled approval\n\nSuggested gates: critical tests passed, compatible contracts, acceptance criteria coverage, no secrets in logs, signed artifacts, and evidence within the defined validity period.\n\nReview question: which decision must remain human? In payments, exceptions that change financial risk or release policy require an identified owner and audit trail.\n\nReferences for further study: OpenAPI Specification, OWASP ASVS, JUnit 5 documentation, and Playwright documentation. Check versions and recommendations applicable to your environment.",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered source decision graph inspected; yes/no decisions retained; source lists references without URLs.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 317,
+      "source_text_sha256": "5dd437225e551d21261445cb5398040ba0eea92b70b06dcc1832a7d028d6c7e9",
+      "translated_text": "VISUAL ATLAS / 01\n\nHLD: agents and checkout validation\n\nFrom specification to auditable evidence\n\nVersioned spec + acceptance\n  |\nAgent orchestrator\n  |-- UI / Playwright --|\n  |-- API / Java -------|--> Evidence + CI Gate\n  |-- Contracts -------|\n\nHOW TO INTERPRET\n\nThe agent proposes scenarios; the pipeline executes reproducible checks.\nAcceptance criteria and contracts are versioned sources of truth.\nThe release gate does not depend only on the model's opinion.\n\nCristian Trucco | Agentic SDLC Premium | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered source diagram inspected; branches and convergence to CI gate preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 318,
+      "source_text_sha256": "9d5f6c2e1ca2174999a119c718daa847d3986e77d42b7cb4d7bc10edbea4542c",
+      "translated_text": "VISUAL ATLAS / 02\n\nSequence: idempotent payment\n\nWhat happens when a customer repeats a charge after a timeout\n\nParticipants: Customer | Checkout | Gateway | Persistence\n\n1. Customer → Checkout: Confirm\n2. Checkout → Gateway: Key + payload\n3. Gateway → Persistence: Query key\n4. Persistence → Gateway: Previous result\n5. Gateway → Checkout: Same ID\n6. Checkout → Customer: Response\n\nESSENTIAL TESTS\n\nSame key and payload: same outcome, no new transaction.\nSame key and different payload: explicit conflict.\nTimeout: query state before repeating the operation.\n\nCristian Trucco | Agentic SDLC Premium | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered source sequence diagram inspected; participants and six directions/steps preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 319,
+      "source_text_sha256": "8b26a4dd870152e5b5ef9652d5d1658de3d475992a06a02d7516c2b05071fbc0",
+      "translated_text": "VISUAL ATLAS / 03\n\nJava: contract + tests\n\nEducational code to implement and verify behavior\n\nrecord PaymentRequest(String orderId, long cents) {}\nrecord PaymentResult(String status, String transactionId) {}\n\ninterface PaymentGateway {\n  PaymentResult charge(PaymentRequest request,\n                       String idempotencyKey);\n}\n\n// Contract test (JUnit pseudocode):\n\nvar first = gateway.charge(request, \"key-123\");\nvar retry = gateway.charge(request, \"key-123\");\n\nassertEquals(first.transactionId(), retry.transactionId());\n\n// Same key + different payload must return conflict.\n\nWHY THIS MATTERS\n\nNetwork retries must not create duplicate charges.\nA real implementation requires persistence, atomicity, and concurrency.\nThe example shows the contract; it is not a production-ready gateway.\n\nPRACTICE EXERCISE\n\nImplement an in-memory fake and three regression tests.\nRecord the expected result and evidence generated by each test.\n\nCristian Trucco | Agentic SDLC Premium | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered page inspected; Java interface and JUnit pseudocode preserved with translated comments; not executed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 320,
+      "source_text_sha256": "0d5b19a0c239d46d810ff34c6ab2a6afe659b46cd018e63a896f2fa2bcd06c8c",
+      "translated_text": "VISUAL ATLAS / 04\n\nRelease Decision Graph\n\nSeparating agent judgment and publication policy\n\nBuild + tests + evidence\n  |\nObjective criteria met?\n  |-- NO: block and correct\n  |-- YES: approve with audit trail\n\nMINIMUM GUARDRAILS\n\nCoverage of acceptance criteria, contracts, security, and traceability.\nExceptions require an owner, justification, and defined validity.\nLogs and evidence must not expose sensitive payment data.\n\nDISCUSSION QUESTION\n\nWhich release exceptions can be automated and which require a human?\n\nCristian Trucco | Agentic SDLC Premium | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered source decision graph inspected; yes/no branches retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 321,
+      "source_text_sha256": "2b6a1f1ddfdf68c7606bc53ea565acfeeaee50eab04324feb26e398a843d757a",
+      "translated_text": "VISUAL LABORATORY | ORCHESTRATION\n\nFrom intent to evidence\n\nEducational example: an agent validates a payment journey before release.\n\n1. Planner\nInterprets acceptance criterion and generates a verification plan.\n\n2. Harness\nControls state, permissions, timeout, and traceability.\n\n3. Tools\nMCP or authorized APIs: sandbox, logs, and tests.\n\nExecution contract\n\nInput: scenarioId, idempotencyKey, budget, and context. Output: status, evidenceIds, traceId, and decision. The agent does not modify production without authorization.\n\nEXECUTION SEQUENCE\n\n1. Prepare\nCreate synthetic data and record traceId.\n\n2. Execute\nCall checkout API in an isolated environment.\n\n3. Observe\nCapture response, events, and final state.\n\n4. Decide\nCompare acceptance criteria against evidence.\n\nRULE: absence of evidence does not equal a passing test.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM V0.6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered source diagram inspected; execution contract and sequence retained.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 322,
+      "source_text_sha256": "569a22cb11a085492b11f3c72834329ade55c0e06a919ace7af7f6b1a8e0bc15",
+      "translated_text": "PRACTICAL LABORATORY | JAVA + QA\n\nFailures the agent must prove\n\nNegative scenarios and objective release criterion.\n\nILLUSTRATIVE CONTRACT (JAVA PSEUDOCODE)\n\nrecord CheckResult(boolean passed, String traceId,\n                   List<String> evidenceIds) {}\n\nCheckResult verify(PaymentScenario s) {\n  var first = gateway.charge(s.idempotencyKey());\n  var retry = gateway.charge(s.idempotencyKey());\n  return assertSingleCapture(first, retry);\n}\n\nTEST MATRIX\n\nScenario | Condition | Expected result\nTimeout after capture | Retry with same key | Single capture\nDuplicate webhook | Event redelivery | Single activation\nAuthorization failure | Payment declined | No activation\nMissing evidence | Log or trace unavailable | Release blocked\n\n20-MINUTE EXERCISE\n\nImplement a replay test with the same idempotencyKey. Attach traceId, capture confirmation, and subscription state. Block release when evidence is missing.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM V0.6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered source matrix inspected; each negative scenario paired with condition and expected outcome.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 323,
+      "source_text_sha256": "951832e7f743fca9e50e5d76af9585d371e5d23138cf989dcb3d13c6246100bc",
+      "translated_text": "AGENTIC SDLC | PREMIUM EDITION V0.6\n\nQUICK SUMMARY FOR RETENTION\n\nCross-cutting synthesis of the learning path: agentic maturity depends on evidence, control, and outcomes, not only generation speed.\n\n01. Autonomy is a consequence of readiness, contract, risk, and evidence.\n02. Harness and golden paths make the execution environment understandable and verifiable.\n03. Identity, authorization, and sandbox limit capabilities and side effects.\n04. Tests verify software; evals verify agentic behavior.\n05. Context, state, and memory are distinct concepts; state must survive the agent.\n06. The platform controls WIP, concurrency, merge queue, and integration capacity.\n07. Evidence Contracts connect changes to gates and auditable decisions.\n08. Model routing must respect quality, latency, security, and budget.\n09. Selective Verification requires measurement of false negatives through Shadow Validation.\n10. Release Integrity links commit, digest, attestation, tests, canary, and readback.\n11. FinOps must measure cost per reliable change, not merely tokens consumed.\n12. Learning from incidents and reviews must become an executable mechanism.\n13. Executive success is throughput of accepted changes without degrading reliability.\n\nPractical application\n\nIn Java checkout, a change is eligible only when the task contract, payment tests, security evidence, integration policy, artifact digest, and canary signals demonstrate that behavior was preserved.\n\nNavigation guide / physical pages of the consolidated PDF | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Rendered final synthesis page inspected; all thirteen principles and practical application preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    }
+  ]
+}

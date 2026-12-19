@@ -1,6 +1,6 @@
-# Agentic SDLC Premium | Esteira editorial privada
+# Agentic SDLC Premium | Esteira editorial e leitor web
 
-**Sem OpenAI API e sem publicacao automatica.**
+**Sem OpenAI API. Publicação governada em GitHub Pages.**
 
 ## Como funciona
 
@@ -26,4 +26,4 @@ GitHub Actions usa a franquia e as regras de cobranca da conta GitHub. As execuc
 
 ## Governanca
 
-Apostila e relatorios permanecem privados. Sem GitHub Pages, releases publicas, deploy, auto-merge ou publicação automatica. Edicoes de conteudo devem ser propostas por PR, com QA, revisao humana e aprovacao antes de qualquer publicacao.
+O leitor canônico PT é público. A beta PT/EN foi autorizada pelo proprietário em 19/12/2026, vinculada ao snapshot e aos testes de `editorial/public-beta-release.json`. A tradução EN é preliminar e não equivale a conteúdo aprovado. Consulte [política bilíngue](editorial/bilingual-policy.md). A edição definitiva e novas aulas mantêm revisão técnica/editorial independente e aprovação. PDF mestre e artefatos de revisão não integram o deploy.

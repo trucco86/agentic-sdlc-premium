@@ -1,0 +1,285 @@
+{
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "language": "en",
+  "units": [
+    {
+      "page": 226,
+      "source_text_sha256": "23ab7bd60429b3ef630faa3021b78f4d0225eb63c21d2bce5a64f349b0b6c61e",
+      "translated_text": "6. From counterexample to independent gate\n\nThe specification only adds value downstream if it produces evidence that can block a dangerous change. The recommended flow is:\n\n- The Business Invariant Registry defines “do not charge twice” with the payments owner.\n- The agent changes RetryPolicy and identifies potentially affected transitions.\n- The Model Verification Job executes the versioned specification and captures the failure trace.\n- The Counterexample Translator converts the trace into Java/PSP test scenarios.\n- An independent verifier compares the change against the provider's idempotency contract.\n- The Evidence Bundle records the spec version, configurations, result, risks, and exceptions.\n\nMinimum checkout scenario matrix\n\nScenario | Property | Expected evidence\nTwo simultaneous requests | NoDoubleCharge | Unique index + PSP dedupe\nTimeout after commit | ApprovedHasCharge | UNKNOWN + lookup + reconcile\nDuplicate webhook | IdempotentConsumer | Same persisted outcome\nModified payload, same key | FingerprintIntegrity | Explicit rejection\nProlonged PSP unavailability | NoFalseApproval | PENDING/UNKNOWN; alert\nFailover during retry | NoDoubleCharge | Same key scope; trace\n\nWhere to use jcstress\n\nOpenJDK's jcstress project is suited to exploring concurrent behavior in the JVM and shared structures. It complements, but does not replace, model checking of the distributed protocol or integration tests with the PSP and database.\n\nRelease rule: payment changes with a new interleaving or financial side effect require independent verification. “The agent wrote tests” is not sufficient evidence that the properties were preserved.\n\nAGENTIC SDLC | PROGRESSIVE LEARNING PATH | LESSON 65 | 6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Checkout scenario matrix encoded as rows; property identifiers and gate criteria retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 227,
+      "source_text_sha256": "a242d3917a16c1fdc6a5c0a9dbc0919d825d415aa074f66af2f97950016d8f89",
+      "translated_text": "7. Downstream application: platform capability\n\nIt makes no sense to ask every squad to learn TLA+ before starting. The foundation should offer a golden path by risk class and a catalog of reusable models for payments, orders, reconciliation, messaging, and compensation jobs.\n\nGolden path components\n\n- Invariant Registry: critical rules with owner, severity, and version.\n- Model Template Catalog: state machines and provider contracts.\n- Model Checker Runner: reproducible environment, with time/state limits.\n- Counterexample Store: traces linked to Task Contract, commit, and PR.\n- Test Scenario Generator: transforms traces into fixtures and deterministic tests.\n- Risk-based Policy Gate: requires stronger evidence for HIGH/CRITICAL changes.\n\nMetrics that matter\n\nCritical Invariant Coverage (critical invariants with a versioned model); Counterexample-to-Regression Rate (counterexamples converted into tests); Escaped Financial Invariant Defects (production violations); Verification Lead Time; False Assurance Rate (green gates with an incorrect or incomplete model).\n\n8. Executive implication\n\nAs more agents implement code, it becomes increasingly important to formalize the properties the company cannot violate. The goal is not to turn every engineer into a temporal logic specialist. It is to concentrate model checking on high-impact points where a single error can affect revenue, reconciliation, and trust.\n\nThe benefit should be measured in risk reduction per successful change, not in the number of models generated. Low-value models increase verification costs; models of critical financial invariants can prevent incidents that would not appear in conventional tests.\n\nPractice exercise (up to 5 questions)\n\n- Which sequence of events allows a charge to be duplicated after a timeout?\n- What is the difference between proving a property of the model and of the actual code?\n- Why is a UNIQUE index in checkout insufficient to ensure idempotency at the PSP?\n- How can a counterexample become CI evidence?\n- Which changes justify making model checking mandatory?\n\nAGENTIC SDLC | PROGRESSIVE LEARNING PATH | LESSON 65 | 7",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Platform recommendations and exercise translated as written.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 228,
+      "source_text_sha256": "d4207d3bf385b625f163a5b1cd3443c0373e79bf2ee9f67cfed51a222cae9322",
+      "translated_text": "9. Primary sources described in the original as verified\n\nThe sources below are official tool documentation or technical accounts published by the responsible parties. They support the concepts; they do not certify the educational Java implementation.\n\n1. TLA+ Wiki | TLC Model Checker\nhttps://docs.tlapl.us/using:tlc:start\n\n2. TLA+ Wiki | Configuration of invariants and properties\nhttps://docs.tlapl.us/using:tlc:config_file\n\n3. Official TLA+ repository | Examples and specifications\nhttps://github.com/tlaplus/Examples\n\n4. Amazon Builders’ Library | Leader election and TLA+\nhttps://aws.amazon.com/pt/builders-library/leader-election-in-distributed-systems/\n\n5. OpenJDK | jcstress\nhttps://github.com/openjdk/jcstress\n\nSummary for retention\n\n- Model checking systematically explores sequences of states; traditional tests cover selected scenarios.\n- Safety prevents violations such as duplicate charging; liveness requires progress under explicit assumptions.\n- Timeout does not indicate whether the PSP processed the operation; UNKNOWN requires lookup and reconciliation.\n- The same idempotency key must retain the scope, fingerprint, and semantics defined by the provider.\n- A property approved in the model holds only under the represented assumptions.\n- The agent may produce models and tests, but the gate and critical invariants require independent review.\n- The executive objective is to reduce financial incidents and preserve delivery speed with evidence.\n\nConnection to the next step: transform counterexamples into a versioned regression corpus and activate the risk gate only when a change alters states, transitions, or financial effects.\n\nAGENTIC SDLC | PROGRESSIVE LEARNING PATH | LESSON 65 | 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Reference URLs retained without independent verification; original verification claim attributed to the source.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 229,
+      "source_text_sha256": "1dd5e2d1334afc79207f4c87a7bccc66a7d08f29bac0e14aff4961c5f718cc1d",
+      "translated_text": "LESSON 65 | MODEL CHECKING\n\nPayment states\n\nEducational model for verifying invariants before executing code.\n\nCREATED: Awaiting decision\nAUTHORIZED: Reservation approved\nCAPTURED: Payment confirmed\nDECLINED: Does not enable subscription\nACTIVATED: Access granted once\n\nTRANSITIONS AND RESTRICTIONS\n\nCreated -> Authorized -> Captured\nValid path when the provider confirms capture.\n\nCreated -> Declined\nMust not produce activation.\n\nCaptured -> Activated\nRequires a valid event and idempotency verification.\n\nDeclined -> Activated\nProhibited transition: violates flow safety.\n\nINVARIANT 1: activation implies confirmed capture.\nINVARIANT 2: one purchase generates at most one activation.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM V0.6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "State diagram inspected in rendered PDF; transitions and restrictions retained as labels and text.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 230,
+      "source_text_sha256": "c6cce99119e886820b81d1b6ffb5a7b89d5122431f500fb3192f8e975e5466a8",
+      "translated_text": "LESSON 65 | LABORATORY\n\nProve that the flow is safe\n\nState modeling and property verification exercise.\n\nILLUSTRATIVE MODEL (PSEUDOCODE)\n\nstate = CRIADO\non authorize: CRIADO -> AUTORIZADO\non capture: AUTORIZADO -> CAPTURADO\non decline: CRIADO -> RECUSADO\non activate: CAPTURADO -> ATIVADO\n\nassert always(ATIVADO => captured == true)\nassert always(activationCount <= 1)\n\nState identifier glossary: CRIADO = CREATED; AUTORIZADO = AUTHORIZED; CAPTURADO = CAPTURED; RECUSADO = DECLINED; ATIVADO = ACTIVATED.\n\nCASES TO EXPLORE\n\nDuplicate webhook\nThe second delivery must not increase activationCount.\n\nDelayed capture\nAccess remains blocked until confirmation.\n\nReversal after capture\nDefine a suspension policy and compensation state.\n\nOut-of-order event\nActivation must not precede capture.\n\nACCEPTANCE CRITERION\n\nEnumerate transitions, execute state exploration, and record counterexamples. If any violation occurs, correct the model before releasing the implementation.\n\nCRISTIAN TRUCCO | AGENTIC SDLC PREMIUM V0.6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Pseudocode preserved with original Portuguese state identifiers and an added English glossary; not executed. Visual layout inspected in original.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 231,
+      "source_text_sha256": "7356736c2e407736d8b817ad427e35a4495a902b775e35b492fbe30a03efb39a",
+      "translated_text": "AGENTIC SDLC / ADVANCED ENGINEERING LEARNING PATH\n\nLESSON 66 / PROGRESSIVE STUDY\n\nDeterministic replay and temporal debugging of financial journeys\n\nHow to reproduce real checkout failures without executing charges or content releases again.\n\nWhy does this lesson come now?\n\nLesson 65 introduced model checking: exploring possible sequences of states. Now we will study the reconstruction of a sequence observed in production and the transformation of that history into a reproducible regression. They are complementary capabilities, not synonyms.\n\nLearning outcomes\n\n- Distinguish deterministic replay, event sourcing, distributed traces, and mock-based reproduction.\n- Design a Replay Contract that controls data, time, versions, and external effects.\n- Implement safe replay of payment states in Java, with verifiable invariants.\n- Define independent gates and metrics for a downstream agent foundation.\n- Evaluate cost, risks, and benefits for commerce and streaming operations.\n\nEditorial note: this lesson was prepared separately. The shared master is still undergoing visual and coverage recovery; this PDF does not replace the canonical guide.\n\nLesson 66 · Standalone material · 24/10/2026 | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Standalone lesson cover, original date and editorial note retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 232,
+      "source_text_sha256": "90d7460b6f98e6d5fbc3278fbe9e61a069e50bd6e3be58b8eb1117d1139b57b4",
+      "translated_text": "AGENTIC SDLC / ADVANCED ENGINEERING LEARNING PATH\n\n1. Concept: the incident becomes a reproducible test\n\nA code change may pass tests and still fail when messages arrive out of the expected order, a PSP response is lost, or a reconciliation job runs minutes later. Replay uses recorded history to reconstruct the logical trajectory of a journey in an isolated environment.\n\nDeterministic replay does not simply mean sending the same HTTP requests again. It is necessary to control dependency outcomes, the clock, contract versions, flags, and event ordering. Without this, two executions can produce different results.\n\nWhat it does not guarantee\n\nReplaying a history does not prove all possible interleavings; that belongs to model checking, concurrency tests, and property analysis. It also does not guarantee that the history is complete or free of sensitive data. Recording quality is part of the verification contract.\n\nReference architecture\n\nStep | Component | Responsibility\n01 | Capture | Events, traces, flags, versions, and PSP outcomes\n02 | Preparation | Privacy, schema versioning, causal ordering\n03 | Isolation | Sandbox, virtual clock, and side-effect blocking\n04 | Reproduction | Replay Engine + recorded external responses\n05 | Decision | Invariants + divergence report + evidence bundle\n\nSafety principle\n\nReplay must have a Side-Effect Fence independent of the agent: no access to credentials, real authorization endpoints, benefit issuance, or customer notifications.\n\nLesson 66 · Standalone material · 24/10/2026 | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Reference architecture table retained as structured rows.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 233,
+      "source_text_sha256": "101b0a63bebb5e7036270b012f8b1ba99dc344bd74f84faab4555f6eedd63318",
+      "translated_text": "AGENTIC SDLC / ADVANCED ENGINEERING LEARNING PATH\n\n2. Terminology and checkout sequence\n\nEvent History. Ordered record of facts that changed the journey; completeness depends on instrumentation.\n\nReplay Fixture. Versioned package with history, dependency responses, schemas, and parameters.\n\nVirtual Clock. Injectable clock that eliminates dependency on the current time in temporal rules.\n\nSide-Effect Fence. Technical control that prevents financial or customer-service effects from being executed again.\n\nCausal Order. Precedence relationships among events; timestamps are insufficient in distributed systems.\n\nDivergence Report. Difference between the expected and reconstructed outcomes, with evidence.\n\nReplay Drift. Incompatibility between current code and prior histories.\n\nCase: timeout after authorization\n\nA customer purchases a subscription. The PSP processes the authorization, but the HTTP response does not arrive. Checkout records UNKNOWN. Later, reconciliation finds the authorization and releases the content exactly once.\n\n# | Event | Meaning\n1 | CREATED | Order and payment intent recorded.\n2 | PSP_TIMEOUT | Checkout does not know the outcome; does not interpret it as a decline.\n3 | PSP_CONFIRMED | Reconciliation confirms financial authorization.\n4 | CONTENT_RELEASED | Access entitlement granted exactly once.\n\nThe history may come from different systems; trace_id helps correlate the journey, but does not provide total ordering by itself. Preserve sequence by aggregate, event IDs, schema versions, and relationships between messages.\n\nLesson 66 · Standalone material · 24/10/2026 | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Event table retained; event IDs and trace_id preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 234,
+      "source_text_sha256": "2dcd23ab02357cb82b3adc79b37b35defe3a857c1b076b76118e1db040f0d248",
+      "translated_text": "AGENTIC SDLC / ADVANCED ENGINEERING LEARNING PATH\n\n3. Java 25: a replay engine with no external effects\n\nThe example below uses records, switch expressions, and standard collections compatible with Java 25. It reconstructs state from immutable events. There is no PSP client in the replay.\n\nenum Kind { CREATED, PSP_TIMEOUT, PSP_CONFIRMED, CONTENT_RELEASED }\n\nenum Status { NEW, UNKNOWN, APPROVED }\n\nrecord Event(long sequence, String paymentId,\n             Kind kind, Instant occurredAt) {}\n\nstatic final class ReplayEngine {\n    private final Map<String, Status> payments = new HashMap<>();\n    private final Set<String> entitlements = new HashSet<>();\n    private long lastSequence = 0;\n\n    void apply(Event event) {\n        if (event.sequence() <= lastSequence)\n            throw new IllegalArgumentException(\"Evento fora de ordem\");\n        lastSequence = event.sequence();\n        switch (event.kind()) {\n            case CREATED -> payments.putIfAbsent(\n                event.paymentId(), Status.NEW);\n            case PSP_TIMEOUT -> {\n                if (payments.get(event.paymentId()) != Status.APPROVED)\n                    payments.put(event.paymentId(), Status.UNKNOWN);\n            }\n            case PSP_CONFIRMED -> payments.put(\n                event.paymentId(), Status.APPROVED);\n            case CONTENT_RELEASED -> {\n                if (payments.get(event.paymentId()) != Status.APPROVED)\n                    throw new IllegalStateException(\"Sem aprovacao\");\n                if (!entitlements.add(event.paymentId()))\n                    throw new IllegalStateException(\"Liberacao duplicada\");\n            }\n        }\n    }\n}\n\nOriginal exception message meanings: \"Evento fora de ordem\" = \"Out-of-order event\"; \"Sem aprovacao\" = \"No approval\"; \"Liberacao duplicada\" = \"Duplicate release\".\n\nIn production, ordering may be by aggregate/partition rather than by a global counter. The single counter above is a deliberate simplification for the laboratory; it must not be copied as the architecture of a distributed system.\n\nBusiness invariant\n\nContent may only be released after confirmed authorization. The same intent must not generate duplicate releases. Do not confuse “no duplicate release” with “no duplicate charge”: the latter also depends on the idempotency contract with the PSP.\n\nLesson 66 · Standalone material · 24/10/2026 | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative Java code retained with original exception message strings and added English glosses; not compiled or executed in this round.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 235,
+      "source_text_sha256": "0c6ee33aa59766bb9d0c198d0f3ec6e142baf0bbc63bf4f2f6f667f694c7f208",
+      "translated_text": "AGENTIC SDLC / ADVANCED ENGINEERING LEARNING PATH\n\n4. Test harness and evidence\n\nReplay needs to control the clock and execute known histories. The example uses Clock.fixed, provided in the Java 25 API, to test temporal behavior without consulting the machine's clock.\n\nClock replayClock = Clock.fixed(\n    Instant.parse(\"2026-10-24T12:00:00Z\"), ZoneOffset.UTC);\n\nInstant now = Instant.now(replayClock);\n\nList<Event> history = List.of(\n    new Event(1, \"order-42\", Kind.CREATED, now.minusSeconds(30)),\n    new Event(2, \"order-42\", Kind.PSP_TIMEOUT, now.minusSeconds(20)),\n    new Event(3, \"order-42\", Kind.PSP_CONFIRMED, now.minusSeconds(10)),\n    new Event(4, \"order-42\", Kind.CONTENT_RELEASED, now));\n\nReplayEngine engine = new ReplayEngine();\n\nhistory.forEach(engine::apply);\n\n// assert: APPROVED status and exactly one release.\n\nHow the independent gate works\n\n- Reproduction: previous history must reproduce the failure in the vulnerable version.\n- Correction: the agent's patch must eliminate the divergence in the same history.\n- Regression: other critical histories must continue satisfying invariants.\n- Isolation: the PSP and real entitlement services must be inaccessible through network and credentials.\n- Auditability: retain fixture hash, commit, schema version, policy, and outcome.\n- Promotion: the agent must not modify its own oracle or relax the gate without review.\n\nValidation reported in the original\n\nThe complete Java file accompanying the lesson was reportedly compiled and executed with OpenJDK 21, using features compatible with Java 25. Result: PASS for approval, single release, and duplicate detection. No real payment system was executed.\n\nLesson 66 · Standalone material · 24/10/2026 | 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Original reports an OpenJDK 21 demonstration, not evidence of execution during translation. Java comment translated; identifiers and timestamps retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 236,
+      "source_text_sha256": "87f8072c282c125b7c2f4feea3d989162df90deee7253991125649ecfaca2cf6",
+      "translated_text": "AGENTIC SDLC / ADVANCED ENGINEERING LEARNING PATH\n\n5. Downstream: turn replay into a platform capability\n\nAn isolated squad can build a replay for an incident. A foundation turns this into a reusable capability for any agent authorized to change checkout, fraud prevention, or activation.\n\nRecommended components\n\n- Replay Contract: risk, scope, invariants, history, and required versions.\n- Event Capture & Privacy Filter: authorized collection and data minimization.\n- Fixture Registry: versioned histories, with provenance and retention.\n- Virtual Time & Dependency Simulator: controlled time and reproducible external responses.\n- Side-Effect Fence: blocking calls with financial or operational impact.\n- Divergence Reporter: state differences, violated rules, and the first divergent transition.\n- Independent Replay Gate: CI executes criteria outside the author agent's control.\n\nPlatform product metrics\n\nMetric | What it answers\nReplay Reproduction Rate | What proportion of incidents can be reliably reproduced?\nMean Time to Reproduce | How much time elapses before the first useful replay?\nReplay Gate Coverage | How many critical changes are tested against relevant histories?\nSide-Effect Escape Rate | Did any real external action occur during replay? Target: zero.\nDefect Recurrence Rate | Did the failure recur after entering the regression corpus?\n\nLesson 66 · Standalone material · 24/10/2026 | 6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Platform metrics table encoded as rows.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 237,
+      "source_text_sha256": "5f6f0cf61387dfb3cb981b3b0dbae0299ab02c4a047d2e66630fe5acdd212b2c",
+      "translated_text": "AGENTIC SDLC / ADVANCED ENGINEERING LEARNING PATH\n\n6. Executive implication and investment decision\n\nWhen code generation accelerates, a hard-to-reproduce failure consumes a disproportionate amount of engineering, operations, payments, and customer-service time. The replay foundation reduces reliance on experts who “remember how it happened” and converts incidents into executable knowledge.\n\nWhere to start\n\nPrioritize authorization, reconciliation, subscription activation, retry, and fraud prevention journeys. These domains have consequences for finances, trust, and customer experience. A low-criticality endpoint probably does not justify the same infrastructure.\n\nDecision model\n\n- Value: reduction in MTTR, recurrence, and time to validate critical changes.\n- Cost: instrumentation, retention, sanitization, fixture storage, and CI execution.\n- Risk: capture of personal data, replay of incomplete events, obsolete contracts, and side effects.\n- Governance: domain-based access policies, retention periods, oracle ownership, and auditing.\n\nExecutive exercise\n\nA squad changed the PSP timeout. Incident volume did not increase, but the mean time to reproduce failures went from 2 hours to 3 days. The squad's lead time metric remains good. Which metric reveals the hidden cost?\n\nExpected answer: Mean Time to Reproduce and investigation cost per successful change. The engineering system needs to measure the entire chain, not just time to merge.\n\nLesson thesis\n\nModel checking helps discover dangerous sequences; deterministic replay transforms observed sequences into permanent tests. The combination reduces the risk of accelerating deliveries without understanding consequences.\n\nLesson 66 · Standalone material · 24/10/2026 | 7",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative 2-hour to 3-day exercise retained, not an observed result.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 238,
+      "source_text_sha256": "9856964a669718ede7d816ec482478eaca8effe61281ffb3ddb3b3a21d34d734",
+      "translated_text": "AGENTIC SDLC / ADVANCED ENGINEERING LEARNING PATH\n\n7. Primary sources described in the original as verified\n\nThe sources below document specific capabilities. The architecture proposed for generic checkout is an engineering recommendation; it is not functionality automatically provided by any framework.\n\nTemporal | Workflow replay\nhttps://docs.temporal.io/workflows\nEvent History and deterministic reconstruction of workflow state.\n\nTemporal | Event History\nhttps://docs.temporal.io/encyclopedia/event-history\nEvent recording and resumption of execution.\n\nTemporal | Java replay tutorial\nhttps://learn.temporal.io/tutorials/java/background-check/durable-execution/\nOfficial example of history replay in the Java SDK.\n\nOpenTelemetry | Context Propagation\nhttps://opentelemetry.io/docs/concepts/context-propagation/\nCorrelation of traces and spans between services; does not replace causal ordering.\n\nOracle | Java 25 Clock\nhttps://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Clock.html\nClock.fixed and clock injection for testing.\n\nWireMock | Stateful Behaviour\nhttps://wiremock.org/docs/stateful-behaviour/\nAPI simulation with scenarios and state.\n\nSummary for retention\n\n1. Deterministic replay reconstructs an observed trajectory; model checking explores possible trajectories.\n2. A trace correlates services but does not guarantee total causal ordering.\n3. Time, schemas, flags, and external responses need to be controlled.\n4. A PSP timeout represents an unknown outcome until reconciliation, not a decline.\n5. Financial replay must not produce new real side effects.\n6. The agent proposes corrections; an independent gate verifies reproduction and invariants.\n7. The executive gain is reduced investigation time, recurrence, and risk per change.\n\nLesson 66 · Standalone material · 24/10/2026 | 8",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Reference URLs retained; original verification claim attributed to the source, not independently confirmed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 239,
+      "source_text_sha256": "b6e8696f1ddf4cc854997ae43e733377221620d5dcc2f45756fe62bc18440b26",
+      "translated_text": "VISUAL LABORATORY | LESSON 66\n\nDeterministic replay\n\nEducational model applied to agentic software engineering.\n\nEXECUTION FLOW\n\n1. Capture event\n2. Fix the clock and dependencies\n3. Replay\n4. Compare hash and state\n\nAPPLIED CASE\n\nDuplicate webhook in a subscription.\n\nACCEPTANCE CRITERION\n\nThe same input and initial state must produce the same observable decision.\n\nEXERCISE: describe a negative scenario, the necessary evidence, and the decision.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab diagram inspected in source PDF and converted to ordered text.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 240,
+      "source_text_sha256": "c47cc35df7f1a53a66b2f7a69525d27c0335dd142f0637eaf2bd19d2817b3960",
+      "translated_text": "AGENTIC SDLC | LESSON 67\n\nAGENTIC SDLC · LESSON 67\n\nEvidence Freshness and TOCTOU in release gates\n\nWhen a passing test ceases to be sufficient evidence for releasing a checkout change.\n\nPedagogical progression: Lesson 65 (model checking) → Lesson 66 (deterministic replay) → Lesson 67 (temporal and contextual validity of evidence).\n\nEngineering problem\n\nAn agent changes the payment retry policy. At 10:00, the pipeline validates commit A, policy P3, and artifact X. At 10:20, another agent changes idempotency; the merge queue builds combined commit B. At 10:25, the security policy changes to P4. The dashboard still shows A's tests as green. Do they prove that B can go to production? No.\n\nThe test result may be authentic but linked to the wrong object. The risk is not merely evidence forgery; it is reuse of valid evidence outside the context in which it was produced.\n\nLesson objective\n\nDesign an independent gate that accepts only evidence associated with the correct commit, merge group, artifact, policy, and time window; reject subsequent changes without new verification.\n\nScope: an architectural proposal for Agentic SDLC, not a formal standard with this name. SLSA, GitHub, and OPA provide complementary provenance, validation, and policy mechanisms.\n\nCristian Trucco | Agentic SDLC Premium | Page 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative timeline and lesson scope preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 241,
+      "source_text_sha256": "9ba9140019f3ad6889b8719cd7a1052e377ad3e01ff3e47676206704fa8638d6",
+      "translated_text": "AGENTIC SDLC | LESSON 67\n\n1. Concept and difference from previous lessons\n\nEvidence Freshness is the operational property of evidence still representing the subject, dependencies, and rules that will be used in the current decision. TOCTOU means Time of Check to Time of Use: something is checked at one moment and used later, when its state may have changed.\n\nIn agentic SDLC, the TOCTOU window grows when agents produce changes in parallel, when the merge group changes, when policies are updated, or when a test environment ceases to represent the target runtime.\n\nTwo distinct questions\n\nValidity: was the evidence produced by a trusted verifier, and did the tests pass? Freshness: does this evidence still apply exactly to the artifact, combined code, policy, and conditions being released?\n\nA “PASS” answers only the first question if it is not bound to immutable identities and the current version of the release context.\n\nConcrete example: authorization and retry\n\nCommit A: RetryPolicy limits new attempts after timeout. Commit B: IdempotencyService changes key expiration. The tests for A and B pass separately, but merge group A+B may generate duplicate authorization under delayed reconciliation. A's evidence must not authorize releasing group A+B.\n\nEven after integration, if PSP configuration or approval policy changes, an old evaluation may need to be repeated. The decision depends on the risk contract and the changed dependency; not every change requires retesting everything.\n\nDecision rule\n\nEvidence is not a permanent green signal. It is a statement about a specific subject, under explicit conditions and during a defined period.\n\nCristian Trucco | Agentic SDLC Premium | Page 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "TOCTOU example and conditional risk guidance preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 242,
+      "source_text_sha256": "74217877f03441221c0295b29a479e711a7cff335629855f35aa45715a675098",
+      "translated_text": "AGENTIC SDLC | LESSON 67\n\n2. Reference architecture\n\nTask Contract + Risk Tier\n  |\nChange / Merge Group\n  |\nBuild Artifact + Digest\n  |\nTrusted Verification Runner\n  | tests | contracts | invariants |\n  |\nEvidence Bundle + Provenance\n  |\nEvidence Freshness Gate\n  | commit SHA / merge SHA |\n  | artifact digest |\n  | policy version |\n  | timestamp / TTL |\n  | runtime dependencies |\n  |\nALLOW / REVERIFY / BLOCK\n  |\nRelease Admission Controller\n  |\nCanary -> Runtime Outcome\n\nThe Verification Runner produces the evidence; the Release Admission Controller queries the current release identity and decides. The agent that implemented the change does not control the gate alone.\n\nThree classes of evidence\n\nClass | Example | Invalidation criterion\nCode | Unit, mutation, integration | Commit or merge group changed\nArtifact | SBOM, signature, provenance | Digest or expected builder changed\nOperation | Canary, SLO, PSP contract | Window expired, configuration or risk changed\n\nA risk-proportionate invalidation policy reduces the need to rerun entire suites. For payments, changes to idempotency, PSP adapter, financial states, and reconciliation tend to require more rigorous validation.\n\nCristian Trucco | Agentic SDLC Premium | Page 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Architecture and three-class evidence table preserved as structured text.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 243,
+      "source_text_sha256": "308e37f3b0c60bb3604ecd2bc0c5c4065ad721e93b86c79186537c5523fb6019",
+      "translated_text": "AGENTIC SDLC | LESSON 67\n\n3. Terminology and evidence contract\n\nTerm | Operational definition\nSubject | Artifact or change to which the evidence refers.\nDigest | Cryptographic identifier of the artifact content.\nProvenance | Verifiable information about how, where, and by whom it was produced.\nPolicy Digest | Immutable version of the set of rules applied to the gate.\nFreshness Window | Validity interval defined by risk and dependencies.\nEvidence Invalidation | Transition from valid to requiring revalidation.\nRelease Admission | Final independent decision to allow, revalidate, or block.\nTOCTOU | Change between checking a state and using it.\n\nRecommended minimum contract\n\nevidence_id: ev-920\nsubject:\n  commit_sha: <immutable-sha>\n  merge_group_sha: <immutable-sha>\n  artifact_digest: sha256:<digest>\nverification:\n  runner_identity: trusted-ci\n  checks: [unit, integration, payment-invariant]\n  policy_digest: sha256:<policy-digest>\n  evaluated_at: 2026-10-25T11:55:00Z\n  expires_at: 2026-10-25T12:05:00Z\nresult: PASS\n\nThe values are illustrative. In production, the TTL must be derived from risk and context; a timestamp does not make evidence safe by itself. The verifier's identity, artifact integrity, and applied policy must also be trustworthy.\n\nCristian Trucco | Agentic SDLC Premium | Page 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative evidence contract preserved verbatim, including placeholders and timestamps.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 244,
+      "source_text_sha256": "82012a53c3779949fe7661392ed31582dd313ed0513fd038067e90e300e25d37",
+      "translated_text": "AGENTIC SDLC | LESSON 67\n\n4. Java example: checkout gate\n\nThe following code represents an eligibility gate. It does not authorize payments or replace cryptographic signatures, SLSA, runner authentication, or the release controller. The complete program, with seven checks, accompanies this lesson.\n\nrecord Candidate(String commitSha,\n                 String mergeGroupSha,\n                 String artifactDigest,\n                 String policyDigest) {}\n\nrecord Evidence(String commitSha,\n                String mergeGroupSha,\n                String artifactDigest,\n                String policyDigest,\n                Instant evaluatedAt,\n                Instant expiresAt,\n                boolean testsPassed,\n                boolean financialInvariantPassed) {}\n\nstatic boolean eligible(Candidate c, Evidence e, Clock clock) {\n    Instant now = clock.instant();\n    return e.testsPassed()\n        && e.financialInvariantPassed()\n        && e.commitSha().equals(c.commitSha())\n        && e.mergeGroupSha().equals(c.mergeGroupSha())\n        && e.artifactDigest().equals(c.artifactDigest())\n        && e.policyDigest().equals(c.policyDigest())\n        && !e.evaluatedAt().isAfter(now)\n        && now.isBefore(e.expiresAt());\n}\n\nValidation cases\n\nThe original reports that the demonstration was compiled and executed with OpenJDK 21, using only features compatible with Java 25. The program checked: current evidence accepted; previous commit rejected; old merge group rejected; mismatched artifact rejected; old policy rejected; expired evidence rejected; failed financial invariant rejected.\n\nThe real implementation must read current state from trusted sources at the moment of admission, rather than blindly accepting a Candidate supplied by the agent itself. It is essential to prevent the verifier from using stale cached values.\n\nCristian Trucco | Agentic SDLC Premium | Page 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Original reports OpenJDK 21 execution of seven validation cases; neither reenacted nor independently verified in this translation round.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 245,
+      "source_text_sha256": "3825b28508c36889f0c750171ae699c0196ecc3a4b2ffc621aaf2d224432a624",
+      "translated_text": "AGENTIC SDLC | LESSON 67\n\n5. Downstream application in the foundation\n\nThe platform must turn the problem of temporal evidence into a common capability. Otherwise, every squad will invent its own definition of a “green pipeline,” and parallel agents will increase the likelihood of decisions based on old states.\n\nPlatform capabilities\n\nEvidence Registry: stores results, subjects, digests, validity, and verifier identity.\n\nPolicy Version Registry: provides versioned and signed policies. Dependency Impact Mapper: identifies which evidence is affected by changes in contracts, environments, and configuration. Admission Controller: reads back the release candidate, validates evidence, and decides ALLOW/REVERIFY/BLOCK. Audit Trail: records the decision and its reasons.\n\nCheckout flow\n\nOne agent changes retry; another changes idempotency. The merge group generates a new SHA. The controller invalidates the previous approval, runs the required set of payment tests, and binds the new Evidence Bundle to the generated artifact. On promotion to production, it compares the digests and policy version again. If anything differs, it does not promote.\n\nRecommended practices\n\nRevalidate at the boundary of use; bind the result to the artifact digest; define invalidation triggers; prevent the change author from downgrading the risk tier; separate human approval from technical validity; record blocking reasons that humans and agents can understand.\n\nAntipatterns\n\nUse the “last green pipeline” without checking the SHA; reuse PR approval in the merge group; accept an attestation from an untrusted builder; use TTL as a substitute for contextual revalidation; rely only on the execution timestamp.\n\nCristian Trucco | Agentic SDLC Premium | Page 6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Platform capabilities and decision rules preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 246,
+      "source_text_sha256": "61832dbad29a33abb20437b76fb117f1d30ecd20ef2e53af5ea0eba1d48157ba",
+      "translated_text": "AGENTIC SDLC | LESSON 67\n\n6. Executive implication, metrics, and sources\n\nAgent speed makes it more common for evidence to become stale before release. The platform needs to optimize time to successful change, not the number of green pipelines.\n\nManagement metrics\n\nStale Evidence Rejection Rate: proportion of release attempts blocked due to stale evidence. Evidence Revalidation Latency: time between invalidation and new approval. False-Green Escape Rate: incidents associated with evidence that did not correspond to the released subject. Cost per Validated Release: CI, verification, waiting, and rework per accepted release.\n\nThe executive interpretation must distinguish increased detection from increased defects: initially, more blocks may indicate that the control has begun detecting a previously invisible risk.\n\nPrimary sources described in the original as verified\n\nGitHub Docs | Merge queue, merge_group, and validation SHA:\nhttps://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue\n\nSLSA v1.2 | Provenance and artifact verification:\nhttps://slsa.dev/spec/v1.2/provenance and\nhttps://slsa.dev/spec/v1.2/verifying-artifacts\n\nOpen Policy Agent | Signed bundles and verification:\nhttps://www.openpolicyagent.org/docs/management-bundles\n\nSummary for retention\n\n1. A green test is a statement about a subject and context, not permanent permission.\n2. TOCTOU occurs when state changes between checking and using it.\n3. Commit, merge group, artifact, and policy must be bound to evidence.\n4. Expired or mismatched evidence requires revalidation or blocking.\n5. The agent implements; the independent gate authorizes.\n6. Payments require rigorous revalidation of idempotency and reconciliation invariants.\n7. The goal is to reduce release failures without turning CI into an indiscriminate bottleneck.\n\nCristian Trucco | Agentic SDLC Premium | Page 7",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "GitHub Docs URL rejoined across visible line wrap; URLs not independently checked, original verification claim attributed to source.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 247,
+      "source_text_sha256": "7a423888f2a09b9cd9ead813180909a81c0c54b6fa51d09cd01a1df64b1a0e13",
+      "translated_text": "LESSON 67 | VISUAL LABORATORY\n\nEvidence Freshness and TOCTOU\n\nPractical application aligned with the lesson content.\n\nVERIFICATION FLOW\n\n1. Commit + policy + environment\n2. Evidence\n3. Revalidation\n4. Approval\n\nCHECKOUT EXAMPLE\n\nNew commit after test approval.\n\nACCEPTANCE CRITERION\n\nInvalidate evidence when commit, base, or policy changes.\n\nEXERCISE: when does a commit invalidate a green test?\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual laboratory inspected in original and converted to ordered labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 248,
+      "source_text_sha256": "39a5053010bb2b4af9fd6f612aecaaca812255988ea848c750d5e586d395c4f4",
+      "translated_text": "AGENTIC SDLC / LESSON 68 | Standalone material · 26/10/2026\n\nLESSON 68\n\nCombinatorial Interaction Testing in checkout\n\nHow to test interactions among plans, PSPs, payment methods, retry policies, and feature flags without executing all possible combinations.\n\nCentral question: when agents change multiple dimensions of a journey, how can we prove that tests cover relevant interactions, not just each component in isolation?\n\nStarting point\n\nIn Lessons 65 to 67, we studied model checking, deterministic replay, and evidence freshness. This lesson adds a different dimension: systematic coverage of interactions across configurations. The objective is to discover defects that only appear when several conditions coincide.\n\nLearning outcome\n\nBy the end, you will be able to distinguish exhaustive testing from pairwise (2-way) and t-way coverage; model constraints; define interaction strength by risk; and integrate a combinatorial suite into the independent gates of an agent foundation.\n\nScope: educational examples and local simulation. No real financial integration is executed.\n\nCristian Trucco | Agentic SDLC Premium | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Standalone lesson header and educational scope retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 249,
+      "source_text_sha256": "3f21612d29fbb47e102663bd30502bef11cd36e5cbb2ae6f7fa2a1d1c2c9ca68",
+      "translated_text": "AGENTIC SDLC / LESSON 68 | Standalone material · 26/10/2026\n\n1. Concept: interaction defects\n\nIn checkout, a feature may work in isolation and fail only when combined with another. A new retry may be safe with the primary PSP, but cause duplicate authorization when the new feature flag is active on the secondary PSP.\n\nCombinatorial Interaction Testing (CIT) constructs compact sets of scenarios that cover combinations of parameter values. In pairwise testing, every pair of values that can coexist appears in at least one test. In 3-way testing, the requirement extends to all valid triples.\n\nCaution: combinatorial coverage does not demonstrate the absence of bugs or replace sequence, concurrency, contract, or invariant tests. It measures a property of the scenario set.\n\nLaboratory domain model\n\nDimension | Values\nPlan | BASIC, PREMIUM, FAMILY\nPayment method | CARD, PIX\nPSP | PRIMARY, SECONDARY\nRetry | OFF, SAFE\nFeature flag | LEGACY, NEW\n\nWithout constraints, we would have 3 × 2 × 2 × 2 × 2 = 48 scenarios. The laboratory establishes that PIX is not accepted by the secondary PSP; consequently, 36 valid combinations remain.\n\nInteraction strength (t)\n\nt=1 covers individual values; t=2 covers pairs; t=3 covers triples. The higher t is, the greater the potential to find defects caused by complex interactions, and the higher the cost of the suite. The choice should be guided by criticality, incident history, and financial impact.\n\nCristian Trucco | Agentic SDLC Premium | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative scenario count and interaction strengths retained; PIX constraint belongs to the lab, not a claim about a real PSP.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 250,
+      "source_text_sha256": "d5ac3d5f36fca692e7ac440ee29c62c04f4181ce5b131941bb97c4e936405b69",
+      "translated_text": "AGENTIC SDLC / LESSON 68 | Standalone material · 26/10/2026\n\n2. Reference architecture\n\nThe agent must not decide alone which combinations are sufficient to release a critical change. The parameter catalog, constraints, and coverage policy need to be versioned and governed.\n\nStage | Responsibility / evidence\n1. Task Contract | Identifies modified checkout surfaces, risk, and dependencies.\n2. Configuration Model | Declares parameters, values, constraints, and equivalences.\n3. Interaction Planner | Selects t=2 by default or t=3/higher for critical areas.\n4. Covering Array Generator | Produces a compact set of valid scenarios.\n5. Test Runner | Executes contract, integration, and business invariant tests.\n6. Independent Coverage Gate | Proves that all required interactions were covered.\n7. Evidence Bundle | Records model, version, coverage, tests, SHA, and policy.\n8. Merge / Release Admission | Admits the change only if evidence and risk are compatible.\n\nTask Contract → Configuration Model → t-way Generator → Runner → Financial Invariants → Coverage Gate → Evidence Bundle → Merge Queue → Canary\n\nOperational terminology\n\nParameter: configurable dimension. Value: option within a dimension. Constraint: rule that eliminates invalid combinations. Covering Array: scenario matrix that satisfies a coverage strength.\n\nInteraction Strength: number of parameters combined by the coverage requirement.\n\nMixed-strength: different levels of coverage in parts of the model.\n\nOracle: mechanism that determines whether a result is correct. Invariant: business property that must not be violated. False Green: passing tests even though a relevant interaction was not exercised.\n\nCristian Trucco | Agentic SDLC Premium | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Eight-step architecture table and pipeline preserved as structured labels.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    }
+  ]
+}

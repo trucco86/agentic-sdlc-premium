@@ -1,15 +1,21 @@
 name: Publish complete HTML book to GitHub Pages
-# Retry publication after repository visibility changed to public.
+# Push deploys only when a version-bound public beta authorization is changed on main.
+# Manual deployment retains the distinct Portuguese and approved bilingual modes.
 on:
   push:
     branches: [main]
-    paths:
-      - 'scripts/build_full_html.py'
-      - 'source/current.pdf'
-      - 'editorial/source_manifest.json'
-      - '.github/workflows/publish-pages.yml'
-      - 'requirements.txt'
+    paths: ['editorial/public-beta-release.json']
   workflow_dispatch:
+    inputs:
+      edition:
+        description: "Edition to publish (bilingual requires complete independent approvals; beta is labeled)"
+        required: true
+        default: portuguese
+        type: choice
+        options:
+          - portuguese
+          - bilingual-beta
+          - bilingual
 permissions:
   contents: read
   actions: read
@@ -20,10 +26,13 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      EDITION: ${{ github.event_name == 'push' && 'bilingual-beta' || inputs.edition }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -34,21 +43,59 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Verify all tests
         run: python -m unittest discover -s tests -v
-      - name: Build complete HTML edition
-        run: python scripts/build_full_html.py
+      - name: Build explicitly selected edition
+        run: |
+          set -euo pipefail
+          if [ "$EDITION" = bilingual ]; then
+            python scripts/build_full_html.py --approved-translations editorial/translations/en
+          elif [ "$EDITION" = bilingual-beta ]; then
+            python scripts/build_public_beta.py --output build/full-html
+          elif [ "$EDITION" = portuguese ]; then
+            python scripts/build_full_html.py
+          else
+            echo "::error::Invalid edition"
+            exit 1
+          fi
       - name: Validate output and exclude source PDF
         run: |
           python - <<'PY'
           from pathlib import Path
-          import json
+          import json, os
           site = Path("build/full-html")
           data = json.loads((site/"build-manifest.json").read_text())
           assert data["pages"] == 323
-          assert len(list(site.glob("*.html"))) == 1
-          assert (site/"index.html").read_text().count('<section class="page"') == 323
-          assert (site/"index.html").is_file()
+          edition = os.environ["EDITION"]
+          beta = edition == "bilingual-beta"
+          expected = 323 if edition == "bilingual" else 0
+          assert data["preview"] == beta
+          assert data["public_beta"] == beta
+          assert data["english_draft_pages"] == (323 if beta else 0)
+          assert data["english_approved_pages"] == expected
+          html = (site/"index.html").read_text()
+          assert ('id="language"' in html) == bool(expected or beta)
+          assert html.count('<section class="page"') == 323
+          assert html.count('<nav id="sumario"') == 1
+          assert data["toc_links"] == 88
+          assert set(p.name for p in site.glob("*.html")) == ({"index.html","english.html"} if beta else {"index.html"})
+          if beta:
+              direct = (site/"english.html").read_text()
+              assert 'id="beta-notice"' in html and 'id="beta-notice"' in direct
+              assert '<html lang="en">' in direct and 'lang="pt-BR"' not in direct
           assert not list(site.rglob("*.pdf")), "PDF must not be published"
           PY
+      - name: Install browser dependencies for public beta QA
+        if: env.EDITION == 'bilingual-beta'
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium webkit
+      - name: Verify actual public beta before deployment (Chromium)
+        if: env.EDITION == 'bilingual-beta'
+        run: python tests/reader_browser_smoke.py build/full-html/index.html build/full-html/english.html
+      - name: Verify actual public beta before deployment (WebKit)
+        if: env.EDITION == 'bilingual-beta'
+        env:
+          READER_BROWSER: webkit
+        run: python tests/reader_browser_smoke.py build/full-html/index.html build/full-html/english.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -81,6 +128,12 @@ jobs:
           set -euo pipefail
           for attempt in $(seq 1 20); do
             if curl -fsSL --max-time 60 "https://trucco86.github.io/agentic-sdlc-premium/?v=$GITHUB_SHA" -o /tmp/public-book.html && cmp -s /tmp/public-book.html build/full-html/index.html; then
+              if [ "$EDITION" = bilingual-beta ]; then
+                if ! curl -fsSL --max-time 60 "https://trucco86.github.io/agentic-sdlc-premium/english.html?v=$GITHUB_SHA" -o /tmp/public-english.html || ! cmp -s /tmp/public-english.html build/full-html/english.html; then
+                  sleep 10
+                  continue
+                fi
+              fi
               echo "Public HTML matches complete generated book"
               exit 0
             fi

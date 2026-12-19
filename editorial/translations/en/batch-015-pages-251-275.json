@@ -1,0 +1,285 @@
+{
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "language": "en",
+  "units": [
+    {
+      "page": 251,
+      "source_text_sha256": "86f4f0bbc184fd78e6e6ea51b25e8933f52447917c4568a6ecbac2d29e605763",
+      "translated_text": "AGENTIC SDLC / LESSON 68 | Standalone material · 26/10/2026\n\n3. Java example: checkout with constraints\n\nThe example uses standard Java without external dependencies. A greedy generator selects scenarios covering interactions not yet exercised. The program calculates 2-way and 3-way coverage over the same domain, then validates a financial invariant.\n\nSimplified model\n\nrecord Scenario(String plan, String method,\n                String psp, String retry, String flag) {\n    boolean valid() {\n        return !(method.equals(\"PIX\")\n              && psp.equals(\"SECONDARY\"));\n    }\n\n    boolean simulatedRegression() {\n        return psp.equals(\"SECONDARY\")\n            && retry.equals(\"SAFE\")\n            && flag.equals(\"NEW\");\n    }\n}\n\nThe simulated regression is deliberate: the combination of secondary PSP + safe retry + new feature flag creates two effective authorizations for a single intent. This is not a failure identified in a real system.\n\nBusiness invariant\n\nint effectiveAuthorizations =\n    scenario.simulatedRegression() ? 2 : 1;\n\nif (effectiveAuthorizations > 1) {\n    throw new AssertionError(\"Dupla autorizacao\");\n}\n\nOriginal assertion message: “Dupla autorizacao” means “Duplicate authorization.”\n\nFinancial rule: one payment intent must not produce two effective authorizations. In the real world, that rule depends on idempotency, the PSP, reconciliation, persistence, and timeout handling.\n\nComplete executable code: the original states that the file CheckoutCombinatorialDemo.java accompanies this lesson.\n\nCristian Trucco | Agentic SDLC Premium | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative Java example preserved; original Portuguese assertion message explained, not compiled or executed.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 252,
+      "source_text_sha256": "8362495bbb61bfbe448187f812716f2afa98b22da080f6216bac41299f65ac95",
+      "translated_text": "AGENTIC SDLC / LESSON 68 | Standalone material · 26/10/2026\n\n4. Reported execution evidence: 2-way versus 3-way\n\nThe original reports that the program was compiled and executed locally with OpenJDK 21 using Java 25-compatible syntax. The generator is deterministic for this model, and coverage verification is independent of scenario selection.\n\nIndicator | Result\nPossible combinations without constraints | 48\nValid combinations | 36\nPairwise (2-way) suite | 7 scenarios\nPair coverage | PASS: all valid pairs\nViolations found in 2-way | 0\n3-way suite | 16 scenarios\nTriple coverage | PASS: all valid triples\nViolations found in 3-way | 2 scenarios with simulated regression\n\nLesson: the pairwise suite passed but did not exercise the critical three-factor interaction. The 3-way suite found it. “Complete coverage” always requires stating coverage of what.\n\nCorrect interpretation\n\nThe reduction from 36 to 7 scenarios illustrates the efficiency of 2-way coverage in this model. It does not mean that 7 tests are sufficient for production checkout. The 3-way suite contains 16 scenarios and finds the deliberately introduced defect; it also does not prove correctness of all possible sequences.\n\nRisk-based policy\n\nA reasonable proposal is to use 2-way for broad configuration regressions and increase to 3-way for combinations involving PSP, retry, and feature flag. For payment flows, complement this with state, idempotency, contract, replay, and reconciliation tests.\n\nCristian Trucco | Agentic SDLC Premium | 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Reported OpenJDK 21 experiment and educational counts retained; not reexecuted or independently verified.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 253,
+      "source_text_sha256": "863f920c069218a1f54a3266b3090576835ff082bf498e5d90fc3d2f1afb489d",
+      "translated_text": "AGENTIC SDLC / LESSON 68 | Standalone material · 26/10/2026\n\n5. Downstream application in the foundation\n\nA foundation may offer combinatorial coverage as a shared capability for squads and agents. This prevents each team from inventing its own scenario matrix or confusing test volume with coverage quality.\n\nRecommended capabilities\n\nComponent | Function\nConfiguration Model Registry | Versions domain parameters, values, constraints, and owners.\nInteraction Risk Policy | Defines coverage strength by risk and modified surface.\nGenerator Adapter | Integrates generators such as ACTS or PICT.\nScenario Environment Builder | Provisions data, contracts, flags, and simulated PSPs.\nCoverage Evidence Service | Calculates required and actually covered interactions.\nIndependent Admission Gate | Blocks releases without required coverage/invariants.\n\nIntegration into the engineering cycle\n\nThe agent may propose new parameters and constraints when identifying a flow. However, changing the coverage model must undergo review: removing a parameter is an indirect way to weaken tests. The gate must compare the matrix against the approved model version and record the policy digest.\n\nExecutive implication\n\nThe gain is to reduce the cost of testing combinations without accepting an invisible regression as a trade-off.\n\nFor digital channels, this protects journeys that vary by product, channel, plan, offer, payment method, partner, and feature flag. The relevant metric is not the “number of test cases,” but coverage of critical interactions and configuration incidents that escape into production.\n\nIndicators: t-way coverage by critical domain; escaped interaction defects; generation/execution time; CI cost per approved change; payment defects by combination; and verification lead time.\n\nCristian Trucco | Agentic SDLC Premium | 6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Platform capability table retained as structured rows.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 254,
+      "source_text_sha256": "5b8a2b3534bc4361263fc8ab3b1e49a19039d5f3ecb4173199b73ebc09586cf8",
+      "translated_text": "AGENTIC SDLC / LESSON 68 | Standalone material · 26/10/2026\n\n6. Primary sources described in the original as verified\n\nThe sources below document the technique, tools, and execution of parameterized tests. They do not automatically validate the specific checkout policy proposed; that policy is an architectural application of the material.\n\nNIST | Automated Combinatorial Testing for Software\nhttps://csrc.nist.gov/projects/automated-combinatorial-testing-for-software\n\nNIST ACTS project: covering arrays, combinatorial testing methods, and tools. The documentation describes support for different interaction strengths and constraints.\n\nNIST | ACTS project tools\nhttps://github.com/usnistgov/combinatorial-testing-tools\n\nInstitutional repository with tools for combinatorial coverage measurement and sequence generation.\n\nMicrosoft | PICT\nhttps://github.com/microsoft/pict\n\nGenerator of combinatorial scenarios and models with parameters, values, and constraints.\n\nJUnit | User Guide\nhttps://docs.junit.org/5.13.1/user-guide/index.html\n\nParameterized tests and argument sources for executing generated matrices in the Java ecosystem.\n\nSummary for retention\n\n1. CIT covers parameter interactions, not temporal sequences.\n2. Pairwise guarantees valid pairs, not triples.\n3. Constraints avoid impossible tests.\n4. Strength t must reflect risk and criticality.\n5. Coverage does not replace an oracle or financial invariants.\n6. Agents may generate scenarios; independent gates must evaluate sufficiency.\n7. The executive objective is to reduce validation cost and configuration defects without weakening payment safety.\n\nCristian Trucco | Agentic SDLC Premium | 7",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Reference URLs retained as printed, original verification claim attributed to source; not independently verified.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 255,
+      "source_text_sha256": "6ff64f2f97c8df907eace05aee1221e4f09f3e37267e19ab65b61eb8124f09b3",
+      "translated_text": "LESSON 68 | VISUAL LABORATORY\n\nCombinatorial Interaction Testing\n\nPractical application aligned with the lesson content.\n\nVERIFICATION FLOW\n\n1. Dimensions\n2. Pairwise combinations\n3. Critical scenarios\n4. Execution\n5. Gaps\n\nCHECKOUT EXAMPLE\n\nPlan x PSP x installments x feature flag\n\nACCEPTANCE CRITERION\n\nCover critical interactions and document untested combinations.\n\nEXERCISE: which pairwise combinations still leave residual risk?\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as sequential labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 256,
+      "source_text_sha256": "f8c56321b9d2fd86f2f1f43992f69cc10d8e3c38892a7e6885689a7aad5febf1",
+      "translated_text": "LESSON 69\n\nContinuous Control Assurance and machine-readable compliance evidence\n\nAgentic SDLC · Technical governance · Checkout and payments · 27/10/2026\n\n1. Why study this now?\n\nIn Lessons 65–68 we studied model checking, deterministic replay, evidence freshness, and combinatorial testing. The next problem is continuously demonstrating which security, privacy, and governance controls have been met, rather than merely accumulating CI results in a dashboard.\n\nImagine that an agent changes checkout to introduce a new PSP. The test suite passes, but the change also requires separation of duties, an audit trail, data minimization, and evaluation of credential access. Who proves that these controls were met, with which evidence, and under which policy version?\n\nCentral concept\n\nContinuous Control Assurance is an engineering proposal to connect required controls to executable verification, traceable evidence, and continuously updated release decisions. It is not automatic certification or a guarantee of regulatory compliance.\n\nOSCAL is a NIST format standard that helps structure catalogs, plans, and assessment results as machine-readable data.\n\nDistinction from Lesson 67: evidence freshness asks “is the proof still valid for this artifact?” Continuous control assurance asks “what obligations exist, which are covered, and where are the gaps?” They are complementary controls.\n\nAGENTIC SDLC / LESSON 69 / STANDALONE BOOKLET | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Lesson scope and date preserved; not a regulatory compliance certification.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 257,
+      "source_text_sha256": "2c07dcc069c32c1a78127aa9f8cec664dc33bfbbf95a8f31f66138479a295461",
+      "translated_text": "2. Reference architecture\n\nBusiness Intent + Change Risk\n  |\nControl Catalog / Profile (OSCAL)\n  |\nControl-to-Verification Map\n  |\nTask Contract + Required Controls\n  |\nAgent Change -> CI / Evals / Policy Tests\n  |\nIndependent Trusted Verifiers\n  |\nEvidence Records + Artifact Digest\n  |\nControl Coverage / Assessment Results\n  |\nExceptions + Remediation Backlog\n  |\nRelease Admission: ALLOW / BLOCK / REVIEW\n  |\nCanary -> Runtime Evidence -> Reassessment\n\nWhat is a standard and what is a proposal\n\nOSCAL provides data models for controls, implementation, and assessment. Mapping controls to engineering gates and the Release Admission Controller are proposed architecture for the foundation; they are not requirements imposed by OSCAL. OPA can implement decisions and produce decision logs, but evidence validation needs to be designed according to risk and the organization.\n\nSeparation of responsibilities\n\nImplementation agent: produces the change and requests validations. Independent verifiers: run tests and record results. Control curation: maintains the relationship among risks, policies, and evidence. Release controller: evaluates the set of controls and decides whether the change can proceed.\n\nAGENTIC SDLC / LESSON 69 / STANDALONE BOOKLET | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Architecture diagram represented as text; OSCAL distinction preserved.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 258,
+      "source_text_sha256": "466c82a0ce18a73d913c8e8d1586f329d95c6c4f03dd8b77e7f4bd54d0747859",
+      "translated_text": "3. Operational terminology\n\nTerm | Practical use\nControl Catalog | Governed set of applicable controls.\nControl Profile | Selection and adaptation of controls for a given context.\nControl Implementation | How a service or component implements a control.\nAssessment Result | Structured record of an assessment outcome.\nEvidence-to-Control Mapping | Explicit link between a control and verifiable proof.\nControl Coverage Gap | Required control lacking sufficient evidence.\nCompensating Control | Approved alternative control to address a specific risk.\nException / POA&M | Governed exception or plan to remediate gaps.\nSeparation of Duties | Prevent the same actor from producing and approving a critical action.\n\nExample mapping for checkout\n\nControl | Required evidence\nFinancial invariant | Independent test of single authorization per intent.\nSeparation of duties | Change author differs from high-risk approver.\nAudit trail | Event with run ID, artifact digest, policy revision, and decision.\nData minimization | Scanner and payload review ensuring no card data in logs.\n\nEvidence must point to an identified artifact, trusted verifier, and traceable execution. A declaration from the agent itself (“it is safe”) does not replace independent verification.\n\nAGENTIC SDLC / LESSON 69 / STANDALONE BOOKLET | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Terminology and checkout mapping tables retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 259,
+      "source_text_sha256": "71ebef57acc940945d43553223ffd292846a4eda465face21316668c04d49876",
+      "translated_text": "4. Java example: checkout\n\nThe laboratory implements an educational Control Coverage Gate. The high-risk change requires four controls. The decision only permits advancement when each control has approved evidence, bound to the correct digest and attributed to an identified verifier.\n\nenum Control {\n  SEGREGATION_OF_DUTIES, FINANCIAL_INVARIANTS,\n  AUDIT_TRAIL, DATA_MINIMIZATION\n}\nrecord Evidence(String controlId, String artifactDigest,\n  String verifierId, boolean passed, boolean signed,\n  String assessmentRunId) {}\nrecord Candidate(String artifactDigest, String policyRevision,\n  boolean highRisk, String authorId, String approverId) {}\n\nGate excerpt\n\nif (candidate.highRisk()\n    && candidate.authorId().equals(candidate.approverId())) {\n  return BLOCK; // segregation of duties\n}\nfor (Evidence item : evidence) {\n  if (item.passed() && item.signed()\n      && item.artifactDigest().equals(candidate.artifactDigest())\n      && item.verifierId() != null) {\n    covered.add(Control.valueOf(item.controlId()));\n  }\n}\nreturn covered.containsAll(required) ? ALLOW : BLOCK;\n\nThe original states that the complete code accompanies the lesson in CheckoutContinuousAssuranceDemo.java. The example is not an OSCAL parser, does not verify real cryptographic signatures, and does not replace a trusted PDP. In production, signatures, identity, policy, and separation of duties must be verified by services external to the agent.\n\nReported validation\n\nThe original reports that the example was compiled and executed with Java available in the environment. Seven checks passed: complete coverage, mismatched policy, separation of duties, missing control, missing signature, mismatched digest, and risk-proportionate requirements.\n\nAGENTIC SDLC / LESSON 69 / STANDALONE BOOKLET | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative code and reported seven checks preserved; not rerun; source explicitly states lack of real signature verification.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 260,
+      "source_text_sha256": "d2684ca2419cb0cc764267c0b5abcc8906e338e37d155bd9491355c1390d0128",
+      "translated_text": "5. Downstream application in the foundation\n\nShared capabilities\n\n- Control Registry: version of controls and profiles by domain, criticality, and change type.\n- Verification Catalog: catalog of tests, scanners, policy checks, and their owners.\n- Evidence Collector: signed results associated with digest, run ID, and policy revision.\n- Assessment Engine: calculation of coverage, gaps, exceptions, and need for human review.\n- Release Admission: independent policy to allow, block, or escalate a change.\n- Continuous Reassessment: reassess controls when artifact, tool, policy, architecture, or environment changes.\n\nCheckout journey\n\nAn agent changes integration with a PSP. Change impact identifies payments, fraud prevention, and reconciliation. The high-risk profile requires idempotency tests, separation-of-duties evidence, logs without sensitive data, and traceability. CI provides proof; the assessment engine evaluates coverage; the release controller decides. An uncovered control generates a block or explicit exception, never implicit approval.\n\nRisks and limitations\n\nAvoid “compliance theater”: checklists with weak evidence and mappings nobody reviews. Do not store payment payloads, secrets, or raw PII in decision logs. Retention, access, redaction, and legal basis must be defined before collection. Control coverage does not equate to independent auditing or legal compliance.\n\n6. Executive implication\n\nWith agents, the rate of changes may grow faster than human capacity to review risks. A continuous assurance layer allows human judgment to focus on exceptions and high-impact changes without turning every PR into a manual process. The benefit depends on the quality of controls and verifiers, not the number of documents produced.\n\nRecommended metrics: critical control coverage; percentage of changes with independent evidence; time to close gaps; expired exception rate; human minutes per high-risk change; incidents associated with missing controls.\n\nAGENTIC SDLC / LESSON 69 / STANDALONE BOOKLET | 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Governance recommendations translated as written, not legal advice or regulatory verification.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 261,
+      "source_text_sha256": "84b1dba1fac292a34e55f2a811062f2f50b367777a92e33c6d79a44cb7ec1fdb",
+      "translated_text": "7. Primary sources described in the original as verified\n\nNIST OSCAL | Official project:\nhttps://pages.nist.gov/OSCAL/\n\nNIST CSRC | OSCAL models and resources:\nhttps://csrc.nist.gov/projects/open-security-controls-assessment-language\n\nNIST AI Risk Management Framework 1.0:\nhttps://airc.nist.gov/airmf-resources/airmf/5-sec-core/\n\nOpen Policy Agent | Policy testing:\nhttps://www.openpolicyagent.org/docs/policy-testing\n\nOpen Policy Agent | Decision logs:\nhttps://www.openpolicyagent.org/docs/management-decision-logs\n\nThe sources underpin the formats, assessment mechanisms, and governance. The Continuous Control Assurance architecture described in this lesson is a proposed application to Agentic SDLC, not an independent standard.\n\n8. Practice exercise\n\nConsider an agent that changes authorization retry. Financial tests pass, but the sensitive data scanner fails. The change is classified HIGH and the registered approver is the author agent itself. Question: should the release proceed? Which controls are missing and what evidence would you require?\n\nExpected answer: block. There are at least two gaps: data minimization and separation of duties. The team needs to correct the leak, produce independent verification evidence, and obtain eligible approval under the active policy.\n\nSummary for retention\n\n- Continuous Control Assurance connects obligations, verification, evidence, and release decisions.\n- OSCAL structures control and assessment data; it does not automate compliance judgment on its own.\n- Evidence freshness validates currency; control coverage validates completeness of obligations.\n- The agent may produce a change and request tests, but cannot approve its own critical controls.\n- In checkout, idempotency, auditing, separation of duties, and data protection are relevant controls.\n- The value metric is reduced risk per successful change, not the volume of evidence generated.\n\nAGENTIC SDLC / LESSON 69 / STANDALONE BOOKLET | 6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Original verification claims attributed to source; URLs retained without independent verification.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 262,
+      "source_text_sha256": "ad24f0abce84b6af5a16bfae435540557f6ad2344e12bfd558807736ee7d99fb",
+      "translated_text": "VISUAL LABORATORY | LESSON 69\n\nContinuous Control Assurance\n\nEducational model applied to agentic software engineering.\n\nEXECUTION FLOW\n\n1. Control\n2. Continuous collection\n3. Verification\n4. Exception\n5. Audit\n\nAPPLIED CASE\n\nAgent access policy for the billing API.\n\nACCEPTANCE CRITERION\n\nEvery exception must have an owner, expiration, and evidence.\n\nEXERCISE: describe a negative scenario, the necessary evidence, and the decision.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as sequential labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 263,
+      "source_text_sha256": "d3dd49c645e80cdab855e03e5d40838aedb4b74e783a0111cb6812fd8337034b",
+      "translated_text": "AGENTIC SDLC / LESSON 70 / STANDALONE BOOKLET\n\nAGENTIC SDLC · LESSON 70\n\nDifferential Testing and Shadow Verification\n\nHow to compare current logic and an implementation produced by agents using representative traffic, without duplicating payments or releasing financial effects.\n\nLearning path: Advanced Engineering → Independent Verification → Progressive Delivery. Prerequisites: Lessons 65–69 (model checking, replay, freshness, combinatorial testing, and control assurance).\n\n1. Concept: a change can be correct in isolation and diverge from production behavior\n\nUnit tests, contracts, and invariants are necessary, but do not always capture the real diversity of checkout decisions: offers, trials, PSPs, card brands, fraud prevention, partners, feature flags, and rule versions. Differential Testing compares two engines exposed to the same controlled input, using an explicit policy to classify divergences. The goal is not to prove that the old version is correct; it is to identify unexpected differences before expanding the blast radius.\n\nShadow Verification runs candidate logic in parallel or outside the primary route. The result does not influence the response delivered to the user and must not produce external effects. Traffic mirroring, as documented by Istio, replicates requests outside the critical path; by default, mirrored responses are discarded. Therefore, comparing decisions requires additional instrumentation and its own correlation.\n\nExample: the current version rejects a trial with PIX, but the candidate accepts the combination and forwards it to the PSP. A happy-path card test does not notice. Differential comparison reveals the divergence in the trial + PIX cohort before any authorization.\n\nCristian Trucco | Agentic SDLC Premium | Page 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Lesson header and illustrative divergent checkout case retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 264,
+      "source_text_sha256": "bf722e9c47cf0de70529dd57c3655a087ee9fdee8a967c7634ed362245f8087a",
+      "translated_text": "AGENTIC SDLC / LESSON 70 / STANDALONE BOOKLET\n\n2. Reference architecture\n\nProduction Request (no PII in the test package)\n  |\n  +--> Baseline Decision Engine --> Real response --> PSP (production only)\n  |\n  +--> Snapshot: flags + clock + contract + version\n           |\n           v\n       Shadow Queue (isolated)\n           |\n       Side-Effect Fence\n           |\n       Candidate Decision Engine\n           |\n       Canonical Normalizer\n           |\n       Differential Comparator\n           |\n       Risk & Cohort Classifier\n           |\n       Evidence Bundle + Gate\n           |\n       BLOCK / REWORK / CANARY\n\nEssential separation: shadow execution may evaluate eligibility, routing, and price, but must not authorize, capture, refund, publish release events, or change customer state. Blocking must be enforced by identity, network, tools, and dependencies, not by a prompt asking the agent not to perform these actions.\n\n3. Terminology and comparison criteria\n\nTerm | Operational definition\nBaseline | Behavior of the production version or a reference contract. Not necessarily correct.\nCandidate | New implementation proposed by the agent.\nShadow cohort | Set of representative cases analyzed without affecting the user.\nCanonicalization | Normalization of volatile fields, such as random IDs, irrelevant ordering, and timestamps.\nAllowed divergence | Intentional difference explicitly approved by product contract.\nCritical divergence | Difference in price, eligibility, financial route, idempotency, or release.\nComparator oracle | Independent rules for classifying equivalence and divergence.\nSide-effect fence | Technical barrier preventing charges and other external mutations.\n\n4. Java example: checkout decisions without authorizing payments\n\nThe laboratory uses a fixed clock, five scenarios, and two implementations. The candidate contains a deliberate regression: it accepts a trial with PIX. The comparison detects the deviation; a side-effect barrier rejects any attempt to call the PSP. The original states that the complete Java file accompanies the lesson.\n\nrecord CheckoutInput(String orderId, String plan,\n\nCristian Trucco | Agentic SDLC Premium | Page 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Architecture represented as structured labels; split Java record continues on page 265.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 265,
+      "source_text_sha256": "8802c075952f1b4f6151b89e94e1432f718783fa6efa2f5182a0f026937cc863",
+      "translated_text": "AGENTIC SDLC / LESSON 70 / STANDALONE BOOKLET\n\n                     Method method, boolean trial, int riskScore) {}\n\nrecord Decision(boolean eligible, int priceCents,\n                String route, boolean requires3ds, String reason) {}\n\nfor (CheckoutInput in : corpus) {\n    Decision baseline = production.decide(in, fixedClock);\n    Decision shadow = candidate.decide(in, fixedClock);\n    if (!baseline.equals(shadow)) {\n        divergences.add(new Divergence(in.orderId(), baseline, shadow));\n    }\n}\n\nThe decision contains eligibility, price in cents, route, and 3DS requirement. These properties must not be removed from the comparator to artificially increase the agreement rate. Volatile fields may be normalized; financial properties may not.\n\nReported laboratory outcome: six checks passed. Across five inputs, there was one critical divergence (20%), limited to the trial + PIX cohort. The reported execution demonstrated blocking the authorization call; no real PSP integration was performed. The expected gate result is BLOCK.\n\n5. Implementation strategy downstream in the platform\n\nControl Plane: business rule catalog, definition of mandatory cohorts, comparison contracts, allowed divergence policy, risk thresholds, and promotion control. Data Plane: minimized input collection, shadow queue, flag snapshot, isolated sandbox, comparison executor, evidence aggregator, and auditing.\n\nOpenFeature defines evaluation context for feature flag decisions, including targeting key and contextual attributes. In a reliable comparison, baseline and candidate must receive the same context snapshot; otherwise, divergences may result merely from changes in segmentation rather than new logic.\n\nSuggested pipeline: (1) deterministic tests; (2) incident replay; (3) offline differential testing with a versioned corpus; (4) shadow execution of representative cohorts, with isolation; (5) independent gate; (6) controlled canary; (7) production metrics and rollback. Shadow does not replace canary, since it does not measure all real effects of an authorized operation.\n\nGate | Proposed criterion\nCoverage | Highest-risk cohorts present: trial, PIX, card, alternative PSP, fraud prevention, partners, and upgrade.\nIntegrity | Same context, contract version, and clock; documented normalization.\nSafety | Zero financial effects during shadow; zero production credentials in candidate.\nCritical divergence | Zero unapproved differences in price, eligibility, route, and idempotency.\nReliability | No lost events, correlatable comparison, explicit sample and limitations.\n\nCaution: zero divergences in a sample does not prove universal equivalence. Rare cases, external dependencies, and asynchronous effects require additional testing and monitoring. The baseline may also contain defects; independent invariants take precedence over simple agreement.\n\nCristian Trucco | Agentic SDLC Premium | Page 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Continuation of page 264; reported six checks and 20% divergence belong to original lab, not new execution.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 266,
+      "source_text_sha256": "5b54b504947c18f2a3c49e6fe7b2f6bb8632128dae059b1c3f6ef896c1dc675a",
+      "translated_text": "AGENTIC SDLC / LESSON 70 / STANDALONE BOOKLET\n\n6. Executive implication: commerce, checkout, and agent autonomy\n\nThe strategic gain is to allow agents to change conversion, offer, and payment rules without depending exclusively on manual acceptance testing by scenario. The organization stops evaluating only whether the new implementation “passes its tests” and begins measuring where, how, and for which cohorts it diverges from current behavior.\n\nThe investment makes sense when diversity of plans, channels, partners, and payment methods makes exhaustive testing infeasible. For D2C checkout, I would prioritize: Critical Divergence Rate, Shadow Cohort Coverage, Uncomparable Rate, Side-Effect Attempt Rate, validation time, and escaped financial defects. Segmentation by product, platform, PSP, and partner is essential; a low aggregate rate may conceal serious regressions in a small cohort.\n\nManagement decision: shadow verification should be a shared foundation capability, with comparison rules owned by the domain and execution/observability owned by the platform. The agent implements and investigates; the independent gate decides release eligibility.\n\n7. Primary sources described in the original as verified\n\nIstio | Mirroring | https://istio.io/latest/docs/tasks/traffic-management/mirroring/\nDocuments mirroring outside the critical path and discarding shadow responses.\n\nOpenFeature | Evaluation Context | https://openfeature.dev/specification/sections/evaluation-context/\nSpecifies context and precedence for flag evaluation.\n\nStripe | Idempotent requests | https://docs.stripe.com/api/idempotent_requests\nDocuments idempotency keys; differences between v1 and v2 APIs.\n\nJUnit | User Guide | https://docs.junit.org/6.1.3/overview.html\nOfficial reference for the JVM testing platform and extensions.\n\nSummary for retention\n\n- Differential testing compares decisions from two implementations under equivalent inputs.\n- Shadow verification executes the candidate outside the response path and without financial effects.\n- The baseline is not an absolute oracle: independent business invariants remain mandatory.\n- Context, flags, clock, and contracts must be frozen to avoid false divergences.\n- Normalizing timestamps is acceptable; normalizing price or eligibility differences is not.\n- Representative samples and critical cohorts matter more than a global agreement rate.\n- The agent proposes and corrects; the foundation verifies and governs promotion to production.\n\nCristian Trucco | Agentic SDLC Premium | Page 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "URLs retained as printed; source verification not repeated.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 267,
+      "source_text_sha256": "b11172beb860d659fe4aa9f347a2b17f82696e384089d2568e55d11c9e0a44d1",
+      "translated_text": "VISUAL LABORATORY | LESSON 70\n\nDifferential Testing\n\nEducational model applied to agentic software engineering.\n\nEXECUTION FLOW\n\n1. Common input\n2. Version A / version B\n3. Normalize\n4. Compare\n\nAPPLIED CASE\n\nNew installment calculation engine.\n\nACCEPTANCE CRITERION\n\nDifferences in interest, rounding, or eligibility block the change.\n\nEXERCISE: describe a negative scenario, the necessary evidence, and the decision.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as sequential labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    },
+    {
+      "page": 268,
+      "source_text_sha256": "c1704a83b092b07944ca65da1f3394979f6c4ca34dd569a234fd30eef59cb381",
+      "translated_text": "AGENTIC SDLC / LESSON 71 | ADVANCED ENGINEERING LEARNING PATH\n\nLESSON 71\n\nMutation Testing and quality of AI-generated tests\n\nHow to measure whether a suite detects real regressions, rather than merely executing lines of code.\n\nCENTRAL QUESTION\n\nA coding agent generated 120 tests, all green, and coverage reached 95%. What proves that these tests would reject an incorrect change in discount calculation or purchase eligibility?\n\nBy the end of this lesson, you should be able to:\n- Differentiate line coverage, mutation score, and test strength.\n- Interpret killed, survived, no coverage, and equivalent mutants.\n- Apply mutation testing to financial checkout decisions.\n- Define a risk-proportionate downstream gate without turning every PR into an exhaustive test.\n\nConnection to the learning path\n\nLesson 70 compared decisions from different versions using differential testing. Here the question changes: even without two reference versions, can existing tests detect plausible failures? Mutation testing tests the strength of oracles, not parity between implementations.\n\nLesson principle\nCoverage shows where the test ran. Mutation helps show what the test actually notices.\n\nCristian Trucco | Agentic SDLC Premium | 1",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Illustrative 120 tests and 95% coverage retained; not an actual observed metric.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 269,
+      "source_text_sha256": "46e6b4e0a7b125d4f4e4c2bbae07f6baf391e5f85c99de2a9b02c4095ddf3183",
+      "translated_text": "AGENTIC SDLC / LESSON 71 | ADVANCED ENGINEERING LEARNING PATH\n\n1. Concept and architecture\n\nMutation testing creates small, controlled changes in program behavior and runs tests against each mutated version. When a test fails, the mutant was killed. When tests pass despite the change, it survived and requires investigation. PIT applies mutations to Java bytecode; it does not necessarily edit source code.\n\nReference architecture for downstream\n\nTask Contract + Risk Tier | Agent-generated code + tests\nBaseline: build + green suite | Selection of critical classes\nMutators / PIT Runner | Mutants + targeted tests\nMutation Report + Surviving Mutants | Agent Test Hardening\nIndependent verification | Evidence Bundle + Review\nMerge Queue / Release Gate | Outcome and learning\n\nWhat each layer proves\n\nGreen baseline: the original implementation satisfies the suite. Mutation: measures sensitivity to artificial defects. Invariants: preserve business properties such as not authorizing duplicate charges. Review: decides whether surviving mutants are real risks or equivalent alterations.\n\nIMPORTANT LIMIT\n\nMutation testing does not prove the absence of defects or replace integration, contract, concurrency, or PSP-scenario tests. Quality depends on selected operators, analyzed code, and existing oracles.\n\nCristian Trucco | Agentic SDLC Premium | 2",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Reference architecture encoded as labeled rows; visual review pending.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 270,
+      "source_text_sha256": "44d66eae16fa8514f8d051fb38b45dd651be0608adf2286614edb51a38b8aea6",
+      "translated_text": "AGENTIC SDLC / LESSON 71 | ADVANCED ENGINEERING LEARNING PATH\n\n2. Essential terminology\n\nTerm | Meaning and decision\nMutant | Program variant with a controlled change, such as > replaced with >=.\nKilled | At least one test failed against the variant; detection is observable.\nSurvived | No selected test detected the change; review the case, oracle, and risk.\nNo coverage | The mutated line was not executed by the selected tests.\nEquivalent mutant | Change without relevant behavioral difference in the analyzed domain; not every survivor is a defect.\nMutation score | Proportion of killed mutants among the considered mutants; the denominator and filters must be explicit.\nTest strength | In PIT, proportion killed/(killed + survived), excluding mutants with no coverage; different from mutation score.\nRisk-based gate | Policy requiring stronger verification for price, eligibility, payments, and fraud prevention.\n\nUseful mutators for checkout\n\nMutator | Example detectable failure\nCONDITIONALS_BOUNDARY | discountBps > 2000 becomes >= 2000: discount exactly at the limit is rejected.\nNEGATE_CONDITIONALS | !eligible becomes eligible: eligibility rule inverted.\nMATH | Discount subtraction becomes addition: charged total increases.\nPRIMITIVE_RETURNS | Calculated value may be replaced with zero.\n\nBeware of the isolated number\n\nA 95% score in peripheral code does not compensate for a surviving mutant allowing duplicate charges. For HIGH/CRITICAL changes, the gate must consider critical survivors by invariant, not merely a global percentage.\n\nCristian Trucco | Agentic SDLC Premium | 3",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Technical definitions and mutator table retained; tool-specific claims need independent review.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 271,
+      "source_text_sha256": "caec3c28f04647b68775096cd41b724b15a0006a0c41014a610aefedc081342d",
+      "translated_text": "AGENTIC SDLC / LESSON 71 | ADVANCED ENGINEERING LEARNING PATH\n\n3. Java example: checkout and discount\n\nScenario: checkout receives an amount in cents, a discount in basis points (10% = 1000 bps), and eligibility. The policy accepts discounts up to 20%, rounds the discount portion down, and never authorizes an ineligible customer. The laboratory does not call a real PSP or services.\n\nRepresentative rule excerpt\n\nrecord Quote(long amountCents, int discountBps,\n             boolean eligible) {}\n\nif (q.amountCents() <= 0) return reject(\"INVALID_AMOUNT\");\nif (q.discountBps() < 0 || q.discountBps() > 2000)\n    return reject(\"INVALID_DISCOUNT\");\nif (!q.eligible()) return reject(\"INELIGIBLE\");\n\nlong discount = Math.multiplyExact(\n    q.amountCents(), q.discountBps()) / 10000L;\n\nlong payable = Math.subtractExact(q.amountCents(), discount);\nreturn new Decision(APPROVED, payable, \"OK\");\n\nTwo test sets, the same rule\n\nSuite | Cases | Educational result\nWeak | Happy path; zero amount; discount above maximum. | 2 of 6 mutants killed (33.3%).\nRisk-oriented | Previous cases + exact 20% limit; ineligible; rounding of 101 cents; 1-cent purchase. | 6 of 6 mutants killed (100%).\n\nManually introduced mutants\n\nBoundary change (printed as \">>=\" in the original); eligibility inversion; add discount; round discount up; reject 1-cent amount; ignore eligibility. All six are educational defects constructed in the laboratory code, not a report produced by PIT.\n\nREPORTED EXECUTION EVIDENCE\n\nJava 21: weak suite = 2/6; risk-oriented suite = 6/6; baseline passed in both. The code uses Java 25-compatible features, but was not compiled with JDK 25.\n\nCristian Trucco | Agentic SDLC Premium | 4",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Original prints ambiguous boundary notation >>=, retained and labeled; calculations and reported manually introduced mutant results retained, not rerun.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 272,
+      "source_text_sha256": "6412c579aa08e101bb7036776ff4a277a6db5be9ffbf0947574730d2d22352ca",
+      "translated_text": "AGENTIC SDLC / LESSON 71 | ADVANCED ENGINEERING LEARNING PATH\n\n4. Downstream application and quality gates\n\nThe agentic foundation should use mutation testing as a verifier independent of the agent that generated the change. The agent may propose new tests but cannot independently approve their sufficiency.\n\nFoundation component | Responsibility\nRisk Classifier | Identify changes to price, payment, entitlement, fraud prevention, idempotency, and promotions.\nMutation Scope Planner | Select relevant classes and mutators, limit cost, and record exclusions.\nTrusted Mutation Runner | Run PIT in isolated CI on pinned commit and dependencies.\nSurvivor Triage Agent | Explain surviving mutants and propose tests; do not self-approve equivalence.\nIndependent Verification | Rerun suite, check invariants, and bind result to commit.\nEvidence Registry | Store report, baseline, mutators, tool version, scope, and exceptions.\n\nSuggested risk-based policy (example, not market standard)\n\nLOW: run deterministic tests; sample-based or on-demand mutation. MEDIUM: mutation testing targeting changed classes, with survivor triage. HIGH: do not admit survivors violating critical checkout invariants; independent review of exceptions. CRITICAL: full gate in affected domain, traceable evidence, and human approval for exceptions.\n\nExample execution with PIT in a configured Maven project\n\nmvn test-compile org.pitest:pitest-maven:mutationCoverage\n\n# Review generated HTML in target/pit-reports/\n\nDo not execute this command in the pure Java laboratory without first creating a Maven project with JUnit and PIT configured. The plugin version must be pinned and validated by the team; this material does not claim actual PIT execution.\n\nCristian Trucco | Agentic SDLC Premium | 5",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Maven command and caveat preserved; no PIT execution claimed; comment translated.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 273,
+      "source_text_sha256": "5b0f7110ecb88c6072646e9512a5e3bc4d288141e6a87d0fe9600bac40bccd5e",
+      "translated_text": "AGENTIC SDLC / LESSON 71 | ADVANCED ENGINEERING LEARNING PATH\n\n5. Metrics, limits, and executive decision\n\nMetric | How to use it without creating the wrong incentive\nCritical Mutant Survivors | Number and severity of survivors in financial rules; high priority.\nMutation Score / Test Strength | Analyze by module and period, with documented denominator, filters, and equivalents.\nMutation Feedback Time | Additional time until the PR receives useful diagnosis.\nEscaped Defect Rate | Production defects that tests should have detected.\nCost per Successful Change | Includes compute, CI, triage, rework, and human review.\n\nExecutive implication\n\nWhen AI accelerates code and test generation, counting tests or covered lines becomes an insufficient indicator. Mutation testing adds a measure of fault sensitivity. The platform decision is not “run more tests on every PR,” but target verification effort at financial risk and change impact.\n\nAdoption trade-off\n\nMutation testing consumes CPU and CI time, may produce equivalent mutants, and requires specialized triage. The best design combines incremental scope, relevant mutators, reliable baseline, cost limits, and critical survivor analysis. PIT documentation warns that incremental analysis involves dependency assumptions; do not treat it as absolute proof of no regression.\n\nDECISION FOR THE FOUNDATION\n\nRecommended pilot: Checkout Pricing + Eligibility. Measure critical survivors, additional CI time, false block rate, and escaped defects for four to six weeks. Expand only after evidence of net benefit.\n\nCristian Trucco | Agentic SDLC Premium | 6",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Pilot recommendation and four-to-six-week period retained.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 274,
+      "source_text_sha256": "e3b5d315f7a535ed9a00860687464c54217b1c1f578990c2f724be50bc706f43",
+      "translated_text": "AGENTIC SDLC / LESSON 71 | ADVANCED ENGINEERING LEARNING PATH\n\n6. Practice exercise\n\nSituation: an agent changes the 20% discount limit and generates tests with 100% line coverage. PIT identifies a surviving mutant in the condition discountBps > 2000.\n\nQuestion 1. Which boundary test is missing and why?\nQuestion 2. If the mutant changes only a log, should the same financial gate block it? Justify the policy.\nQuestion 3. What evidence must accompany the PR before a merge decision?\n\nSuggested answer key\n\n1. A test of exactly 2000 bps (20%), because > and >= differ at that point.\n2. Not automatically: confirm equivalence or observable irrelevance with justification and owner, without silent exceptions.\n3. Commit and scope, PIT version and mutators, baseline, result by mutant, added cases, invariants, approved exceptions, and independent rerun.\n\nPrimary sources described in the original as verified on 29/10/2026\n\n- PIT | Concepts and mutant statuses: https://pitest.org/quickstart/basic_concepts/\n- PIT | Mutation operators: https://pitest.org/quickstart/mutators/\n- PIT | Maven integration and thresholds: https://pitest.org/quickstart/maven/\n- PIT | Incremental analysis limitations: https://pitest.org/quickstart/incremental_analysis/\n- JUnit | Official guide: https://docs.junit.org/current/user-guide/\n\nSummary for retention\n\n1. Line coverage does not measure ability to detect defects.\n2. A killed mutant was detected; survived requires investigation.\n3. Equivalent mutants and analysis scope matter when interpreting scores.\n4. In checkout, prioritize boundaries, rounding, eligibility, and financial invariants.\n5. The coding agent proposes tests; the independent gate verifies and records evidence.\n6. Optimize quality per successful change, not an isolated percentage.\n\nCristian Trucco | Agentic SDLC Premium | 7",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Original verification date and links preserved; claims not independently verified.",
+        "Technical and editorial claims translated as written; independent review pending."
+      ]
+    },
+    {
+      "page": 275,
+      "source_text_sha256": "a5527a8c3cc4a542231d9c93eba47219f261395431fb8f196128379ef56b7f7b",
+      "translated_text": "VISUAL LABORATORY | LESSON 71\n\nMutation Testing\n\nEducational model applied to agentic software engineering.\n\nEXECUTION FLOW\n\n1. Baseline test\n2. Rule mutation\n3. Execute suite\n4. Measure survivors\n\nAPPLIED CASE\n\nRemove the approved-payment check.\n\nACCEPTANCE CRITERION\n\nThe test must fail when critical validation is removed.\n\nEXERCISE: describe a negative scenario, the necessary evidence, and the decision.\n\nCristian Trucco",
+      "author": "chatgpt-translation",
+      "reviews": {},
+      "source_notes": [
+        "Visual lab translated as ordered labels.",
+        "Technical and editorial claims translated as written; independent review pending.",
+        "The personal contact email in the original footer is omitted consistently with earlier batches pending approval for public contact details; author attribution retained."
+      ]
+    }
+  ]
+}
