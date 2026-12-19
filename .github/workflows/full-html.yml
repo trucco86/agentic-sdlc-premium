@@ -34,6 +34,16 @@ jobs:
           assert not list(folder.glob("*.svg"))
           assert (folder / "index.html").is_file()
           PY
+      - name: Build local bilingual and English-only previews
+        run: |
+          python scripts/build_full_html.py --preview-translations editorial/translations/en --output build/bilingual
+          python scripts/build_full_html.py --preview-translations editorial/translations/en --english-only --output build/english
+      - name: Install Chromium for interactive QA
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Validate real PT/EN switching (desktop and mobile, with and without JS)
+        run: python tests/reader_browser_smoke.py build/bilingual/preview.html build/english/english-preview.html
       - name: Upload private HTML preview
         uses: actions/upload-artifact@v4
         with:
