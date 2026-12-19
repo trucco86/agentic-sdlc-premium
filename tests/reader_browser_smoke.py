@@ -31,6 +31,8 @@ def main():
                 assert page.locator("#sumario a[href^='#p']").count() == 88
                 assert page.locator("section.page").count() == 323
                 expect(page.locator('#language-pt')).to_be_checked()
+                expect(page.locator('#sumario a[href="#p11"] .pt')).to_contain_text("Workflows e agentes: diferenças")
+                expect(page.locator('#sumario a[href="#p323"] .pt')).to_contain_text("Síntese do guia")
                 expect(page.locator('#p3 img.pt')).to_be_visible()
                 expect(page.locator('#p3 .page-text.en')).to_be_hidden()
                 page.locator('label[for="language-en"]').click()
@@ -38,6 +40,9 @@ def main():
                 expect(page.locator('#p3 img.pt')).to_be_hidden()
                 expect(page.locator('#p3 .page-text.en')).to_be_visible()
                 expect(page.locator('#sumario h2 .en')).to_be_visible()
+                expect(page.locator('#sumario a[href="#p11"] .en')).to_contain_text("Workflows vs. agents")
+                expect(page.locator('#p11 .page-text.en')).to_contain_text("1. Workflows vs. agents")
+                expect(page.locator('#p323 .page-text.en')).to_contain_text("Key concepts")
                 expect(page.locator('#sumario h2 .pt')).to_be_hidden()
                 expect(page.locator('#p8 .source-excerpt.en')).to_contain_text("The pipeline emits a structured event.")
                 expect(page.locator('#p8 .source-excerpt.en')).not_to_contain_text("Harness Engineering")
@@ -76,6 +81,8 @@ def main():
                 assert page.locator("nav#sumario").count() == 1
                 assert page.locator("#sumario a[href^='#p']").count() == 88
                 assert page.locator("#p2 .map-topic").count() == 12
+                expect(page.locator('#sumario a[href="#p11"]')).to_contain_text("Workflows vs. agents")
+                expect(page.locator('#p11 .page-text.en')).to_contain_text("1. Workflows vs. agents")
                 assert not errors, errors
                 print(f"PASS {engine} {width}x{height}, JavaScript={javascript}: PT/EN, English-only, navigation")
                 context.close()

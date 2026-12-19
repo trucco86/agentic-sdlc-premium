@@ -1,0 +1,180 @@
+{
+  "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
+  "intent": "Shorten selected generic headings and align PT/EN without changing source or technical claims.",
+  "overrides": [
+    {
+      "page": 5,
+      "pt_original": "Oito partes, uma jornada",
+      "pt_lines": [
+        "Estrutura do guia"
+      ],
+      "en_original": "Eight parts, one journey",
+      "en_revised": "Guide structure"
+    },
+    {
+      "page": 7,
+      "pt_original": "Antes de começar: por que esta apostila existe",
+      "pt_lines": [
+        "Objetivo deste guia"
+      ],
+      "en_original": "Before you begin: why this guide exists",
+      "en_revised": "Purpose of this guide"
+    },
+    {
+      "page": 10,
+      "pt_original": "Contexto antes do conceito",
+      "pt_lines": [
+        "Agentes no ciclo de desenvolvimento"
+      ],
+      "en_original": "Context before the concept",
+      "en_revised": "Agents in the development lifecycle"
+    },
+    {
+      "page": 11,
+      "pt_original": "1. Qual é a diferença operacional entre workflow e agent?",
+      "pt_lines": [
+        "1. Workflows e agentes: diferenças"
+      ],
+      "en_original": "1. What is the operational difference between a workflow and an agent?",
+      "en_revised": "1. Workflows vs. agents",
+      "toc": {
+        "pt_original": "Qual é a diferença operacional entre workflow e agent?",
+        "pt_revised": "Workflows e agentes: diferenças",
+        "en_revised": "Workflows vs. agents"
+      }
+    },
+    {
+      "page": 11,
+      "pt_original": "Contexto antes do conceito",
+      "pt_lines": [
+        "Papel dos agentes no SDLC"
+      ],
+      "en_original": "Context before the concept",
+      "en_revised": "The role of agents in the SDLC"
+    },
+    {
+      "page": 12,
+      "pt_original": "2. Por que “mais autonomia do modelo” não é sinônimo de “mais segurança do sistema”?",
+      "pt_lines": [
+        "2. Autonomia não garante segurança"
+      ],
+      "en_original": "2. Why is greater model autonomy not synonymous with greater system safety?",
+      "en_revised": "2. Autonomy does not guarantee safety",
+      "toc": {
+        "pt_original": "Por que “mais autonomia do modelo” não é sinônimo de “mais segurança do sistema”?",
+        "pt_revised": "Autonomia não garante segurança",
+        "en_revised": "Autonomy does not guarantee safety"
+      }
+    },
+    {
+      "page": 18,
+      "pt_original": "Por que Context Engineering apareceu?",
+      "pt_lines": [
+        "Limites do prompt"
+      ],
+      "en_original": "Why did Context Engineering emerge?",
+      "en_revised": "Prompt limitations"
+    },
+    {
+      "page": 21,
+      "pt_original": "Por que surgiu a necessidade de instruções persistentes?",
+      "pt_lines": [
+        "Regras do repositório"
+      ],
+      "en_original": "Why did the need for persistent instructions arise?",
+      "en_revised": "Repository rules"
+    },
+    {
+      "page": 22,
+      "pt_original": "Por que estamos falando de Harness agora?",
+      "pt_lines": [
+        "Origem e função do harness"
+      ],
+      "en_original": "Why are we talking about harnesses now?",
+      "en_revised": "Origins and purpose of the harness"
+    },
+    {
+      "page": 24,
+      "pt_original": "Antes da definição: qual problema uma Skill resolve?",
+      "pt_lines": [
+        "Skills e procedimentos reutilizáveis"
+      ],
+      "en_original": "Before the definition: what problem does a Skill solve?",
+      "en_revised": "Skills and reusable procedures"
+    },
+    {
+      "page": 59,
+      "pt_original": "Como o trabalho começa a mudar",
+      "pt_lines": [
+        "Divisão de responsabilidades"
+      ],
+      "en_original": "How work begins to change",
+      "en_revised": "Division of responsibilities"
+    },
+    {
+      "page": 256,
+      "pt_original": "1. Por que estudar isso agora?",
+      "pt_lines": [
+        "1. Controles contínuos"
+      ],
+      "en_original": "1. Why study this now?",
+      "en_revised": "1. Continuous controls"
+    },
+    {
+      "page": 288,
+      "pt_original": "1. O avanço desta aula",
+      "pt_lines": [
+        "1. Seleção de testes por risco"
+      ],
+      "en_original": "1. The advance in this lesson",
+      "en_revised": "1. Risk-based test selection"
+    },
+    {
+      "page": 293,
+      "pt_original": "A integridade da entrega não termina no build",
+      "pt_lines": [
+        "Integridade do artefato",
+        "publicado"
+      ],
+      "en_original": "Delivery integrity does not end at build",
+      "en_revised": "Integrity of the published artifact"
+    },
+    {
+      "page": 317,
+      "pt_original": "Da especificação à evidência auditável",
+      "pt_lines": [
+        "Especificação e evidências"
+      ],
+      "en_original": "From specification to auditable evidence",
+      "en_revised": "Specifications and evidence"
+    },
+    {
+      "page": 321,
+      "pt_original": "Da intencao a evidencia",
+      "pt_lines": [
+        "Validação de pagamentos"
+      ],
+      "en_original": "From intent to evidence",
+      "en_revised": "Payment validation",
+      "toc": {
+        "pt_original": "V0.6 | Laboratorio de orquestracao e evidencias",
+        "pt_revised": "Laboratório: validação de pagamentos",
+        "en_revised": "Lab: payment validation"
+      }
+    },
+    {
+      "page": 323,
+      "pt_original": "RESUMO RÁPIDO PARA FIXAR",
+      "pt_lines": [
+        "Síntese do guia"
+      ],
+      "en_original": "QUICK SUMMARY FOR RETENTION",
+      "en_revised": "Key concepts",
+      "toc": {
+        "pt_original": "Resumo rápido final",
+        "pt_revised": "Síntese do guia",
+        "en_revised": "Key concepts"
+      }
+    }
+  ]
+}

@@ -2,8 +2,9 @@
   "edition": "bilingual-beta",
   "owner_authorized": true,
   "authorized_on": "2026-12-19",
-  "authorization_scope": "Owner requested public production of the preliminary PT/EN beta; independent translation reviews remain pending. No final editorial approval or source PDF publication.",
+  "authorization_scope": "Owner requested public production of the preliminary PT/EN beta; independent translation reviews remain pending. No final editorial approval or source PDF publication. Editorial heading refinements to the web reader authorized by the owner on 2026-12-19; technical content, source and translation records unchanged.",
   "source_sha256": "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f",
   "translation_snapshot_sha256": "dfe8e0029490ca54bff62f444f595e7268c3d75bb629a1d2085b8f57c7cc95d9",
-  "pages": 323
+  "pages": 323,
+  "reader_titles_sha256": "6e35b67e21eb97e8a3979cfa7d0d62369367a0023d28ca7c76919f9fa6593f78"
 }
