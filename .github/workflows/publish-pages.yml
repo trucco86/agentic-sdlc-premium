@@ -1,15 +1,16 @@
 name: Publish complete HTML book to GitHub Pages
-# Retry publication after repository visibility changed to public.
+# Publishing is a separate, explicitly authorized operation after merge.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/build_full_html.py'
-      - 'source/current.pdf'
-      - 'editorial/source_manifest.json'
-      - '.github/workflows/publish-pages.yml'
-      - 'requirements.txt'
   workflow_dispatch:
+    inputs:
+      edition:
+        description: "Edition to publish (bilingual requires complete independent approvals)"
+        required: true
+        default: portuguese
+        type: choice
+        options:
+          - portuguese
+          - bilingual
 permissions:
   contents: read
   actions: read
@@ -20,6 +21,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -34,16 +36,34 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Verify all tests
         run: python -m unittest discover -s tests -v
-      - name: Build complete HTML edition
-        run: python scripts/build_full_html.py
+      - name: Build explicitly selected edition
+        env:
+          EDITION: ${{ inputs.edition }}
+        run: |
+          set -euo pipefail
+          if [ "$EDITION" = bilingual ]; then
+            python scripts/build_full_html.py --approved-translations editorial/translations/en
+          elif [ "$EDITION" = portuguese ]; then
+            python scripts/build_full_html.py
+          else
+            echo "::error::Invalid edition"
+            exit 1
+          fi
       - name: Validate output and exclude source PDF
+        env:
+          EDITION: ${{ inputs.edition }}
         run: |
           python - <<'PY'
           from pathlib import Path
-          import json
+          import json, os
           site = Path("build/full-html")
           data = json.loads((site/"build-manifest.json").read_text())
           assert data["pages"] == 323
+          assert not data["preview"]
+          assert data["english_draft_pages"] == 0
+          expected = 323 if os.environ["EDITION"] == "bilingual" else 0
+          assert data["english_approved_pages"] == expected
+          assert ('id="language"' in (site/"index.html").read_text()) == bool(expected)
           assert len(list(site.glob("*.html"))) == 1
           assert (site/"index.html").read_text().count('<section class="page"') == 323
           assert (site/"index.html").is_file()
