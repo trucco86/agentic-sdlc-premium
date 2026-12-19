@@ -9,7 +9,7 @@ from pathlib import Path
 
 import fitz
 
-from scripts.build_full_html import build
+from scripts.build_full_html import build, V06_FIXES
 
 
 class FullHtmlTests(unittest.TestCase):
@@ -21,6 +21,7 @@ class FullHtmlTests(unittest.TestCase):
             for text in ("Primeira página", "Segunda página"):
                 page = doc.new_page()
                 page.insert_text((72, 72), text)
+            doc.set_toc([[1, "Introduction", 1], [1, "Second page", 2]])
             doc.save(pdf)
             doc.close()
             manifest = root / "manifest.json"
@@ -38,6 +39,11 @@ class FullHtmlTests(unittest.TestCase):
             self.assertIn("Primeira página", html.unescape(reader))
             self.assertIn("Segunda página", html.unescape(reader))
             self.assertNotIn('href="pagina-', reader)
+            self.assertEqual(reader.count('<nav id="sumario"'), 1)
+            self.assertIn('id="back-to-toc" href="#sumario"', reader)
+            self.assertIn('href="#p2"', reader)
+            self.assertNotIn('id="language"', reader)
+            self.assertNotIn('English (draft)', reader)
             self.assertIn("@media print{body.text-mode .page img{display:block}", reader)
 
     def test_rejects_modified_source(self):
@@ -52,6 +58,50 @@ class FullHtmlTests(unittest.TestCase):
             manifest.write_text(json.dumps({"sha256": "bad", "pages": 1}))
             with self.assertRaisesRegex(ValueError, "checksum"):
                 build(pdf, manifest, root / "site")
+
+
+    def test_preview_is_complete_isolated_and_source_bound(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            pdf = root / "source.pdf"
+            with fitz.open() as doc:
+                for text in ("Primeira", "Segunda"):
+                    doc.new_page().insert_text((72, 72), text)
+                doc.save(pdf)
+            digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"sha256": digest, "pages": 2}))
+            translations = root / "translations"
+            translations.mkdir()
+            with fitz.open(pdf) as doc:
+                units = [{"page": i, "source_text_sha256": hashlib.sha256(page.get_text(sort=True).encode()).hexdigest(),
+                          "translated_text": text}
+                         for i, (page, text) in enumerate(zip(doc, ("First", "Second")), 1)]
+            path = translations / "draft.json"
+            batch = {"source_sha256": digest, "language": "en", "units": units}
+            path.write_text(json.dumps(batch))
+            out = root / "preview"
+            build(pdf, manifest, out, translations)
+            self.assertFalse((out / "index.html").exists())
+            reader = (out / "preview.html").read_text()
+            self.assertIn('id="language"', reader)
+            self.assertIn('class="page-text en" lang="en">Second', reader)
+            self.assertIn("independent reviews pending", reader)
+            self.assertEqual(json.loads((out / "preview-manifest.json").read_text())["english_draft_pages"], 2)
+            batch["units"] = units[:1]
+            path.write_text(json.dumps(batch))
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                build(pdf, manifest, out, translations)
+            batch["units"] = units
+            units[1]["source_text_sha256"] = "invalid"
+            path.write_text(json.dumps(batch))
+            with self.assertRaisesRegex(ValueError, "Stale translation"):
+                build(pdf, manifest, out, translations)
+
+    def test_v06_corrected_bookmark_destinations(self):
+        self.assertEqual(V06_FIXES["Parte VII · Integração, métricas e governança"], 160)
+        self.assertEqual(V06_FIXES["Aula 67 | Evidence Freshness e TOCTOU"], 247)
+        self.assertEqual(V06_FIXES["Aula 77 | Supply Chain Risk Gates"], 313)
 
 
 if __name__ == "__main__":
