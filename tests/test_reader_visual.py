@@ -1,0 +1,37 @@
+import json
+import re
+import unittest
+from pathlib import Path
+
+from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot
+
+class ReaderVisualTests(unittest.TestCase):
+    def test_shared_map_preserves_groups_positions_topics_and_outcomes(self):
+        unit = json.loads(Path("editorial/translations/en/pilot-001.json").read_text())["units"][1]
+        en = mind_map(unit["translated_text"], "en")
+        pt = mind_map("", "pt-BR")
+        for text in (en, pt):
+            self.assertEqual(re.findall(r'data-topic="(\d+)"', text), [str(n) for n in range(1, 13)])
+            self.assertEqual(text.count("<li>"), 64)
+            self.assertEqual(text.count('class="map-core"'), 1)
+            self.assertEqual(text.count('class="map-outcome"'), 1)
+        self.assertEqual(re.findall(r'--accent:[^"]+', en), re.findall(r'--accent:[^"]+', pt))
+        self.assertIn("How to keep evolving", en)
+        self.assertIn("Como continuar evoluindo", pt)
+        self.assertIn("More value for the business and for people", en)
+        self.assertIn("Mais valor para o negócio e para as pessoas", pt)
+        with self.assertRaisesRegex(ValueError, "Incomplete"):
+            mind_map("invalid", "en")
+
+    def test_cover_is_localized_and_bound_to_beta_snapshot(self):
+        unit = json.loads(Path("editorial/translations/en/pilot-001.json").read_text())["units"][0]
+        manifest = json.loads(Path("editorial/public-beta-release.json").read_text())
+        self.assertEqual(visual_snapshot(), manifest["reader_visual_sha256"])
+        self.assertEqual(COVER.read_bytes()[:2], b"\xff\xd8")
+        markup = cover_image(unit["translated_text"])
+        self.assertIn('src="data:image/jpeg;base64,', markup)
+        self.assertIn('class="visual-transcript"', markup)
+        self.assertIn("From idea to production at scale with AI agents", markup)
+
+if __name__ == "__main__":
+    unittest.main()

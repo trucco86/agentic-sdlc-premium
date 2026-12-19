@@ -192,7 +192,7 @@ class FullHtmlTests(unittest.TestCase):
                     self.assertEqual(len(links), 88)
                     self.assertTrue(set(links).issubset(ids))
                     self.assertTrue({"p160","p247","p255","p304","p309","p311","p313"}.issubset(links))
-                    self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 0 if english_only else 321)
+                    self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 0 if english_only else 320 if draft else 321)
                     self.assertIn('href="https://linkedin.com/in/cristiantrucco"', reader)
                     self.assertIn('href="https://medium.com/@cristianvitortrucco"', reader)
                     page8 = reader.split('id="p8"', 1)[1].split("</section>", 1)[0]

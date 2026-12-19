@@ -35,8 +35,16 @@ def main():
                 expect(page.locator('#sumario a[href="#p323"] .pt')).to_contain_text("Síntese do guia")
                 expect(page.locator('#p3 img.pt')).to_be_visible()
                 expect(page.locator('#p3 .page-text.en')).to_be_hidden()
+                expect(page.locator('#p1 img.pt')).to_be_visible()
+                expect(page.locator('#p2 .mind-map.pt')).to_be_visible()
+                assert page.locator('#p2 .mind-map.pt .map-topic li').count() == 60
                 page.locator('label[for="language-en"]').click()
                 expect(page.locator('#language-en')).to_be_checked()
+                expect(page.locator('#p1 .localized-cover')).to_be_visible()
+                expect(page.locator('#p1 img.pt')).to_be_hidden()
+                expect(page.locator('#p2 .mind-map.en')).to_be_visible()
+                expect(page.locator('#p2 .mind-map.pt')).to_be_hidden()
+                assert page.locator('#p2 .mind-map.en .map-topic li').count() == 60
                 expect(page.locator('#p3 img.pt')).to_be_hidden()
                 expect(page.locator('#p3 .page-text.en')).to_be_visible()
                 expect(page.locator('#sumario h2 .en')).to_be_visible()

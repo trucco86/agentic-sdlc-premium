@@ -10,8 +10,10 @@ from pathlib import Path
 
 import fitz
 if __package__:
+    from .reader_visual import cover_image, mind_map
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 else:
+    from reader_visual import cover_image, mind_map
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 
 # The canonical V0.6 PDF contains outdated bookmark destinations. These
@@ -238,6 +240,16 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                 continue
             edits = [item for item in title_edits + prose_edits if item["page"] == number]
             pt_text = ""
+            # In the preview/beta, the map uses the same structured layout in both
+            # languages. The canonical Portuguese-only and final modes are unchanged.
+            if v06 and preview and number == 2:
+                if not english_only:
+                    pt_text = mind_map("", "pt-BR")
+                en_text = mind_map(translations[number], "en")
+                reader_pages.append(
+                    f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
+                    f'{pt_text}{en_text}</section>')
+                continue
             if not english_only:
                 svg = revise_svg(page.get_svg_image(text_as_path=False), edits)
                 revised_pt = revise_text(page.get_text(sort=True), edits, "pt")
@@ -247,6 +259,8 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                     f'loading="lazy" decoding="async" alt="Página {number} da apostila">'
                     f'<div class="page-text pt" lang="pt-BR">{html.escape(revised_pt)}</div>')
             en_text = render_english_page(number, revise_text(translations[number], edits, "en"), v06) if has_english else ""
+            if v06 and preview and number == 1:
+                en_text = cover_image(translations[number])
             reader_pages.append(
                 f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
                 f'{pt_text}{en_text}{profiles if v06 and number == 3 else ""}</section>')
@@ -303,6 +317,35 @@ body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.engl
  #language-en:checked ~ main .en-map,body.english-only .en-map{{background:#f6f9fd;white-space:normal}}.en-map>p:first-child{{color:#31506d;font-weight:650}}.en-map>p:nth-child(2){{font-size:1.25rem}}
 .map-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:16px 0}}
 .map-topic{{background:white;border:1px solid #c9d9ea;border-top:4px solid #276da1;border-radius:10px;padding:12px;break-inside:avoid}}.map-topic h3{{font-size:1rem;margin:0 0 8px}}.map-topic ul{{list-style:none;padding:0;margin:0;line-height:1.7}}
+
+.localized-cover,.mind-map{{display:none}}
+#language-en:checked ~ main .localized-cover.en,body.english-only .localized-cover.en{{display:block}}
+.localized-cover .cover-art{{display:block;width:100%;height:auto}}
+.visual-transcript{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap}}
+.mind-map.pt{{display:block}}
+#language-en:checked ~ main .mind-map.en,body.english-only .mind-map.en{{display:block}}
+.mind-map{{background:#f8fbfd;padding:clamp(14px,3vw,32px);color:#102b45}}
+.map-heading{{text-align:center;margin-bottom:22px}}
+.map-heading h2{{font-size:clamp(30px,5vw,56px);letter-spacing:-.04em;margin:0;color:#07192e}}
+.map-heading strong{{font-size:clamp(15px,2.5vw,25px);text-transform:uppercase;letter-spacing:.14em}}
+.map-heading p{{font-size:clamp(13px,1.8vw,17px);margin:7px 0 0}}
+.map-network{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto);gap:14px;align-items:stretch}}
+.mind-map .map-topic{{position:relative;grid-column:var(--col);grid-row:var(--row);padding:10px 12px;background:color-mix(in srgb,var(--accent) 8%,white);border:1px solid color-mix(in srgb,var(--accent) 34%,white);border-top:5px solid var(--accent);border-radius:12px;min-width:0}}
+.mind-map .map-topic h3{{font-size:clamp(12px,1.7vw,16px);line-height:1.2;margin:0 0 8px;color:var(--accent);text-transform:uppercase}}
+.mind-map .map-topic ol{{padding-left:22px;margin:0;font-size:clamp(11px,1.35vw,14px);line-height:1.45;overflow-wrap:anywhere}}
+.mind-map .map-topic li{{padding:2px 0}}
+.map-core{{grid-column:2;grid-row:2/4;align-self:center;position:relative;border:2px solid #1aabdb;border-radius:24px;background:#07192e;color:#e8faff;text-align:center;padding:26px 7px;box-shadow:0 8px 22px #0e36582a;z-index:1}}
+.map-core strong{{display:block;font-size:clamp(24px,3.7vw,42px);line-height:1.0;letter-spacing:-.035em;margin:12px 0;color:#a5eaff}}
+.core-symbol{{border:2px solid #36b6e6;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;color:#8be4ff;margin:0 auto;font-weight:800;font-size:24px}}
+.map-core span{{display:block;text-transform:uppercase;font-size:clamp(9px,1.15vw,12px);letter-spacing:.05em;margin:4px 0}}
+.map-outcome{{grid-column:2;grid-row:5;background:white;border:1px dashed #8aa1b7;border-radius:12px;padding:10px;color:#153653}}
+.map-outcome h3{{margin:0 0 6px;text-transform:uppercase;font-size:13px}}
+.map-outcome ul{{margin:0;padding-left:18px;font-size:12px;line-height:1.4}}
+.map-footer{{text-align:center;margin-top:18px;color:#244866}}
+.map-footer strong{{display:inline-block;background:#07192e;color:#fff;border-radius:8px;padding:9px 16px;font-size:13px;text-transform:uppercase}}
+.map-footer p{{margin:8px 0;font-size:12px;font-style:italic}}
+@media(min-width:701px){{.map-topic[style*="--col:1"]::after,.map-topic[style*="--col:3"]::before{{content:"";position:absolute;top:50%;width:13px;border-top:2px solid var(--accent)}}.map-topic[style*="--col:1"]::after{{left:100%}}.map-topic[style*="--col:3"]::before{{right:100%}}}}
+@media(max-width:700px){{.map-network{{display:flex;flex-direction:column;gap:10px}}.map-core{{order:-1;width:100%;padding:16px}}.map-core strong{{font-size:32px}}.map-core strong br{{display:none}}.map-core span{{font-size:12px}}.mind-map .map-topic h3{{font-size:15px}}.mind-map .map-topic ol{{font-size:14px;line-height:1.5}}.map-outcome ul{{font-size:14px}}}}
 .profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}
 .sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}.language-choice{{position:fixed;top:0;left:0;opacity:0}}
