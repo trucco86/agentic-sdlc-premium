@@ -10,10 +10,10 @@ from pathlib import Path
 
 import fitz
 if __package__:
-    from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide
+    from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 else:
-    from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide
+    from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 
 # The canonical V0.6 PDF contains outdated bookmark destinations. These
@@ -250,6 +250,14 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                     f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
                     f'{pt_text}{en_text}</section>')
                 continue
+            if v06 and preview and number in DIAGRAM_PAGES:
+                if not english_only:
+                    pt_text = diagram_page(number, page.get_text(sort=True), "pt-BR")
+                en_text = diagram_page(number, translations[number], "en")
+                reader_pages.append(
+                    f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
+                    f'{pt_text}{en_text}</section>')
+                continue
             if v06 and preview and number in DECISION_GUIDES:
                 if not english_only:
                     pt_text = decision_guide(page.get_text(sort=True), "pt-BR")
@@ -371,6 +379,37 @@ body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.engl
 .guide-example{{margin-top:clamp(24px,4vw,38px)}}
 .guide-example h3{{margin:0 0 6px}}.guide-example p{{font-size:clamp(14px,1.7vw,17px);line-height:1.55;margin:0}}
 .guide-author{{margin-top:clamp(35px,6vw,70px);font-size:12px;color:#536c82}}
+
+.visual-diagram .guide-body{{padding:clamp(14px,4vw,42px)}}
+.diagram-body .guide-example p+p{{margin-top:8px}}
+.diagram-node{{background:#e1eef0;border:1px solid #a9cbd0;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-width:0;padding:14px 8px;font-size:clamp(12px,1.8vw,17px);line-height:1.35;overflow-wrap:anywhere}}
+.diagram-node span{{font-weight:400;font-size:clamp(11px,1.5vw,14px);margin-top:5px}}
+.diagram-gate{{margin:24px 0 0;border-color:#007f89;background:#dcebed;padding:18px 12px}}
+.memory-layout{{display:grid;grid-template-columns:minmax(0,1fr) clamp(14px,4vw,42px) minmax(0,1fr) clamp(14px,4vw,42px) minmax(0,1fr);grid-template-rows:minmax(85px,auto) 56px minmax(85px,auto);align-items:stretch}}
+.memory-0{{grid-area:1 / 1}}.memory-1{{grid-area:1 / 3}}.memory-2{{grid-area:1 / 5}}.memory-3{{grid-area:3 / 3}}.memory-4{{grid-area:3 / 5}}
+.memory-link{{align-self:center;text-align:center;font-size:clamp(15px,3vw,30px);line-height:1;color:#007f89}}
+.link-one{{grid-area:1 / 2}}.link-two{{grid-area:1 / 4}}.link-three{{grid-area:3 / 4}}
+.memory-vertical{{grid-area:2 / 3;justify-self:center;border-left:2px solid #007f89}}
+.hld-layout{{display:flex;flex-direction:column;align-items:center}}
+.hld-center{{width:66%;min-height:64px}}
+.hld-stem{{height:36px;border-left:2px solid #007f89}}
+.diagram-fork{{width:100%;height:44px;stroke:#007f89;stroke-width:2;display:block}}
+.hld-branches{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}}
+.hld-branches .diagram-node{{min-height:64px}}
+.sequence{{margin:6px 0 22px}}
+.sequence-participants,.sequence-lifelines{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}}
+.sequence-participants .diagram-node{{margin:0 3px;padding:13px 3px}}
+.sequence-steps{{position:relative;padding:8px 0 16px;margin:0;list-style:none}}
+.sequence-lifelines{{position:absolute;inset:0;pointer-events:none}}
+.sequence-lifelines i{{border-left:1px dashed #8fb5c9;justify-self:center;height:100%}}
+.sequence-step{{position:relative;min-height:72px;display:flex;align-items:flex-end;padding-bottom:12px}}
+.sequence-message{{position:relative;left:calc(12.5% + 25% * var(--start));width:calc(25% * var(--span));text-align:center;border-bottom:2px solid #007f89;display:block;padding:0 2px 5px;line-height:1.2;color:#153653}}
+.sequence-label{{font-size:clamp(11px,1.5vw,14px);font-weight:600;overflow-wrap:anywhere;background:#f3f7f8}}
+.sequence-message.forward::after,.sequence-message.return::after{{content:"";position:absolute;bottom:-5px;width:7px;height:7px;border-top:2px solid #007f89;border-right:2px solid #007f89}}
+.sequence-message.forward::after{{right:0;transform:rotate(45deg)}}
+.sequence-message.return::after{{left:0;transform:rotate(225deg)}}
+@media(max-width:450px){{.diagram-node{{padding:10px 4px}}.sequence-participants .diagram-node{{margin:0 2px;font-size:11px}}.sequence-step{{min-height:82px}}}}
+
 .profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}
 .sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}.language-choice{{position:fixed;top:0;left:0;opacity:0}}

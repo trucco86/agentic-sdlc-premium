@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide
+from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page
 
 class ReaderVisualTests(unittest.TestCase):
     def test_shared_map_preserves_groups_positions_topics_and_outcomes(self):
@@ -39,6 +39,42 @@ class ReaderVisualTests(unittest.TestCase):
                 self.assertIn("APPLIED CASE", en)
         with self.assertRaisesRegex(ValueError, "Unexpected"):
             decision_guide("Incomplete", "en")
+
+    def test_four_diagrams_are_source_bound_and_share_topology(self):
+        import fitz
+        units = {u["page"]: u["translated_text"] for f in Path("editorial/translations/en").glob("*.json")
+                 for u in json.loads(f.read_text())["units"]}
+        with fitz.open("source/current.pdf") as doc:
+            for number in DIAGRAM_PAGES:
+                pt = diagram_page(number, doc[number-1].get_text(sort=True), "pt-BR")
+                en = diagram_page(number, units[number], "en")
+                for text in (pt, en):
+                    self.assertIn(f'data-diagram="{number}"', text)
+                    self.assertNotIn("gmail.com", text)
+                    self.assertEqual(text.count('class="guide-example"'), 1)
+                self.assertEqual(pt.count('class="diagram-node'), en.count('class="diagram-node'))
+                self.assertEqual(re.findall(r'data-from="(\d)" data-to="(\d)"', pt),
+                                 re.findall(r'data-from="(\d)" data-to="(\d)"', en))
+                if number == 131:
+                    self.assertEqual(pt.count('class="memory-link'), 3)
+                    self.assertIn("TTL + consent", en)
+                    self.assertIn("Origem + expiração", pt)
+                elif number == 145:
+                    self.assertEqual(en.count("sequence-message pair"), 5)
+                    self.assertIn("automatic rollback", en)
+                    self.assertIn("cobrança duplicada", pt)
+                elif number == 317:
+                    self.assertEqual(en.count("<line "), 6)
+                    self.assertIn("Evidence + CI Gate", en)
+                    self.assertIn("Contratos", pt)
+                else:
+                    self.assertEqual(en.count("sequence-message forward"), 3)
+                    self.assertEqual(en.count("sequence-message return"), 3)
+                    self.assertIn('data-from="3" data-to="2"', en)
+                    self.assertIn("Previous result", en)
+                    self.assertIn("conflito explícito", pt)
+        with self.assertRaisesRegex(ValueError, "Unexpected source-bound"):
+            diagram_page(131, "wrong source", "en")
 
     def test_cover_is_localized_and_bound_to_beta_snapshot(self):
         unit = json.loads(Path("editorial/translations/en/pilot-001.json").read_text())["units"][0]
