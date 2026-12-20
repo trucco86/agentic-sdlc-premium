@@ -33,7 +33,11 @@ def main():
                 expect(page.locator('#language-pt')).to_be_checked()
                 expect(page.locator('#sumario a[href="#p11"] .pt')).to_contain_text("Workflows e agentes: diferenças")
                 expect(page.locator('#sumario a[href="#p323"] .pt')).to_contain_text("Síntese do guia")
-                expect(page.locator('#p3 img.pt')).to_be_visible()
+                if width < 600:
+                    expect(page.locator('#p3 .page-image')).to_be_hidden()
+                    expect(page.locator('#p3 .page-text.pt')).to_be_visible()
+                else:
+                    expect(page.locator('#p3 .page-image')).to_be_visible()
                 expect(page.locator('#p19 .visual-guide.pt')).to_be_visible()
                 assert page.locator('#p19 .visual-guide.pt .guide-flow li').count() == 5
                 expect(page.locator('#p3 .page-text.en')).to_be_hidden()
@@ -55,9 +59,33 @@ def main():
                 assert page.locator('.concept-map.pt .guide-number').count() == 60
                 expect(page.locator('#p163 .concept-map.pt')).to_be_visible()
                 expect(page.locator('#p163 .concept-map.en')).to_be_hidden()
+                # All source page anchors must have visible content, including sparse pages.
+                for number in (27, 31, 35, 42, 89, 159, 195, 315):
+                    assert page.locator(f'#p{number} img.pt').count() == 2
+                if javascript:
+                    assert page.locator("section.page").evaluate_all("pages => pages.every(p => p.getBoundingClientRect().height > 20)")
+                    assert page.locator('#p2 .map-topic ol').first.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 15
+                    if width < 600:
+                        assert page.locator('#p27 .page-text.pt').evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 18
+                        page.locator('#mode').click()
+                        expect(page.locator('#p27 .page-image')).to_be_visible()
+                        zoom = page.locator('#p27 .page-zoom')
+                        zoom.click()
+                        expect(zoom).to_have_attribute("aria-pressed","true")
+                        assert page.locator('#p27 .page-image').evaluate("e => e.scrollWidth > e.clientWidth")
+                        zoom.click()
+                        expect(zoom).to_have_attribute("aria-pressed","false")
+                    # In explicit reading mode, the Portuguese cover and HTML map
+                    # remain visible. Switching to EN must never hide its cover.
+                    page.locator('#mode').click()
+                    expect(page.locator('#p27 .page-text.pt')).to_be_visible()
+                    expect(page.locator('#p1 img.pt')).to_be_visible()
+                    expect(page.locator('#p2 .mind-map.pt')).to_be_visible()
+                    assert page.locator("section.page").evaluate_all("pages => pages.every(p => p.getBoundingClientRect().height > 20)")
                 page.locator('label[for="language-en"]').click()
                 expect(page.locator('#language-en')).to_be_checked()
                 expect(page.locator('#p1 .localized-cover')).to_be_visible()
+                expect(page.locator('#p1 .cover-art')).to_be_visible()
                 expect(page.locator('#p1 img.pt')).to_be_hidden()
                 expect(page.locator('#p2 .mind-map.en')).to_be_visible()
                 expect(page.locator('#p2 .mind-map.pt')).to_be_hidden()
@@ -65,6 +93,9 @@ def main():
                 if javascript:
                     page.locator('#p1 .cover-art').scroll_into_view_if_needed()
                     page.wait_for_function("document.querySelector('#p1 .cover-art').naturalWidth > 0")
+                    assert page.locator("section.page").evaluate_all("pages => pages.every(p => p.getBoundingClientRect().height > 20)")
+                    assert page.locator('#p12 .page-text.en').evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 18
+                    assert page.locator('#p229 .study-page.en .diagram-node').first.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 13
                     assert page.locator('#p1 .cover-art').evaluate("img => img.complete && img.naturalWidth > 800")
                     # Decorative connecting lines intentionally extend into the
                     # grid gutters. Check text boxes and the whole map instead.
@@ -132,7 +163,7 @@ def main():
                 expect(page.locator('#p317 .visual-diagram.en')).to_contain_text("Evidence + CI Gate")
                 assert page.locator('#p318 .visual-diagram.en .sequence-message.return').count() == 3
 
-                expect(page.locator('#p3 img.pt')).to_be_hidden()
+                expect(page.locator('#p3 .page-image')).to_be_hidden()
                 expect(page.locator('#p3 .page-text.en')).to_be_visible()
                 expect(page.locator('#sumario h2 .en')).to_be_visible()
                 expect(page.locator('#sumario a[href="#p11"] .en')).to_contain_text("Workflows vs. agents")
@@ -168,7 +199,11 @@ def main():
                 page.locator('label[for="language-pt"]').click()
                 expect(page.locator('#language-pt')).to_be_checked()
                 expect(page.locator('#p3 .page-text.en')).to_be_hidden()
-                expect(page.locator('#p3 img.pt')).to_be_visible()
+                if width < 600:
+                    expect(page.locator('#p3 .page-image')).to_be_hidden()
+                    expect(page.locator('#p3 .page-text.pt')).to_be_visible()
+                else:
+                    expect(page.locator('#p3 .page-image')).to_be_visible()
                 assert not errors, errors
                 page.goto(direct, wait_until="domcontentloaded")
                 expect(page.locator("html")).to_have_attribute("lang", "en")

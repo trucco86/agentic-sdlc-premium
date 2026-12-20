@@ -10,9 +10,11 @@ from pathlib import Path
 
 import fitz
 if __package__:
+    from .reader_layout import blank_band, compact_svg, adaptive_text, compact_text
     from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 else:
+    from reader_layout import blank_band, compact_svg, adaptive_text, compact_text
     from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 
@@ -179,7 +181,7 @@ def render_english_page(number, content, v06):
                          "".join(f'<li>{html.escape(line)}</li>' for line in items) + '</ul></section>')
         tail = "".join(f'<p>{html.escape(block).replace(chr(10), "<br>")}</p>' for block in blocks[14:])
         return f'<div class="page-text en en-map" lang="en">{lead}<div class="map-grid">{"".join(cards)}</div>{tail}</div>'
-    return f'<div class="page-text en" lang="en">{html.escape(content)}</div>'
+    return f'<div class="page-text en" lang="en">{html.escape(compact_text(content))}</div>'
 
 
 def build(source: Path, manifest: Path, output: Path, preview_translations: Path = None,
@@ -223,6 +225,7 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                       for level, title, en_title, p in bookmarks)
         profiles = '<div class="profiles"><strong>Cristian Trucco</strong> <a href="https://linkedin.com/in/cristiantrucco">LinkedIn</a> <a href="https://medium.com/@cristianvitortrucco">Medium</a></div>'
         reader_pages = []
+        compacted_pages, adaptive_pages = [], []
         page_label = "Page" if english_only else "Página"
         for number, page in enumerate(doc, 1):
             # Page 4 becomes the canonical index itself; page 8 keeps instructional notes only.
@@ -298,19 +301,39 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                     f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
                     f'{pt_text}{en_text}</section>')
                 continue
+            page_classes = "page"
             if not english_only:
                 svg = revise_svg(page.get_svg_image(text_as_path=False), edits)
                 revised_pt = revise_text(page.get_text(sort=True), edits, "pt")
-                encoded = base64.b64encode(svg.encode("utf-8")).decode("ascii")
-                pt_text = (
-                    f'<img class="pt" src="data:image/svg+xml;base64,{encoded}" width="{round(page.rect.width)}" height="{round(page.rect.height)}" '
-                    f'loading="lazy" decoding="async" alt="Página {number} da apostila">'
-                    f'<div class="page-text pt" lang="pt-BR">{html.escape(revised_pt)}</div>')
+                reading = v06 and preview and number > 2 and bool(revised_pt.strip())
+                adaptive = reading and adaptive_text(page, number)
+                if reading:
+                    page_classes += " has-reading-text"
+                if adaptive:
+                    page_classes += " adaptive-text"
+                    adaptive_pages.append(number)
+                strips = compact_svg(svg, blank_band(page)) if v06 and preview and number > 2 else None
+                if strips:
+                    compacted_pages.append(number)
+                else:
+                    strips = [(svg, page.rect.height)]
+                image = ""
+                for part, (drawing, height) in enumerate(strips):
+                    encoded = base64.b64encode(drawing.encode("utf-8")).decode("ascii")
+                    alt = f"Página {number} da apostila" if part == 0 else ""
+                    image += (f'<img class="pt" src="data:image/svg+xml;base64,{encoded}" width="{round(page.rect.width)}" height="{round(height)}" '
+                              f'loading="{"eager" if number == 1 else "lazy"}" decoding="async" alt="{alt}">')
+                if v06 and preview:
+                    zoom = ('<button type="button" class="page-zoom" aria-pressed="false">Ampliar página</button>' if reading else "")
+                    image = f'<div class="page-image pt">{zoom}{image}</div>'
+                pt_text = image + f'<div class="page-text pt" lang="pt-BR">{html.escape(compact_text(revised_pt))}</div>' 
             en_text = render_english_page(number, revise_text(translations[number], edits, "en"), v06) if has_english else ""
             if v06 and preview and number == 1:
                 en_text = cover_image(translations[number])
             reader_pages.append(
-                f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
+                f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}"'
+                + (f' data-reader-layout="{page_classes}"' if page_classes != "page" else "")
+                + '>'
                 f'{pt_text}{en_text}{profiles if v06 and number == 3 else ""}</section>')
         pages = "\n".join(reader_pages)
         can_switch = has_english and not english_only
@@ -325,7 +348,7 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
             if can_switch else "")
         mode_button = '<button type="button" id="mode" aria-pressed="false">Modo texto</button>' if not english_only else ""
         doc_lang = "en" if english_only else "pt-BR"
-        body_attrs = ' class="english-only"' if english_only else ""
+        body_attrs = ' class="english-only"' if english_only else ' class="responsive-reader"' if v06 and preview else ' class="legacy-reader"'
         toc_label = "Table of contents" if english_only else "Sumário"
         index_markup = f'<nav id="sumario" tabindex="-1" aria-label="{toc_label}"><h2>{bilingual("Sumário", "Table of contents")}</h2><ol>{toc}</ol></nav>'
         if v06:
@@ -351,8 +374,8 @@ header a{{color:white}}#sumario{{background:white;padding:16px;margin-bottom:12p
 #language-en:checked ~ main .source-excerpt.en,body.english-only .source-excerpt.en{{display:block}}
 main{{max-width:1000px;margin:auto;padding:12px 12px 80px}}.page{{margin:0 auto;background:white;position:relative}}
 .page-text{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap;overflow-wrap:anywhere}}
-body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:24px;overflow:visible;line-height:1.65}}
-.page img{{display:block;width:100%;height:auto}}body.text-mode .page img,.en{{display:none}}
+body.text-mode .page[data-reader-layout] .page-text.pt,#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:clamp(18px,4vw,32px);overflow:visible;line-height:1.65;font-size:18px}}
+.page img{{display:block;width:100%;height:auto}}body.text-mode .page[data-reader-layout] .page-image,.en{{display:none}}
 #language-en:checked ~ header .pt,#language-en:checked ~ main .pt,#language-en:checked ~ #back-to-toc .pt,#language-en:checked ~ header #mode{{display:none}}
 #language-en:checked ~ header .en,#language-en:checked ~ main .en,#language-en:checked ~ #back-to-toc .en,body.english-only .en{{display:inline}}
 #language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}
@@ -481,19 +504,61 @@ body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.engl
 .lab-rule{{font-weight:700;border-left:4px solid #007f89;padding:12px;background:#dcebed;font-size:clamp(14px,1.7vw,17px);line-height:1.5}}
 @media(max-width:500px){{.lab-chain{{flex-direction:column;gap:5px}}.lab-arrow{{transform:rotate(90deg)}}.lab-matrix th,.lab-matrix td{{padding:9px 5px}}.lab-code{{font-size:12px}}}}
 
+/* Readable web typography and responsive text/visual views. */
+body.legacy-reader.text-mode .page img{{display:none}}body.legacy-reader.text-mode .page-text.pt{{position:static;width:auto;height:auto;clip-path:none;padding:24px;overflow:visible;font-size:18px;line-height:1.65}}
+.page-image{{overflow-x:auto;max-width:100%}}.page-zoom{{display:none}}
+.page-image.zoomed img{{width:max(100%,920px);max-width:none}}
+#language-en:checked ~ main .page-image.pt{{display:none}}
+.editorial-excerpt,.source-excerpt{{font-size:18px;line-height:1.65}}
+.guide-hero p:first-child{{font-size:14px}}.guide-body h3{{font-size:16px}}
+.guide-example p,.lab-scenarios p,.study-prose,.study-checks,.lab-rule{{font-size:17px;line-height:1.6}}
+.guide-flow li{{font-size:17px}}.lab-steps li p{{font-size:16px}}
+.guide-author{{font-size:14px;margin-top:32px}}
+.diagram-node{{font-size:16px}}.diagram-node span{{font-size:15px}}
+.sequence-label{{font-size:14px}}.sequence-participants .diagram-node{{font-size:14px}}
+.lab-matrix{{font-size:15px}}.lab-code{{font-size:14px}}
+.mind-map .map-topic h3{{font-size:16px}}.mind-map .map-topic ol{{font-size:15px}}
+.map-outcome h3,.map-outcome ul,.map-footer p,.map-footer strong{{font-size:14px}}
+.map-heading p{{font-size:16px}}.map-core span{{font-size:13px}}
+@media(max-width:700px){{
+ body.responsive-reader:not(.visual-mode) .page[data-reader-layout*="adaptive-text"] .page-image{{display:none}}
+ body.responsive-reader:not(.visual-mode) .page[data-reader-layout*="adaptive-text"] .page-text.pt{{position:static;width:auto;height:auto;clip-path:none;padding:18px;overflow:visible;font-size:18px;line-height:1.65}}
+ #language-en:checked ~ main .page[data-reader-layout] .page-text.pt{{display:none}}
+ .page-zoom{{display:block;position:sticky;left:0;margin:8px 10px;font-size:14px;color:#17467a;background:white;border:1px solid #b8cedb;border-radius:7px;padding:8px 12px}}
+ .mind-map .map-topic ol,.map-outcome ul{{font-size:16px}}
+ .state-graph .diagram-node,.sequence-participants .diagram-node{{font-size:13px}}
+ .state-graph .diagram-node span{{font-size:13px}}
+}}
+
 .profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}
 .sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}.language-choice{{position:fixed;top:0;left:0;opacity:0}}
 @media(max-width:600px){{html{{scroll-padding-top:var(--header-offset, 160px)}}header h1{{flex-basis:100%}}header{{padding:8px 12px}}main{{padding:4px 4px 80px}}.page{{margin-bottom:0}}#sumario li{{padding-left:calc(var(--depth,0)*6px)}}}}
-@media print{{body.text-mode .page img{{display:block}}header,footer,.page-text,#back-to-toc{{display:none}}#language-en:checked ~ main .page img{{display:none}}#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}main{{padding:0;max-width:none}}.page{{break-after:page;box-shadow:none;margin:0}}}}
-</style></head>
+@media print{{header,footer,#back-to-toc,.page-zoom{{display:none!important}}.page-image.zoomed img{{width:100%}}.page-image{{overflow:visible}}body.responsive-reader .page[data-reader-layout] .page-image{{display:block}}body.responsive-reader .page[data-reader-layout] .page-text.pt{{display:none}}#language-en:checked ~ main .page-image.pt{{display:none}}#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}main{{padding:0;max-width:none}}.page{{break-after:auto;box-shadow:none;margin:0}}.page-image img,.visual-guide{{break-inside:avoid}}}}
+</style><noscript><style>#mode,.page-zoom{{display:none!important}}</style></noscript></head>
 <body{body_attrs}>{language_inputs}<header><h1>Agentic SDLC Premium · V0.6 · {count} {bilingual('páginas','pages')}</h1>
 {selector}{mode_button}<form id="jump"><label for="page">{bilingual('Ir à página','Go to page')}</label><input id="page" type="number" min="1" max="{count}" value="1" required><button>{bilingual('Ir','Go')}</button></form></header>
 <main>{notice}{index_markup}{pages}</main>
 <a id="back-to-toc" href="#sumario">↑ {bilingual('Sumário','Contents')}</a>
 <script>
 const mode=document.getElementById("mode");
-if(mode)mode.addEventListener("click",function(){{const active=document.body.classList.toggle("text-mode");this.setAttribute("aria-pressed",String(active));this.textContent=active?"Modo visual":"Modo texto";}});
+const mobileReader=window.matchMedia("(max-width:700px)");
+function updateReadingMode(){{
+ if(!mode)return;
+ const reading=document.body.classList.contains("text-mode")||(!document.body.classList.contains("visual-mode")&&mobileReader.matches&&document.body.classList.contains("responsive-reader"));
+ mode.setAttribute("aria-pressed",String(reading));mode.textContent=reading?"Modo visual":"Modo leitura";
+}}
+if(mode){{updateReadingMode();mode.addEventListener("click",function(){{
+ const anchor=visiblePage();
+ const reading=this.getAttribute("aria-pressed")==="true";
+ document.body.classList.toggle("text-mode",!reading);document.body.classList.toggle("visual-mode",reading);
+ updateReadingMode();if(anchor)anchor.scrollIntoView({{block:"start"}});
+ }});if(mobileReader.addEventListener)mobileReader.addEventListener("change",updateReadingMode);}}
+document.querySelectorAll(".page-zoom").forEach(button=>button.addEventListener("click",function(){{
+ const container=this.closest(".page-image");const expanded=container.classList.toggle("zoomed");
+ this.setAttribute("aria-pressed",String(expanded));this.textContent=expanded?"Reduzir página":"Ampliar página";
+ if(!expanded)container.scrollLeft=0;
+}}));
 const header=document.querySelector("header");
 function updateOffset(){{document.documentElement.style.setProperty("--header-offset",(header.offsetHeight+12)+"px");}}
 updateOffset();
@@ -551,7 +616,7 @@ if(choices.length){{
         (output / ("english-manifest.json" if public_beta and english_only else "build-manifest.json" if public_beta else "preview-manifest.json" if preview else "build-manifest.json")).write_text(
             json.dumps({"source_sha256":policy["sha256"],"pages":count,
                         "preview":preview,"public_beta":public_beta,"english_only":english_only,"toc_links":len(bookmarks),
-                        "single_index":True,"title_overrides":len(title_edits),"prose_overrides":len(prose_edits),"replaced_source_index_pages":[4,8] if v06 else [],"english_draft_pages":len(translations) if preview else 0,
+                        "single_index":True,"compacted_visual_pages":compacted_pages,"adaptive_text_pages":adaptive_pages,"title_overrides":len(title_edits),"prose_overrides":len(prose_edits),"replaced_source_index_pages":[4,8] if v06 else [],"english_draft_pages":len(translations) if preview else 0,
                         "english_approved_pages":len(translations) if approved else 0},indent=2),encoding="utf-8")
         print(f"Generated {filename} with {count} pages in {output}")
 
