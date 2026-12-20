@@ -40,6 +40,9 @@ def main():
                 expect(page.locator('#p1 img.pt')).to_be_visible()
                 expect(page.locator('#p2 .mind-map.pt')).to_be_visible()
                 assert page.locator('#p2 .mind-map.pt .map-topic li').count() == 60
+                for number in (131, 145, 317, 318):
+                    expect(page.locator(f'#p{number} .visual-diagram.pt')).to_be_visible()
+                    expect(page.locator(f'#p{number} .visual-diagram.en')).to_be_hidden()
                 page.locator('label[for="language-en"]').click()
                 expect(page.locator('#language-en')).to_be_checked()
                 expect(page.locator('#p1 .localized-cover')).to_be_visible()
@@ -62,6 +65,19 @@ def main():
                 expect(page.locator('#p19 .visual-guide.en')).to_contain_text("Selective retrieval")
                 expect(page.locator('#p150 .visual-guide.en')).to_contain_text("Idempotency tests")
                 assert page.locator('.visual-guide.en .guide-flow li').count() == 40
+                for number in (131, 145, 317, 318):
+                    diagram = page.locator(f'#p{number} .visual-diagram.en')
+                    expect(diagram).to_be_visible()
+                    expect(page.locator(f'#p{number} .visual-diagram.pt')).to_be_hidden()
+                    if javascript:
+                        assert diagram.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"Diagram {number} overflows"
+                        for node in diagram.locator('.diagram-node, .sequence-message').all():
+                            assert node.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), f"Diagram {number} text overflows"
+                expect(page.locator('#p131 .visual-diagram.en')).to_contain_text("Scope and purpose")
+                expect(page.locator('#p145 .visual-diagram.en')).to_contain_text("automatic rollback")
+                expect(page.locator('#p317 .visual-diagram.en')).to_contain_text("Evidence + CI Gate")
+                assert page.locator('#p318 .visual-diagram.en .sequence-message.return').count() == 3
+
                 expect(page.locator('#p3 img.pt')).to_be_hidden()
                 expect(page.locator('#p3 .page-text.en')).to_be_visible()
                 expect(page.locator('#sumario h2 .en')).to_be_visible()
@@ -109,6 +125,9 @@ def main():
                 assert page.locator("nav#sumario").count() == 1
                 assert page.locator("#sumario a[href^='#p']").count() == 88
                 assert page.locator("#p2 .map-topic").count() == 12
+                for number in (131, 145, 317, 318):
+                    expect(page.locator(f'#p{number} .visual-diagram.en')).to_be_visible()
+
                 expect(page.locator('#sumario a[href="#p11"]')).to_contain_text("Workflows vs. agents")
                 expect(page.locator('#p11 .page-text.en')).to_contain_text("1. Workflows vs. agents")
                 expect(page.locator('#p12 .page-text.en')).to_contain_text("A long prompt is insufficient.")

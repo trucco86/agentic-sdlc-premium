@@ -113,3 +113,95 @@ def decision_guide(content, lang):
         f'<div class="guide-example"><h3>{h(practice)}</h3><p>{h(lines[12])}</p></div>'
         '<div class="guide-author">Cristian Trucco</div></div></article>'
     )
+
+# Geometry is shared between languages. The source diagrams were inspected
+# against the corresponding V0.6 pages; the hashes reject changed inputs.
+DIAGRAM_PAGES = frozenset((131, 145, 317, 318))
+DIAGRAM_INPUTS = {
+    131: ("58773259c8ddfb206fa439ce1d5d57fea6924daae83cc51d47885fc7dca7c346", "6902c187672a0c7d20b48263f5e80c869670c2e3f1892edf21a74b9aa6c7083f"),
+    145: ("6eba71ecc9b86dbeac2c4ceca40c3520bff35ed356f1dd2331ad5fd244af0609", "12f10097ecb9f949bef7f3f7a069df63530bba5f4131d29dd1df703ab4670842"),
+    317: ("53c7be60acbb2aed9d40fb57765f106d84497149a8de7a478a9cfe9ea59a2424", "4822a09ca8470f2e545211c129644c7b41a4518817b532fa0c6bdf2e8fa6ef37"),
+    318: ("9c29fad95b7278a8001c8e0d8104c6129723ff87af455366e4c5292d8330b6a5", "8a96655fd25f72472e2b0d6eed254c316c540f3b8ead18d7db58128ba43732eb"),
+}
+
+def diagram_page(number, content, lang):
+    en = lang == "en"
+    digest = hashlib.sha256(" ".join(content.split()).encode()).hexdigest()
+    if digest != DIAGRAM_INPUTS[number][int(en)]:
+        raise ValueError(f"Unexpected source-bound diagram input, page {number}")
+    h = html.escape
+    def bi(pt, english): return english if en else pt
+    def node(label, detail="", cls=""):
+        return (f'<div class="diagram-node {cls}"><strong>{h(label)}</strong>'
+                + (f'<span>{h(detail)}</span>' if detail else "") + '</div>')
+    def note(heading, *paragraphs):
+        return f'<div class="guide-example"><h3>{h(heading)}</h3>' + "".join(f'<p>{h(p)}</p>' for p in paragraphs) + '</div>'
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    if number == 131:
+        # The source arrowheads occur on the horizontal paths only.
+        labels = [bi("Usuário", "User"), bi("Agente", "Agent"), "Memory Store", "Policy Gate", "Audit Log"]
+        details = [bi("Solicita nova tarefa", "Requests a new task"), bi("Contexto mínimo", "Minimum context"),
+                   bi("TTL + consentimento", "TTL + consent"), bi("Escopo e finalidade", "Scope and purpose"),
+                   bi("Origem + expiração", "Origin + expiration")]
+        graph = '<div class="memory-layout" role="group" aria-label="' + h(lines[2]) + '">'
+        for i, (label, detail) in enumerate(zip(labels, details, strict=True)):
+            graph += node(label, detail, f"memory-{i}")
+        graph += ('<span class="memory-link link-one" aria-hidden="true">→</span>'
+                  '<span class="memory-link link-two" aria-hidden="true">→</span>'
+                  '<span class="memory-link link-three" aria-hidden="true">→</span>'
+                  '<span class="memory-vertical" aria-hidden="true"></span>'
+                  f'<span class="sr-only">{h(labels[0])} → {h(labels[1])} → {h(labels[2])}; '
+                  f'{h(labels[1])} / {h(labels[3])} → {h(labels[4])}</span></div>')
+        graph += node(bi("Decisão", "Decision"), bi("Persistir só fatos necessários; revogar e expirar contexto",
+                     "Persist only necessary facts; revoke and expire context."), "diagram-gate")
+        footer = note(*lines[-4:-1])
+    elif number == 317:
+        labels = [bi("Spec versionada + aceite", "Versioned spec + acceptance"),
+                  bi("Orquestrador de agentes", "Agent orchestrator"), "UI / Playwright", "API / Java",
+                  bi("Contratos", "Contracts"), bi("Evidências + CI Gate", "Evidence + CI Gate")]
+        # No rendered text in SVG: just source-faithful connectors between HTML nodes.
+        def fork(reverse=False):
+            coords = [(50,0,17,40),(50,0,50,40),(50,0,83,40)]
+            if reverse: coords = [(x2,0,x1,40) for x1,y1,x2,y2 in coords]
+            return ('<svg class="diagram-fork" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">'
+                    + "".join(f'<line x1="{x}" y1="{y}" x2="{u}" y2="{v}" vector-effect="non-scaling-stroke"/>' for x,y,u,v in coords) + '</svg>')
+        graph = ('<div class="hld-layout" role="group" aria-label="' + h(lines[2]) + '">'
+                 + node(labels[0], cls="hld-center") + '<div class="hld-stem" aria-hidden="true"></div>'
+                 + node(labels[1], cls="hld-center") + fork()
+                 + '<div class="hld-branches">' + "".join(node(label) for label in labels[2:5]) + '</div>'
+                 + fork(True) + node(labels[5], cls="hld-center")
+                 + f'<span class="sr-only">{h(labels[0])} → {h(labels[1])} → ({h(", ".join(labels[2:5]))}) → {h(labels[5])}</span></div>')
+        footer = note(*lines[-5:-1])
+    else:
+        names = [bi("Cliente","Customer"), "Checkout", "Gateway",
+                 bi("Ativação","Activation") if number == 145 else bi("Persistência","Persistence")]
+        if number == 145:
+            # The source lines and translation use pairs, not direction arrows.
+            steps = [(0,1,bi("criar pedido","create order")),
+                     (1,2,bi("autorizar","authorize")), (1,2,"webhook"),
+                     (1,3,bi("ativar uma vez","activate once")),
+                     (1,3,bi("confirmar acesso","confirm access"))]
+        else:
+            steps = [(0,1,bi("Confirmar","Confirm")), (1,2,bi("Chave + payload","Key + payload")),
+                     (2,3,bi("Consultar chave","Query key")), (3,2,bi("Resultado anterior","Previous result")),
+                     (2,1,bi("Mesmo ID","Same ID")), (1,0,bi("Resposta","Response"))]
+        graph = ('<div class="sequence" role="group" aria-label="' + h(lines[2]) + '">'
+                 '<div class="sequence-participants">' + "".join(node(name) for name in names) + '</div>'
+                 '<ol class="sequence-steps"><li class="sequence-lifelines" aria-hidden="true">'
+                 + "<i></i>" * 4 + '</li>')
+        for i, (src, dst, label) in enumerate(steps, 1):
+            arrow = "pair" if number == 145 else "forward" if src < dst else "return"
+            separator = " / " if number == 145 else " → "
+            graph += (f'<li class="sequence-step"><div class="sequence-message {arrow}" '
+                      f'data-from="{src}" data-to="{dst}" style="--start:{min(src,dst)};--span:{abs(dst-src)}">'
+                      f'<span class="sr-only">{h(names[src] + separator + names[dst])}: </span>'
+                      f'<span class="sequence-label">{i}. {h(label)}</span></div></li>')
+        graph += '</ol></div>'
+        if number == 145:
+            graph += node(*lines[-6:-4], cls="diagram-gate")
+            footer = note(*lines[-4:-1])
+        else:
+            footer = note(*lines[-5:-1])
+    return (f'<article class="visual-guide visual-diagram {"en" if en else "pt"}" lang="{lang}" data-diagram="{number}">'
+            f'<div class="guide-hero"><p>{h(lines[0])}</p><h2>{h(lines[1])}</h2><p>{h(lines[2])}</p></div>'
+            f'<div class="guide-body diagram-body">{graph}{footer}<div class="guide-author">Cristian Trucco</div></div></article>')
