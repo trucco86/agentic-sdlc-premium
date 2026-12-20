@@ -8,9 +8,11 @@ from pathlib import Path
 
 import fitz
 if __package__:
+    from .reader_visual import visual_snapshot
     from .build_full_html import build, load_translation_records
     from .reader_titles import TITLE_FILE, load_titles, title_snapshot, load_prose, prose_snapshot
 else:
+    from reader_visual import visual_snapshot
     from build_full_html import build, load_translation_records
     from reader_titles import TITLE_FILE, load_titles, title_snapshot, load_prose, prose_snapshot
 
@@ -45,6 +47,9 @@ def validate_authorization(source, manifest, translations, authorization):
     if prose_edits or approval.get("reader_prose_sha256"):
         if not prose_edits or approval.get("reader_prose_sha256") != prose_snapshot():
             raise ValueError("Public beta prose revision is not part of the authorized snapshot")
+    if source_hash == "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f":
+        if approval.get("reader_visual_sha256") != visual_snapshot():
+            raise ValueError("Public beta visual localization is not part of the authorized snapshot")
     for edit in title_edits + prose_edits:
         if any(EMAIL.search(text) or SECRET.search(text) for text in
                [" ".join(edit["pt_lines"]), edit["en_revised"]]):

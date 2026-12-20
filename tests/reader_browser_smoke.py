@@ -34,9 +34,34 @@ def main():
                 expect(page.locator('#sumario a[href="#p11"] .pt')).to_contain_text("Workflows e agentes: diferenças")
                 expect(page.locator('#sumario a[href="#p323"] .pt')).to_contain_text("Síntese do guia")
                 expect(page.locator('#p3 img.pt')).to_be_visible()
+                expect(page.locator('#p19 .visual-guide.pt')).to_be_visible()
+                assert page.locator('#p19 .visual-guide.pt .guide-flow li').count() == 5
                 expect(page.locator('#p3 .page-text.en')).to_be_hidden()
+                expect(page.locator('#p1 img.pt')).to_be_visible()
+                expect(page.locator('#p2 .mind-map.pt')).to_be_visible()
+                assert page.locator('#p2 .mind-map.pt .map-topic li').count() == 60
                 page.locator('label[for="language-en"]').click()
                 expect(page.locator('#language-en')).to_be_checked()
+                expect(page.locator('#p1 .localized-cover')).to_be_visible()
+                expect(page.locator('#p1 img.pt')).to_be_hidden()
+                expect(page.locator('#p2 .mind-map.en')).to_be_visible()
+                expect(page.locator('#p2 .mind-map.pt')).to_be_hidden()
+                assert page.locator('#p2 .mind-map.en .map-topic li').count() == 60
+                if javascript:
+                    page.locator('#p1 .cover-art').scroll_into_view_if_needed()
+                    page.wait_for_function("document.querySelector('#p1 .cover-art').naturalWidth > 0")
+                    assert page.locator('#p1 .cover-art').evaluate("img => img.complete && img.naturalWidth > 800")
+                    # Decorative connecting lines intentionally extend into the
+                    # grid gutters. Check text boxes and the whole map instead.
+                    for content in page.locator('#p2 .mind-map.en .map-topic h3, #p2 .mind-map.en .map-topic ol').all():
+                        assert content.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), "Map text overflows"
+                    assert page.locator('#p2 .mind-map.en').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                    page.locator('#back-to-toc').click()
+                expect(page.locator('#p19 .visual-guide.pt')).to_be_hidden()
+                expect(page.locator('#p19 .visual-guide.en')).to_be_visible()
+                expect(page.locator('#p19 .visual-guide.en')).to_contain_text("Selective retrieval")
+                expect(page.locator('#p150 .visual-guide.en')).to_contain_text("Idempotency tests")
+                assert page.locator('.visual-guide.en .guide-flow li').count() == 40
                 expect(page.locator('#p3 img.pt')).to_be_hidden()
                 expect(page.locator('#p3 .page-text.en')).to_be_visible()
                 expect(page.locator('#sumario h2 .en')).to_be_visible()
