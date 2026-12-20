@@ -49,6 +49,9 @@ def main():
                 for number in (239, 247, 255, 262, 267, 275, 283, 292, 298, 304, 309, 313):
                     expect(page.locator(f'#p{number} .flow-lab.pt')).to_be_visible()
                     expect(page.locator(f'#p{number} .flow-lab.en')).to_be_hidden()
+                for number in (16, 17, 137, 149, 214, 229):
+                    expect(page.locator(f'#p{number} .study-page.pt')).to_be_visible()
+                    expect(page.locator(f'#p{number} .study-page.en')).to_be_hidden()
                 assert page.locator('.concept-map.pt .guide-number').count() == 60
                 expect(page.locator('#p163 .concept-map.pt')).to_be_visible()
                 expect(page.locator('#p163 .concept-map.en')).to_be_hidden()
@@ -102,6 +105,19 @@ def main():
                     expect(lab).to_contain_text("ACCEPTANCE CRITERION")
                     if javascript:
                         assert lab.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"Flow lab {number} overflows"
+                for number in (16, 17, 137, 149, 214, 229):
+                    study = page.locator(f'#p{number} .study-page.en')
+                    expect(study).to_be_visible()
+                    expect(page.locator(f'#p{number} .study-page.pt')).to_be_hidden()
+                    if javascript:
+                        assert study.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"Study {number} overflows"
+                        for node in study.locator('.diagram-node, .lab-code, .lab-matrix').all():
+                            assert node.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), f"Study {number} content overflows"
+                expect(page.locator('#p17 .study-page.en')).to_contain_text("record audit trail")
+                expect(page.locator('#p137 .study-page.en')).to_contain_text("Budget Gate")
+                assert page.locator('#p214 .study-page.en .budget-matrix tr').count() == 4
+                assert page.locator('#p229 .study-page.en .state-edge').count() == 4
+                expect(page.locator('#p229 .study-page.en')).to_contain_text("Prohibited transition")
                 assert page.locator('.concept-map.en .guide-number').count() == 60
                 for number in (163,167,170,172,174,177,179,181,184,187,191,194,198,201,203):
                     concept = page.locator(f'#p{number} .concept-map.en')
@@ -170,6 +186,8 @@ def main():
                     expect(page.locator(f'#p{number} .visual-lab.en')).to_be_visible()
                 for number in (239, 247, 255, 262, 267, 275, 283, 292, 298, 304, 309, 313):
                     expect(page.locator(f'#p{number} .flow-lab.en')).to_be_visible()
+                for number in (16, 17, 137, 149, 214, 229):
+                    expect(page.locator(f'#p{number} .study-page.en')).to_be_visible()
                 expect(page.locator('#sumario a[href="#p11"]')).to_contain_text("Workflows vs. agents")
                 expect(page.locator('#p11 .page-text.en')).to_contain_text("1. Workflows vs. agents")
                 expect(page.locator('#p12 .page-text.en')).to_contain_text("A long prompt is insufficient.")

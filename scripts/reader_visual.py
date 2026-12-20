@@ -406,3 +406,157 @@ def flow_lab(number, content, lang):
         f'<div class="guide-example"><h3>{h(exercise[:-1])}</h3><p>{h(lines[end+4].split(":", 1)[1].strip())}</p></div>'
         '<div class="guide-author">Cristian Trucco</div></div></article>'
     )
+
+# Six heterogeneous source visuals: reference matrix, contract code, decision
+# tree, review matrix, performance budget and payment state graph.
+STUDY_INPUTS = {
+    16: ("cdb673964094f0eaef00108c26de7a995f8ddb686dfae418ea31895d7b468962", "14ff1268fc47855520785995b1b3b98be597674ea9e7373d802eb0f273345ae2"),
+    17: ("ee58852e42c6f59f671336f3ddaaf06364ebe0e905430015adba71e4065dc0e7", "701c3889e0f5c6640ca3e4c8685150772933bd0c1c2d47cf81a2f2519697f87b"),
+    137: ("4c53d752aa81d02555db21f5b33c29419b87d4e5655b9eeafbf06e675fd1f93a", "bd65add0ee79366fc35235eb95575c9f4781cca62fff3b768b762a262ea3328e"),
+    149: ("a36c99fd449dff09225ac36f8af60a58f82d33de53eddad62a8d56656425e668", "d94aac00960913f959b8ae7b490b8aa3ba08f0d81754daaa796bf0f77cdf3b9e"),
+    214: ("39e9837539a95f477dbb583188a5aea49cea141ac7a7c3f996ac21bd5e3deb3f", "ebe1188654fd0fc27c264da0ac514845aaa012773e483a1290e4107831fb5efc"),
+    229: ("7352c3f6df546b85e919647b0a02155e8810053fce35e696fcdfbe2346c54064", "0e4a3b23e960a00930e962d623f04c2d2fbda5aceaff7e867b9876fabdf5bdb5"),
+}
+STUDY_PAGES = frozenset(STUDY_INPUTS)
+
+
+def study_page(number, content, lang):
+    import re
+    en = lang == "en"
+    if hashlib.sha256(" ".join(content.split()).encode()).hexdigest() != STUDY_INPUTS[number][int(en)]:
+        raise ValueError(f"Unexpected source-bound study input, page {number}")
+    h = html.escape
+    def bi(pt, english): return english if en else pt
+    def node(title, detail="", cls=""):
+        return f'<div class="diagram-node {cls}"><strong>{h(title)}</strong>' + (f'<span>{h(detail)}</span>' if detail else "") + '</div>'
+    def note(heading, *paragraphs):
+        return f'<div class="guide-example"><h3>{h(heading)}</h3>' + "".join(f'<p>{h(p)}</p>' for p in paragraphs) + '</div>'
+    def heading(label):
+        return f'<h3>{h(label)}</h3>'
+    def chain(items):
+        return '<div class="lab-chain">' + '<span class="lab-arrow" aria-hidden="true">→</span>'.join(node(*item) for item in items) + '</div>'
+    def pair(items):
+        return '<div class="lab-branches study-pair">' + "".join(node(*item) for item in items) + '</div>'
+    def fork(reverse=False):
+        coords = [(50,0,25,40),(50,0,75,40)]
+        if reverse: coords = [(x2,0,x1,40) for x1,y1,x2,y2 in coords]
+        return ('<svg class="diagram-fork" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">'
+                + "".join(f'<line x1="{x}" y1="{y}" x2="{u}" y2="{v}" vector-effect="non-scaling-stroke"/>' for x,y,u,v in coords) + '</svg>')
+    lines = [ln.strip() for ln in content.splitlines() if ln.strip()]
+    blocks = [" ".join(x.split()) for x in re.split(r"\n\s*\n", content) if x.strip()]
+    eyebrow, title = lines[:2]
+    subtitle = "" if number == 17 else lines[2]
+    if number == 16:
+        subtitle = blocks[1] if not en else lines[2]
+        labels = bi(["Agente planejador","Harness de execução","Ferramentas MCP"],
+                    ["Planning agent","Execution harness","MCP tools"])
+        details = bi(["Decompõe tarefa, escolhe ação e interpreta resultados.",
+                      "Aplica políticas, limites, aprovações, logs e validações.",
+                      "Expõem operações com contratos e permissões explícitas."],
+                     ["Decomposes the task, chooses an action and interprets results.",
+                      "Applies policies, limits, approvals, logs and validations.",
+                      "Expose operations with explicit contracts and permissions."])
+        graph = heading(bi("1. Arquitetura de referência","1. Reference architecture"))
+        graph += ('<table class="lab-matrix reference-matrix"><thead><tr>' +
+                  "".join(f'<th scope="col">{h(label)}</th>' for label in labels) +
+                  '</tr></thead><tbody><tr>' + "".join(f'<td>{h(detail)}</td>' for detail in details) + '</tr></tbody></table>')
+        flow = next(x for x in blocks if x.startswith(bi("Fluxo:", "Flow:")))
+        graph += f'<p class="study-prose">{h(flow)}</p>'
+        graph += heading(bi("2. Exemplo aplicado: corrigir timeout no checkout","2. Applied example: fixing a checkout timeout"))
+        steps = bi([
+            ("Investigar","O agente consulta traces e logs com acesso somente de leitura."),
+            ("Propor","Sugere ajuste de timeout e política de retry; identifica impacto sobre idempotência."),
+            ("Executar com controle","Harness exige revisão humana para mudança de produção e restringe credenciais."),
+            ("Validar","Pipeline executa testes de contrato, replay e casos de cobrança duplicada."),
+            ("Decidir","Release somente com evidências vinculadas ao commit e aos critérios de aceite.")],
+            [("Investigate","The agent queries traces and logs with read-only access."),
+             ("Propose","It suggests a timeout adjustment and retry policy; identifies the impact on idempotency."),
+             ("Execute with controls","The harness requires human review for production changes and restricts credentials."),
+             ("Validate","The pipeline runs contract tests, replay and duplicate-charge scenarios."),
+             ("Decide","Release only with evidence linked to the commit and acceptance criteria.")])
+        graph += '<ol class="guide-flow lab-steps">' + "".join(
+            f'<li><span class="guide-number" aria-hidden="true">{i}</span><div><strong>{h(label)}</strong><p>{h(detail)}</p></div></li>'
+            for i, (label,detail) in enumerate(steps,1)) + '</ol>'
+        graph += note(bi("Regra de engenharia","Engineering rule"), blocks[-2].removeprefix("Engineering rule "))
+    elif number == 17:
+        graph = heading(lines[2])
+        start = content.index("record ToolRequest")
+        end = content.index(bi("4. Testes mínimos", "4. Minimum tests"))
+        code = content[start:end].strip()
+        # PT extraction has an extra leading space on each line. Keep executable
+        # tokens and indentation, translate only the surviving Portuguese comment.
+        if not en:
+            code = "\n".join(line[1:] if line.startswith(" ") else line for line in code.splitlines())
+        if en:
+            code = code.replace("// registrar auditoria", "// record audit trail")
+        graph += f'<pre class="lab-code" tabindex="0"><code>{h(code)}</code></pre>'
+        graph += heading(next(x for x in lines if x.startswith("4. ")))
+        graph += '<ul class="study-checks">' + "".join(f'<li>{h(x[1:].strip())}</li>' for x in lines if x.startswith("•")) + '</ul>'
+        topics = [next(x for x in lines if x.startswith("5. ")),
+                  bi("Critério de aceite","Acceptance criterion"), bi("Para aprofundar","Further reading")]
+        for heading_text, next_heading in zip(topics, topics[1:] + ["Agentic SDLC Premium | Cristian Trucco"]):
+            part = content.split(heading_text,1)[1].split(next_heading,1)[0]
+            graph += note(heading_text, " ".join(part.split()))
+    elif number == 137:
+        labels = bi([("Nova tarefa","Estimar tokens e chamadas"),("Risco alto?","Sim: modelo robusto"),
+                     ("Risco baixo","Modelo econômico + cache"),("Risco alto","Modelo forte + revisão"),
+                     ("Budget Gate","Custo por tarefa + teto + alerta")],
+                    [("New task","Estimate tokens and calls."),("High risk?","Yes: robust model."),
+                     ("Low risk","Cost-efficient model + cache."),("High risk","Strong model + review."),
+                     ("Budget Gate","Cost per task + ceiling + alert.")])
+        graph = ('<div class="hld-layout" role="group" aria-label="' + h(subtitle) + '">'
+                 + node(*labels[0], cls="hld-center") + '<div class="hld-stem" aria-hidden="true"></div>'
+                 + node(*labels[1], cls="hld-center") + fork() + pair(labels[2:4]) + fork(True)
+                 + node(*labels[4], cls="hld-center")
+                 + f'<span class="sr-only">{h(bi("Os dois ramos convergem no Budget Gate.","Both branches converge at the Budget Gate"))}</span></div>')
+        graph += note(*blocks[-4:-1])
+    elif number == 149:
+        graph = chain(bi([("Diff + contexto","Mudanças e contratos"),("Agente revisor","Risco e sugestões"),("CI independente","Testes e segurança")],
+                         [("Diff + context","changes and contracts"),("Reviewer agent","risk and suggestions"),("Independent CI","tests and security")]))
+        graph += pair(bi([("Baixo risco","Lint + testes + revisão amostral"),("Alto risco","Pagamento, auth e dados: humano")],
+                         [("Low risk","Lint + tests + sample-based review"),("High risk","Payment, auth and data: human")]))
+        graph += node(*bi(("Decisão auditável","PR + commit + evidência + aprovador"),("Auditable decision","PR + commit + evidence + approver")),cls="diagram-gate")
+        graph += note(*blocks[-4:-1])
+    elif number == 214:
+        subtitle = bi("Da mudança de código à evidência objetiva de capacidade.",lines[2])
+        graph = chain(bi([("1. Mudança","Agente altera o cliente de autorização."),("2. Carga","k6 executa tráfego reproduzível."),("3. Gate","CI avalia SLO, erros e regressão.")],
+                         [("1. Change","The agent changes the authorization client."),("2. Load","k6 executes reproducible traffic."),("3. Gate","CI evaluates SLO, errors, and regression.")]))
+        graph += heading(bi("MODELO DE MEDIÇÃO","MEASUREMENT MODEL"))
+        graph += pair(bi([("Latência de cauda","Comparar p95 e p99 antes e depois, por endpoint."),("Corretude financeira","Verificar capturas duplicadas, timeouts e retries.")],
+                         [("Tail latency","Compare p95 and p99 before and after, by endpoint."),("Financial correctness","Check duplicate captures, timeouts, and retries.")]))
+        graph += heading(bi("EXEMPLO DE BUDGET (DIDÁTICO)","BUDGET EXAMPLE (EDUCATIONAL)"))
+        rows = bi([("p95 de autorização","< 800 ms"),("Erros HTTP 5xx","< 0,5%"),("Capturas duplicadas","0"),("Evidência mínima","traceId + relatório k6")],
+                  [("Authorization p95","< 800 ms"),("HTTP 5xx errors","< 0.5%"),("Duplicate captures","0"),("Minimum evidence","traceId + k6 report")])
+        graph += '<table class="lab-matrix budget-matrix"><tbody>' + "".join(
+            f'<tr><th scope="row">{h(label)}</th><td>{h(value)}</td></tr>' for label,value in rows) + '</tbody></table>'
+        graph += f'<p class="lab-rule">{h(bi("Atenção: os limites acima são exemplos, não SLOs de produção.","Caution: the limits above are examples, not production SLOs."))}</p>'
+    else:
+        subtitle = bi("Modelo didático para verificar invariantes antes de executar o código.",lines[2])
+        states = bi([("CRIADO","Aguardando decisão"),("AUTORIZADO","Reserva aprovada"),("CAPTURADO","Pagamento confirmado"),
+                     ("RECUSADO","Não habilita assinatura"),("ATIVADO","Acesso liberado uma vez")],
+                    [("CREATED","Awaiting decision"),("AUTHORIZED","Reservation approved"),("CAPTURED","Payment confirmed"),
+                     ("DECLINED","Does not enable subscription"),("ACTIVATED","Access granted once")])
+        graph = '<div class="state-graph" role="group" aria-label="' + h(title) + '">'
+        graph += "".join(node(*item, cls=f"state-{i}" + (" lab-block" if i == 3 else "")) for i,item in enumerate(states))
+        for i,(src,dst,arrow) in enumerate(((0,1,"→"),(1,2,"→"),(0,3,"↓"),(2,4,"↓"))):
+            graph += f'<span class="state-edge edge-{i}" data-from="{src}" data-to="{dst}" aria-hidden="true">{arrow}</span>'
+        graph += '</div>'
+        graph += heading(bi("TRANSIÇÕES E RESTRIÇÕES","TRANSITIONS AND RESTRICTIONS"))
+        transitions = bi([
+            ("Criado → Autorizado → Capturado","Caminho válido quando o provedor confirma a captura."),
+            ("Criado → Recusado","Não pode produzir ativação."),
+            ("Capturado → Ativado","Exige evento válido e verificação de idempotência."),
+            ("Recusado → Ativado","Transição proibida: viola a segurança do fluxo.")],
+            [("Created → Authorized → Captured","Valid path when the provider confirms capture."),
+             ("Created → Declined","Must not produce activation."),
+             ("Captured → Activated","Requires a valid event and idempotency verification."),
+             ("Declined → Activated","Prohibited transition: violates flow safety.")])
+        graph += '<div class="study-transitions">' + "".join(
+            node(*pair_,cls="lab-block" if i==3 else "") for i,pair_ in enumerate(transitions)) + '</div>'
+        invariants = bi(["INVARIANTE 1: ativação implica captura confirmada.","INVARIANTE 2: uma compra gera no máximo uma ativação."],
+                        ["INVARIANT 1: activation implies confirmed capture.","INVARIANT 2: one purchase generates at most one activation."])
+        graph += '<div class="lab-rule">' + "".join(f'<p>{h(rule)}</p>' for rule in invariants) + '</div>'
+    return (f'<article class="visual-guide visual-lab study-page {"en" if en else "pt"}" lang="{lang}" data-study="{number}">'
+            f'<div class="guide-hero"><p>{h(" ".join(eyebrow.split()))}</p><h2>{h(title)}</h2>'
+            + (f'<p>{h(subtitle)}</p>' if subtitle else "") + '</div>'
+            f'<div class="guide-body diagram-body">{graph}<div class="guide-author">Cristian Trucco</div></div></article>')
