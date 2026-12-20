@@ -10,10 +10,10 @@ from pathlib import Path
 
 import fitz
 if __package__:
-    from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page
+    from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 else:
-    from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page
+    from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 
 # The canonical V0.6 PDF contains outdated bookmark destinations. These
@@ -246,6 +246,14 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                 if not english_only:
                     pt_text = mind_map("", "pt-BR")
                 en_text = mind_map(translations[number], "en")
+                reader_pages.append(
+                    f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
+                    f'{pt_text}{en_text}</section>')
+                continue
+            if v06 and preview and number in CONCEPT_MAPS:
+                if not english_only:
+                    pt_text = concept_map(page.get_text(sort=True), "pt-BR")
+                en_text = concept_map(translations[number], "en")
                 reader_pages.append(
                     f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
                     f'{pt_text}{en_text}</section>')

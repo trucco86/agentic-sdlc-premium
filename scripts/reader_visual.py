@@ -331,3 +331,38 @@ def lab_page(number, content, lang):
     return (f'<article class="visual-guide visual-lab {"en" if en else "pt"}" lang="{lang}" data-lab="{number}">'
             f'<div class="guide-hero"><p>{h(eyebrow)}</p><h2>{h(title)}</h2><p>{h(subtitle)}</p></div>'
             f'<div class="guide-body diagram-body">{graph}<div class="guide-author">Cristian Trucco</div></div></article>')
+
+# This family of source pages shares the same four-step map with a case,
+# a decision rule and an exercise. Keep the four-step structure distinct
+# from the five-step reasoning guides.
+CONCEPT_MAPS = frozenset((163, 167, 170, 172, 174, 177, 179, 181, 184, 187, 191, 194, 198, 201, 203))
+
+def concept_map(content, lang):
+    import re
+    en = lang == "en"
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    heading, sequence, case, rule, practice = (
+        ("AGENTIC SDLC | CONCEPT MAP", "STEPS AND DEPENDENCIES", "APPLIED CASE", "DECISION RULE", "PRACTICE")
+        if en else ("AGENTIC SDLC | MAPA CONCEITUAL", "ETAPAS E DEPENDÊNCIAS", "CASO APLICADO", "REGRA DE DECISÃO", "PRATIQUE"))
+    if (len(lines) != 14 or " ".join(lines[0].split()) != heading or lines[3] != sequence
+            or lines[8] != case or lines[10] != rule or not lines[12].startswith(practice + ":")
+            or not lines[13].startswith("Cristian Trucco")):
+        raise ValueError("Unexpected four-step concept map structure")
+    steps = []
+    for number, line in enumerate(lines[4:8], 1):
+        match = re.fullmatch(rf"{number}\.?\s+(.+)", line)
+        if not match:
+            raise ValueError(f"Unexpected concept map step {number}")
+        steps.append(match.group(1))
+    h = html.escape
+    return (
+        f'<article class="visual-guide concept-map {"en" if en else "pt"}" lang="{lang}">'
+        f'<div class="guide-hero"><p>{h(heading)}</p><h2>{h(lines[1])}</h2><p>{h(lines[2])}</p></div>'
+        f'<div class="guide-body"><h3>{h(sequence)}</h3><ol class="guide-flow">'
+        + "".join(f'<li><span class="guide-number" aria-hidden="true">{i}</span><strong>{h(step)}</strong></li>'
+                  for i, step in enumerate(steps, 1))
+        + f'</ol><div class="guide-example"><h3>{h(case)}</h3><p>{h(lines[9])}</p></div>'
+        f'<div class="guide-example"><h3>{h(rule)}</h3><p>{h(lines[11])}</p></div>'
+        f'<div class="guide-example"><h3>{h(practice)}</h3><p>{h(lines[12].split(":",1)[1].strip())}</p></div>'
+        '<div class="guide-author">Cristian Trucco</div></div></article>'
+    )

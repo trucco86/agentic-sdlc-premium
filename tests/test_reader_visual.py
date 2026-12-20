@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page
+from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map
 
 class ReaderVisualTests(unittest.TestCase):
     def test_shared_map_preserves_groups_positions_topics_and_outcomes(self):
@@ -124,6 +124,25 @@ class ReaderVisualTests(unittest.TestCase):
                     self.assertIn("Sem ativação", pt)
         with self.assertRaisesRegex(ValueError, "Unexpected source-bound"):
             lab_page(51, "wrong source", "en")
+
+    def test_fifteen_concept_maps_preserve_all_four_steps_and_decisions(self):
+        import fitz
+        import html
+        units = {u["page"]: u["translated_text"] for f in Path("editorial/translations/en").glob("*.json")
+                 for u in json.loads(f.read_text())["units"]}
+        self.assertEqual(len(CONCEPT_MAPS), 15)
+        with fitz.open("source/current.pdf") as doc:
+            for number in CONCEPT_MAPS:
+                for language, source in (("pt-BR", doc[number-1].get_text(sort=True)), ("en", units[number])):
+                    output = concept_map(source, language)
+                    self.assertEqual(output.count('class="guide-number"'), 4)
+                    self.assertEqual(output.count('class="guide-example"'), 3)
+                    lines = [x.strip() for x in source.splitlines() if x.strip()]
+                    for line in (lines[9], lines[11], lines[12].split(":",1)[1].strip()):
+                        self.assertIn(html.escape(line), output)
+                    self.assertNotIn("gmail.com", output)
+        with self.assertRaisesRegex(ValueError, "Unexpected"):
+            concept_map("invalid", "en")
 
     def test_cover_is_localized_and_bound_to_beta_snapshot(self):
         unit = json.loads(Path("editorial/translations/en/pilot-001.json").read_text())["units"][0]
