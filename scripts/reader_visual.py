@@ -205,3 +205,129 @@ def diagram_page(number, content, lang):
     return (f'<article class="visual-guide visual-diagram {"en" if en else "pt"}" lang="{lang}" data-diagram="{number}">'
             f'<div class="guide-hero"><p>{h(lines[0])}</p><h2>{h(lines[1])}</h2><p>{h(lines[2])}</p></div>'
             f'<div class="guide-body diagram-body">{graph}{footer}<div class="guide-author">Cristian Trucco</div></div></article>')
+
+# The remainder of the visual atlas and the two adjacent practical labs,
+# plus the original payment verification matrix. No new technical claims.
+LAB_PAGES = frozenset((51, 319, 320, 321, 322))
+LAB_INPUTS = {
+    51: ("73b0d4527bc6e4c2cbdeb7b352a1462f7e9c55b2ef0d3f1bbc1ee046e6b9bea7", "3388680e12517c60398e8e2c645844753462cd05dd6d3932bd21cfe369a6b549"),
+    319: ("9906adcf6f28b1239d16610aa22657f5e3f6fd4cef3d13bf47720e36a53ca9f1", "a294d3b2e37510c2abadcc40882773e6a2bc5466ec9f82cbca77858f11a05123"),
+    320: ("3c517207250e3ac87807cd17010bc7b40a589f069380ba980e5ad2e5876aba49", "de3f624bc40f024fda1fbfdae26b76f8ca697fcc4183819c73d60df50a2432a9"),
+    321: ("a18379181aea247562a75f96303f43f53f177cb0ceb4ec7cbf104051bdddfdbc", "df3b28b81d2498c7006edc182a6180c1396d1d8c10eb0c9781e54bbe18cf1033"),
+    322: ("f69b3bb65474161b997401d1adadcc6c8d640593c96850e8939a3de93af96bfb", "0f03bc82cbbd60328135b4cec19c7078cc685ab4ff712b5234e222bf4c37459a"),
+}
+
+def lab_page(number, content, lang):
+    en = lang == "en"
+    if hashlib.sha256(" ".join(content.split()).encode()).hexdigest() != LAB_INPUTS[number][int(en)]:
+        raise ValueError(f"Unexpected source-bound lab input, page {number}")
+    h = html.escape
+    def bi(pt, english): return english if en else pt
+    def node(label, detail="", cls=""):
+        return (f'<div class="diagram-node {cls}"><strong>{h(label)}</strong>'
+                + (f'<span>{h(detail)}</span>' if detail else "") + '</div>')
+    def note(heading, *paragraphs):
+        return f'<div class="guide-example"><h3>{h(heading)}</h3>' + "".join(f'<p>{h(p)}</p>' for p in paragraphs) + '</div>'
+    def chain(items):
+        return '<div class="lab-chain">' + '<span class="lab-arrow" aria-hidden="true">→</span>'.join(node(*item) for item in items) + '</div>'
+    def matrix(headers, rows):
+        return ('<table class="lab-matrix"><thead><tr>'
+                + "".join(f'<th scope="col">{h(x)}</th>' for x in headers)
+                + '</tr></thead><tbody>'
+                + "".join('<tr>' + f'<th scope="row">{h(row[0])}</th>'
+                          + "".join(f'<td>{h(x)}</td>' for x in row[1:]) + '</tr>' for row in rows)
+                + '</tbody></table>')
+    def snippet(code):
+        return '<pre class="lab-code" tabindex="0"><code>' + h(code) + '</code></pre>'
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    eyebrow, title, subtitle = lines[:3]
+    if number == 51:
+        eyebrow, title, subtitle = "", lines[0], bi("Sequência funcional e pontos de falha", lines[1])
+        heading = bi("Visão simplificada da chamada", lines[2])
+        graph = f'<h3>{h(heading)}</h3>' + chain([(bi("Cliente","Customer"),),("Checkout",),("Gateway",),("Ledger",)])
+        examples = ([
+            "Cenário A: gateway confirma a cobrança e o checkout recebe sucesso. Resultado esperado: assinatura ativa e uma única transação.",
+            "Cenário B: gateway confirma a cobrança, mas a resposta expira. Resultado esperado: reconciliar a operação pela chave de idempotência antes de qualquer nova tentativa.",
+            "Cenário C: a mesma chave é reutilizada com valor diferente. Resultado esperado: rejeição explícita e nenhuma nova cobrança.",
+        ] if not en else lines[4:7])
+        graph += '<div class="lab-scenarios">' + "".join(f'<p><strong>{h(x.split(": ",1)[0])}:</strong> {h(x.split(": ",1)[1])}</p>' for x in examples) + '</div>'
+        if en:
+            headers, *rows = [x.split(" | ") for x in lines[8:13]]
+        else:
+            headers = ["Cenário","Evidência","Resultado esperado"]
+            rows = [["Timeout","Ledger + logs","Sem duplicidade"],["Retry idêntico","ID de transação","Mesmo resultado"],
+                    ["Payload divergente","Erro de conflito","Sem nova cobrança"],["Concorrência","Transações persistidas","Uma única operação"]]
+        graph += f'<h3>{h(bi("Matriz de verificação",lines[7] if en else "Verification matrix"))}</h3>' + matrix(headers, rows)
+    elif number == 319:
+        # Common executable tokens, localized comments only. The original is explicitly pseudocode.
+        code = ('record PaymentRequest(String orderId, long cents) {}\n'
+                'record PaymentResult(String status, String transactionId) {}\n\n'
+                'interface PaymentGateway {\n'
+                '  PaymentResult charge(PaymentRequest request,\n'
+                '                       String idempotencyKey);\n'
+                '}\n\n' + bi("// Teste de contrato (pseudocódigo JUnit):", "// Contract test (JUnit pseudocode):") + '\n'
+                'var first = gateway.charge(request, "key-123");\n'
+                'var retry = gateway.charge(request, "key-123");\n'
+                'assertEquals(first.transactionId(), retry.transactionId());\n'
+                + bi("// Mesmo key + payload diferente deve retornar conflito.", "// Same key + different payload must return conflict."))
+        graph = snippet(code) + note(*lines[-8:-4]) + note(*lines[-4:-1])
+    elif number == 320:
+        labels = [bi("Build + testes + evidências", "Build + tests + evidence"),
+                  bi("Critérios objetivos atendidos?", "Objective criteria met?"),
+                  bi("NÃO: bloquear e corrigir","NO: block and correct"),bi("SIM: aprovar com trilha","YES: approve with audit trail")]
+        graph = ('<div class="hld-layout" role="group" aria-label="' + h(subtitle) + '">'
+                 + node(labels[0], cls="hld-center") + '<div class="hld-stem" aria-hidden="true"></div>'
+                 + node(labels[1], cls="hld-center")
+                 + '<svg class="diagram-fork" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true">'
+                   '<line x1="50" y1="0" x2="25" y2="40" vector-effect="non-scaling-stroke"/>'
+                   '<line x1="50" y1="0" x2="75" y2="40" vector-effect="non-scaling-stroke"/></svg>'
+                   '<div class="lab-branches">' + node(labels[2], cls="lab-block") + node(labels[3], cls="lab-allow") + '</div></div>'
+                 + note(*lines[-7:-3]) + note(*lines[-3:-1]))
+    elif number == 321:
+        eyebrow = bi("LABORATÓRIO VISUAL | ORQUESTRAÇÃO", lines[0])
+        title = bi("Da intenção à evidência", lines[1])
+        subtitle = bi("Exemplo didático: agente valida uma jornada de pagamento antes do release.", lines[2])
+        items = [
+            (bi("1. Planejador","1. Planner"),bi("Interpreta critério de aceite e gera plano de verificação.","Interprets acceptance criterion and generates a verification plan.")),
+            ("2. Harness",bi("Controla estado, permissões, timeout e rastreabilidade.","Controls state, permissions, timeout, and traceability.")),
+            (bi("3. Ferramentas","3. Tools"),bi("MCP ou APIs autorizadas: sandbox, logs e testes.","MCP or authorized APIs: sandbox, logs, and tests."))]
+        graph = chain(items) + node(bi("Contrato de execução","Execution contract"),
+                       bi("Entrada: scenarioId, idempotencyKey, budget e contexto. Saída: status, evidenceIds, traceId e decisão. O agente não altera produção sem autorização.",
+                          "Input: scenarioId, idempotencyKey, budget, and context. Output: status, evidenceIds, traceId, and decision. The agent does not modify production without authorization."), "diagram-gate")
+        steps = [
+            (bi("Preparar","Prepare"),bi("Criar dados sintéticos e registrar traceId.","Create synthetic data and record traceId.")),
+            (bi("Executar","Execute"),bi("Chamar API de checkout no ambiente isolado.","Call checkout API in an isolated environment.")),
+            (bi("Observar","Observe"),bi("Capturar resposta, eventos e estado final.","Capture response, events, and final state.")),
+            (bi("Decidir","Decide"),bi("Comparar critérios de aceite com evidências.","Compare acceptance criteria against evidence."))]
+        graph += '<div class="guide-example"><h3>' + bi("SEQUÊNCIA DE EXECUÇÃO","EXECUTION SEQUENCE") + '</h3><ol class="guide-flow lab-steps">' + "".join(
+            f'<li><span class="guide-number" aria-hidden="true">{i}</span><div><strong>{h(label)}</strong><p>{h(detail)}</p></div></li>'
+            for i,(label,detail) in enumerate(steps,1)) + '</ol></div>'
+        graph += '<div class="lab-rule">' + h(bi("REGRA: ausência de evidência não equivale a teste aprovado.","RULE: absence of evidence does not equal a passing test.")) + '</div>'
+    else:
+        eyebrow = bi("LABORATÓRIO PRÁTICO | JAVA + QA", lines[0])
+        title = bi("Falhas que o agente deve provar", lines[1])
+        subtitle = bi("Cenários negativos e critério objetivo de liberação.", lines[2])
+        code = ('record CheckResult(boolean passed, String traceId,\n'
+                '                   List<String> evidenceIds) {}\n\n'
+                'CheckResult verify(PaymentScenario s) {\n'
+                '  var first = gateway.charge(s.idempotencyKey());\n'
+                '  var retry = gateway.charge(s.idempotencyKey());\n'
+                '  return assertSingleCapture(first, retry);\n'
+                '}')
+        graph = '<h3>' + bi("CONTRATO ILUSTRATIVO (PSEUDOCÓDIGO JAVA)","ILLUSTRATIVE CONTRACT (JAVA PSEUDOCODE)") + '</h3>' + snippet(code)
+        if en:
+            at = lines.index("TEST MATRIX")
+            headers,*rows = [x.split(" | ") for x in lines[at+1:at+6]]
+        else:
+            headers = ["Cenário","Condição","Resultado esperado"]
+            rows = [["Timeout após captura","Retry com mesma chave","Uma única captura"],
+                    ["Webhook duplicado","Reentrega do evento","Ativação única"],
+                    ["Falha de autorização","Pagamento recusado","Sem ativação"],
+                    ["Evidência ausente","Log ou trace indisponível","Release bloqueado"]]
+        graph += '<h3>' + bi("MATRIZ DE TESTES","TEST MATRIX") + '</h3>' + matrix(headers,rows)
+        graph += note(bi("EXERCÍCIO DE 20 MINUTOS","20-MINUTE EXERCISE"),
+                      bi("Implemente um teste de repetição com a mesma idempotencyKey. Anexe traceId, comprovante de captura e estado da assinatura. Bloqueie o release quando faltar evidência.",
+                         "Implement a replay test with the same idempotencyKey. Attach traceId, capture confirmation, and subscription state. Block release when evidence is missing."))
+    return (f'<article class="visual-guide visual-lab {"en" if en else "pt"}" lang="{lang}" data-lab="{number}">'
+            f'<div class="guide-hero"><p>{h(eyebrow)}</p><h2>{h(title)}</h2><p>{h(subtitle)}</p></div>'
+            f'<div class="guide-body diagram-body">{graph}<div class="guide-author">Cristian Trucco</div></div></article>')
