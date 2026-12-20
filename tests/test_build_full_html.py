@@ -44,7 +44,7 @@ class FullHtmlTests(unittest.TestCase):
             self.assertIn('href="#p2"', reader)
             self.assertNotIn('id="language"', reader)
             self.assertNotIn('English (draft)', reader)
-            self.assertIn("@media print{body.text-mode .page img{display:block}", reader)
+            self.assertIn("@media print{header,footer,#back-to-toc,.page-zoom", reader)
 
     def test_rejects_modified_source(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -192,7 +192,18 @@ class FullHtmlTests(unittest.TestCase):
                     self.assertEqual(len(links), 88)
                     self.assertTrue(set(links).issubset(ids))
                     self.assertTrue({"p160","p247","p255","p304","p309","p311","p313"}.issubset(links))
-                    self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 0 if english_only else 270 if draft else 321)
+                    if draft and not english_only:
+                        meta = json.loads((root / name / "preview-manifest.json").read_text())
+                        compacted, adaptive = meta["compacted_visual_pages"], meta["adaptive_text_pages"]
+                        self.assertGreaterEqual(len(compacted), 100)
+                        self.assertGreaterEqual(len(adaptive), 100)
+                        self.assertTrue({27,31,35,42,89,159,195,315}.issubset(compacted))
+                        self.assertNotIn(1, compacted)
+                        self.assertNotIn(2, compacted)
+                        self.assertEqual(reader.count('class="page-image pt"'), 270)
+                        self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 270 + len(compacted))
+                    else:
+                        self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 0 if english_only else 321)
                     self.assertIn('href="https://linkedin.com/in/cristiantrucco"', reader)
                     self.assertIn('href="https://medium.com/@cristianvitortrucco"', reader)
                     page8 = reader.split('id="p8"', 1)[1].split("</section>", 1)[0]
