@@ -10,10 +10,10 @@ from pathlib import Path
 
 import fitz
 if __package__:
-    from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page
+    from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 else:
-    from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page
+    from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 
 # The canonical V0.6 PDF contains outdated bookmark destinations. These
@@ -250,6 +250,22 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                     f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
                     f'{pt_text}{en_text}</section>')
                 continue
+            if v06 and preview and number in CONCEPT_MAPS:
+                if not english_only:
+                    pt_text = concept_map(page.get_text(sort=True), "pt-BR")
+                en_text = concept_map(translations[number], "en")
+                reader_pages.append(
+                    f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
+                    f'{pt_text}{en_text}</section>')
+                continue
+            if v06 and preview and number in LAB_PAGES:
+                if not english_only:
+                    pt_text = lab_page(number, page.get_text(sort=True), "pt-BR")
+                en_text = lab_page(number, translations[number], "en")
+                reader_pages.append(
+                    f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
+                    f'{pt_text}{en_text}</section>')
+                continue
             if v06 and preview and number in DIAGRAM_PAGES:
                 if not english_only:
                     pt_text = diagram_page(number, page.get_text(sort=True), "pt-BR")
@@ -409,6 +425,31 @@ body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.engl
 .sequence-message.forward::after{{right:0;transform:rotate(45deg)}}
 .sequence-message.return::after{{left:0;transform:rotate(225deg)}}
 @media(max-width:450px){{.diagram-node{{padding:10px 4px}}.sequence-participants .diagram-node{{margin:0 2px;font-size:11px}}.sequence-step{{min-height:82px}}}}
+
+
+.visual-lab .guide-hero p:first-child:empty{{display:none}}
+.visual-lab .guide-body{{padding:clamp(16px,4vw,44px)}}
+.lab-chain{{display:flex;align-items:stretch;gap:4px;margin:12px 0 30px}}
+.lab-chain .diagram-node{{flex:1;min-width:0}}
+.lab-arrow{{align-self:center;color:#007f89;font-size:clamp(16px,3vw,28px);font-weight:700}}
+.lab-scenarios{{margin:22px 0 26px}}
+.lab-scenarios p{{font-size:clamp(14px,1.8vw,17px);line-height:1.55;margin:0 0 14px}}
+.lab-matrix{{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.45;font-size:clamp(12px,1.7vw,15px);margin:12px 0 30px;text-align:left}}
+.lab-matrix th,.lab-matrix td{{padding:11px 9px;overflow-wrap:anywhere;border:1px solid #bbd3da;vertical-align:top}}
+.lab-matrix thead th{{background:#142b44;color:white}}
+.lab-matrix tbody tr:nth-child(odd){{background:white}}
+.lab-matrix tbody tr:nth-child(even){{background:#e3eef1}}
+.lab-matrix tbody td:last-child{{font-weight:650;color:#105e66}}
+.lab-code{{padding:clamp(14px,3vw,28px);margin:10px 0 28px;background:#142b44;color:#e4f2fd;border-radius:10px;font-size:clamp(12px,1.8vw,15px);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}}
+.lab-code:focus-visible{{outline:2px solid #007f89;outline-offset:4px}}
+.lab-branches{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}}
+.lab-block{{border-color:#b46d6b;background:#f7e7e6;color:#7a2726}}
+.lab-allow{{border-color:#77bca5;background:#e1f0e8;color:#175d47}}
+.lab-steps{{margin:12px 0 20px}}
+.lab-steps li div{{min-width:0}}
+.lab-steps li p{{font-size:clamp(13px,1.7vw,15px);margin:6px 0 0}}
+.lab-rule{{font-weight:700;border-left:4px solid #007f89;padding:12px;background:#dcebed;font-size:clamp(14px,1.7vw,17px);line-height:1.5}}
+@media(max-width:500px){{.lab-chain{{flex-direction:column;gap:5px}}.lab-arrow{{transform:rotate(90deg)}}.lab-matrix th,.lab-matrix td{{padding:9px 5px}}.lab-code{{font-size:12px}}}}
 
 .profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}

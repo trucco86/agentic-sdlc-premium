@@ -43,6 +43,12 @@ def main():
                 for number in (131, 145, 317, 318):
                     expect(page.locator(f'#p{number} .visual-diagram.pt')).to_be_visible()
                     expect(page.locator(f'#p{number} .visual-diagram.en')).to_be_hidden()
+                for number in (51, 319, 320, 321, 322):
+                    expect(page.locator(f'#p{number} .visual-lab.pt')).to_be_visible()
+                    expect(page.locator(f'#p{number} .visual-lab.en')).to_be_hidden()
+                assert page.locator('.concept-map.pt .guide-number').count() == 60
+                expect(page.locator('#p163 .concept-map.pt')).to_be_visible()
+                expect(page.locator('#p163 .concept-map.en')).to_be_hidden()
                 page.locator('label[for="language-en"]').click()
                 expect(page.locator('#language-en')).to_be_checked()
                 expect(page.locator('#p1 .localized-cover')).to_be_visible()
@@ -64,7 +70,7 @@ def main():
                 expect(page.locator('#p19 .visual-guide.en')).to_be_visible()
                 expect(page.locator('#p19 .visual-guide.en')).to_contain_text("Selective retrieval")
                 expect(page.locator('#p150 .visual-guide.en')).to_contain_text("Idempotency tests")
-                assert page.locator('.visual-guide.en .guide-flow li').count() == 40
+                assert page.locator('.visual-guide.en:not(.visual-lab):not(.concept-map) .guide-flow li').count() == 40
                 for number in (131, 145, 317, 318):
                     diagram = page.locator(f'#p{number} .visual-diagram.en')
                     expect(diagram).to_be_visible()
@@ -73,6 +79,28 @@ def main():
                         assert diagram.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"Diagram {number} overflows"
                         for node in diagram.locator('.diagram-node, .sequence-message').all():
                             assert node.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), f"Diagram {number} text overflows"
+                for number in (51, 319, 320, 321, 322):
+                    lab = page.locator(f'#p{number} .visual-lab.en')
+                    expect(lab).to_be_visible()
+                    expect(page.locator(f'#p{number} .visual-lab.pt')).to_be_hidden()
+                    if javascript:
+                        assert lab.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"Lab {number} overflows"
+                        for node in lab.locator('.diagram-node, .lab-code, .lab-matrix').all():
+                            assert node.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), f"Lab {number} content overflows"
+                assert page.locator('#p51 .visual-lab.en .lab-matrix tbody tr').count() == 4
+                expect(page.locator('#p319 .visual-lab.en .lab-code')).to_contain_text("assertEquals")
+                expect(page.locator('#p320 .visual-lab.en')).to_contain_text("NO: block and correct")
+                assert page.locator('#p321 .visual-lab.en .guide-number').count() == 4
+                expect(page.locator('#p322 .visual-lab.en')).to_contain_text("Release blocked")
+                assert page.locator('.concept-map.en .guide-number').count() == 60
+                for number in (163,167,170,172,174,177,179,181,184,187,191,194,198,201,203):
+                    concept = page.locator(f'#p{number} .concept-map.en')
+                    expect(concept).to_be_visible()
+                    expect(page.locator(f'#p{number} .concept-map.pt')).to_be_hidden()
+                    if javascript:
+                        assert concept.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"Concept map {number} overflows"
+                expect(page.locator('#p163 .concept-map.en')).to_contain_text("DECISION RULE")
+                expect(page.locator('#p203 .concept-map.en')).to_contain_text("Knowledge integrity")
                 expect(page.locator('#p131 .visual-diagram.en')).to_contain_text("Scope and purpose")
                 expect(page.locator('#p145 .visual-diagram.en')).to_contain_text("automatic rollback")
                 expect(page.locator('#p317 .visual-diagram.en')).to_contain_text("Evidence + CI Gate")
@@ -128,6 +156,8 @@ def main():
                 for number in (131, 145, 317, 318):
                     expect(page.locator(f'#p{number} .visual-diagram.en')).to_be_visible()
 
+                for number in (51, 319, 320, 321, 322):
+                    expect(page.locator(f'#p{number} .visual-lab.en')).to_be_visible()
                 expect(page.locator('#sumario a[href="#p11"]')).to_contain_text("Workflows vs. agents")
                 expect(page.locator('#p11 .page-text.en')).to_contain_text("1. Workflows vs. agents")
                 expect(page.locator('#p12 .page-text.en')).to_contain_text("A long prompt is insufficient.")
