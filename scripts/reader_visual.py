@@ -366,3 +366,43 @@ def concept_map(content, lang):
         f'<div class="guide-example"><h3>{h(practice)}</h3><p>{h(lines[12].split(":",1)[1].strip())}</p></div>'
         '<div class="guide-author">Cristian Trucco</div></div></article>'
     )
+
+# The remaining visual verification/execution labs have four or five ordered
+# steps, one applied case, an acceptance criterion and a practice prompt.
+FLOW_LABS = {239: 4, 247: 4, 255: 5, 262: 5, 267: 4, 275: 4,
+             283: 5, 292: 5, 298: 5, 304: 5, 309: 5, 313: 5}
+
+
+def flow_lab(number, content, lang):
+    import re
+    en = lang == "en"
+    count = FLOW_LABS[number]
+    lines = [line.strip() for line in content.splitlines() if line.strip()]
+    flows = ("EXECUTION FLOW", "VERIFICATION FLOW") if en else ("FLUXO DE EXECUÇÃO", "FLUXO DE VERIFICAÇÃO")
+    cases = ("APPLIED CASE", "CHECKOUT EXAMPLE") if en else ("CASO APLICADO", "EXEMPLO DE CHECKOUT")
+    criterion = "ACCEPTANCE CRITERION" if en else "CRITÉRIO DE ACEITE"
+    exercise = "EXERCISE:" if en else "EXERCÍCIO:"
+    end = 4 + count
+    if (len(lines) != end + 6 or lines[3] not in flows or lines[end] not in cases
+            or lines[end+2] != criterion or not lines[end+4].startswith(exercise)
+            or not lines[end+5].startswith("Cristian Trucco")
+            or ("VISUAL LABORATORY" if en else "LABORATÓRIO VISUAL") not in lines[0]):
+        raise ValueError(f"Unexpected source-bound visual flow lab structure: page {number}")
+    steps = []
+    for i, line in enumerate(lines[4:end], 1):
+        match = re.fullmatch(rf"{i}\.?\s+(.+)", line)
+        if not match:
+            raise ValueError(f"Unexpected visual flow lab step {i}: page {number}")
+        steps.append(match.group(1))
+    h = html.escape
+    return (
+        f'<article class="visual-guide visual-lab flow-lab {"en" if en else "pt"}" lang="{lang}" data-flow-lab="{number}">'
+        f'<div class="guide-hero"><p>{h(" ".join(lines[0].split()))}</p><h2>{h(lines[1])}</h2><p>{h(lines[2])}</p></div>'
+        f'<div class="guide-body"><h3>{h(lines[3])}</h3><ol class="guide-flow">'
+        + "".join(f'<li><span class="guide-number" aria-hidden="true">{i}</span><strong>{h(step)}</strong></li>'
+                  for i, step in enumerate(steps, 1))
+        + f'</ol><div class="guide-example"><h3>{h(lines[end])}</h3><p>{h(lines[end+1])}</p></div>'
+        f'<div class="guide-example"><h3>{h(criterion)}</h3><p>{h(lines[end+3])}</p></div>'
+        f'<div class="guide-example"><h3>{h(exercise[:-1])}</h3><p>{h(lines[end+4].split(":", 1)[1].strip())}</p></div>'
+        '<div class="guide-author">Cristian Trucco</div></div></article>'
+    )
