@@ -10,10 +10,10 @@ from pathlib import Path
 
 import fitz
 if __package__:
-    from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab
+    from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 else:
-    from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab
+    from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
 
 # The canonical V0.6 PDF contains outdated bookmark destinations. These
@@ -250,6 +250,14 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                     f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
                     f'{pt_text}{en_text}</section>')
                 continue
+            if v06 and preview and number in STUDY_PAGES:
+                if not english_only:
+                    pt_text = study_page(number, page.get_text(sort=True), "pt-BR")
+                en_text = study_page(number, translations[number], "en")
+                reader_pages.append(
+                    f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">'
+                    f'{pt_text}{en_text}</section>')
+                continue
             if v06 and preview and number in FLOW_LABS:
                 if not english_only:
                     pt_text = flow_lab(number, page.get_text(sort=True), "pt-BR")
@@ -456,6 +464,20 @@ body.text-mode .page-text.pt,#language-en:checked ~ main .page-text.en,body.engl
 .lab-steps{{margin:12px 0 20px}}
 .lab-steps li div{{min-width:0}}
 .lab-steps li p{{font-size:clamp(13px,1.7vw,15px);margin:6px 0 0}}
+.study-prose,.study-checks{{font-size:clamp(14px,1.8vw,17px);line-height:1.6;margin:0 0 28px}}
+.study-checks{{padding-left:22px}}.study-checks li{{margin-bottom:10px}}
+.study-page .guide-hero h2:last-child{{margin-bottom:0}}
+.reference-matrix tbody td:last-child{{font-weight:400;color:inherit}}
+.study-pair{{margin:0 0 26px}}.hld-layout .study-pair{{margin:0}}
+.study-page .lab-chain .diagram-node{{padding:14px 8px}}
+.budget-matrix th{{width:60%}}.budget-matrix td{{width:40%}}
+.state-graph{{display:grid;grid-template-columns:minmax(0,1fr) clamp(14px,4vw,36px) minmax(0,1fr) clamp(14px,4vw,36px) minmax(0,1fr);grid-template-rows:minmax(78px,auto) 42px minmax(78px,auto);align-items:stretch;margin:12px 0 32px}}
+.state-0{{grid-area:1/1}}.state-1{{grid-area:1/3}}.state-2{{grid-area:1/5}}.state-3{{grid-area:3/1}}.state-4{{grid-area:3/5}}
+.state-edge{{align-self:center;text-align:center;color:#007f89;font-size:clamp(18px,3vw,28px);line-height:1}}
+.edge-0{{grid-area:1/2}}.edge-1{{grid-area:1/4}}.edge-2{{grid-area:2/1}}.edge-3{{grid-area:2/5}}
+.study-transitions{{display:grid;gap:10px;margin-bottom:24px}}.study-transitions .diagram-node{{text-align:left;align-items:flex-start;padding:14px}}
+.study-page .lab-rule p{{margin:0 0 8px}}.study-page .lab-rule p:last-child{{margin:0}}
+@media(max-width:520px){{.study-page .lab-chain{{flex-direction:column;gap:5px}}.study-page .lab-chain .lab-arrow{{transform:rotate(90deg)}}.state-graph .diagram-node{{padding:8px 4px;font-size:11px}}.state-graph .diagram-node span{{font-size:11px}}}}
 .lab-rule{{font-weight:700;border-left:4px solid #007f89;padding:12px;background:#dcebed;font-size:clamp(14px,1.7vw,17px);line-height:1.5}}
 @media(max-width:500px){{.lab-chain{{flex-direction:column;gap:5px}}.lab-arrow{{transform:rotate(90deg)}}.lab-matrix th,.lab-matrix td{{padding:9px 5px}}.lab-code{{font-size:12px}}}}
 

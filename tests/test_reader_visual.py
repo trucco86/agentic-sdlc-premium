@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab
+from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
 
 class ReaderVisualTests(unittest.TestCase):
     def test_shared_map_preserves_groups_positions_topics_and_outcomes(self):
@@ -165,6 +165,71 @@ class ReaderVisualTests(unittest.TestCase):
                     self.assertNotIn("gmail.com", output)
                     with self.assertRaisesRegex(ValueError, "Unexpected"):
                         flow_lab(number, source.replace(lines[3], "INVALID"), language)
+
+    def test_six_study_pages_preserve_reference_matrix_code_decisions_and_budget(self):
+        import fitz
+        import html
+        units = {u["page"]: u["translated_text"] for f in Path("editorial/translations/en").glob("*.json")
+                 for u in json.loads(f.read_text())["units"]}
+        self.assertEqual(STUDY_PAGES, {16, 17, 137, 149, 214, 229})
+        with fitz.open("source/current.pdf") as doc:
+            for number in STUDY_PAGES:
+                pt = study_page(number, doc[number-1].get_text(sort=True), "pt-BR")
+                en = study_page(number, units[number], "en")
+                for output in (pt, en):
+                    self.assertIn(f'data-study="{number}"', output)
+                    self.assertNotIn("gmail.com", output)
+                if number == 16:
+                    for output in (pt,en):
+                        self.assertEqual(output.count('scope="col"'), 3)
+                        self.assertEqual(output.count("<td>"), 3)
+                        self.assertEqual(output.count('class="guide-number"'), 5)
+                    self.assertIn("MCP standardizes integration with tools", en)
+                    self.assertIn("Harness exige revisão humana", pt)
+                    self.assertEqual(en.count("Engineering rule"), 1)
+                elif number == 17:
+                    codes=[]
+                    for output,source in ((pt,doc[number-1].get_text(sort=True)),(en,units[number])):
+                        code=html.unescape(re.search(r'<code>(.*?)</code>',output,re.S).group(1))
+                        tokens=" ".join(re.sub(r'//[^\n]*','',code).split())
+                        self.assertIn(tokens," ".join(re.sub(r'//[^\n]*','',source).split()))
+                        codes.append(tokens)
+                        self.assertEqual(output.count("<li>"),4)
+                    self.assertEqual(codes[0],codes[1])
+                    self.assertIn("// record audit trail",en)
+                    self.assertIn("<h3>Acceptance criterion</h3>",en)
+                    self.assertIn("<h3>Further reading</h3>",en)
+                    self.assertIn("not production-ready.",en)
+                    self.assertNotIn("registrar auditoria",en)
+                elif number == 137:
+                    self.assertEqual(pt.count("<line "),4)
+                    self.assertEqual(en.count("<line "),4)
+                    self.assertIn("Both branches converge at the Budget Gate",en)
+                    self.assertIn("Cost per approved task",en)
+                    self.assertIn("Modelo econômico + cache",pt)
+                elif number == 149:
+                    self.assertEqual(en.count('class="lab-arrow"'),2)
+                    self.assertIn("Independent CI",en)
+                    self.assertIn("Payment, auth and data: human",en)
+                    self.assertIn("Não. O agente auxilia",pt)
+                elif number == 214:
+                    for output in (pt,en):
+                        self.assertEqual(output.count('<th scope="row">'),4)
+                        self.assertIn("&lt; 800 ms",output)
+                        self.assertIn("traceId",output)
+                    self.assertIn("&lt; 0,5%",pt)
+                    self.assertIn("&lt; 0.5%",en)
+                    self.assertIn("not production SLOs",en)
+                else:
+                    edges = [('0','1'),('1','2'),('0','3'),('2','4')]
+                    for output in (pt,en):
+                        self.assertEqual(re.findall(r'data-from="(\d)" data-to="(\d)"',output),edges)
+                        self.assertEqual(output.count('class="state-edge'),4)
+                    self.assertIn("Prohibited transition",en)
+                    self.assertIn("one purchase generates at most one activation",en)
+                    self.assertIn("captura confirmada",pt)
+        with self.assertRaisesRegex(ValueError, "Unexpected source-bound study"):
+            study_page(229, "changed source", "en")
 
     def test_cover_is_localized_and_bound_to_beta_snapshot(self):
         unit = json.loads(Path("editorial/translations/en/pilot-001.json").read_text())["units"][0]
