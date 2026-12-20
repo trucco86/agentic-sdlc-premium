@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map
+from scripts.reader_visual import COVER, mind_map, cover_image, visual_snapshot, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab
 
 class ReaderVisualTests(unittest.TestCase):
     def test_shared_map_preserves_groups_positions_topics_and_outcomes(self):
@@ -143,6 +143,28 @@ class ReaderVisualTests(unittest.TestCase):
                     self.assertNotIn("gmail.com", output)
         with self.assertRaisesRegex(ValueError, "Unexpected"):
             concept_map("invalid", "en")
+
+    def test_twelve_visual_flow_labs_preserve_steps_and_acceptance_criteria(self):
+        import fitz
+        import html
+        units = {u["page"]: u["translated_text"] for f in Path("editorial/translations/en").glob("*.json")
+                 for u in json.loads(f.read_text())["units"]}
+        self.assertEqual(len(FLOW_LABS), 12)
+        with fitz.open("source/current.pdf") as doc:
+            for number, count in FLOW_LABS.items():
+                for language, source in (("pt-BR", doc[number-1].get_text(sort=True)), ("en", units[number])):
+                    output = flow_lab(number, source, language)
+                    lines = [line.strip() for line in source.splitlines() if line.strip()]
+                    self.assertIn(f'data-flow-lab="{number}"', output)
+                    self.assertEqual(output.count('class="guide-number"'), count)
+                    self.assertEqual(output.count('class="guide-example"'), 3)
+                    for line in lines[4:4+count]:
+                        self.assertIn(html.escape(re.sub(r"^\d+\.?\s+", "", line)), output)
+                    for line in (lines[5+count], lines[7+count], lines[8+count].split(":", 1)[1].strip()):
+                        self.assertIn(html.escape(line), output)
+                    self.assertNotIn("gmail.com", output)
+                    with self.assertRaisesRegex(ValueError, "Unexpected"):
+                        flow_lab(number, source.replace(lines[3], "INVALID"), language)
 
     def test_cover_is_localized_and_bound_to_beta_snapshot(self):
         unit = json.loads(Path("editorial/translations/en/pilot-001.json").read_text())["units"][0]
