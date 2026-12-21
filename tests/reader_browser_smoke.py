@@ -79,7 +79,18 @@ def main():
                 assert page.locator('#p8 .orientation-flow.pt .study-flow').count() == 2
                 expect(page.locator('#p9 .recap-group').first).to_be_visible()
                 assert page.locator('#p9 .study-recap.pt .recap-group li').count() == 31
-                assert page.locator('.technical-note.pt').count() == 4
+                assert page.locator('.technical-note.pt').count() == 10
+                assert page.locator('.lab-review.pt').count() == 6
+                expect(page.locator('#p295 .lab-review.pt')).to_be_visible()
+                expect(page.locator('#p307 .lab-review.en')).to_be_hidden()
+                expect(page.locator('#p307 .lab-review.pt')).to_contain_text('assert pode estar desabilitado')
+                expect(page.locator('#p307 .lab-review.pt details')).not_to_have_attribute('open', '')
+                expect(page.locator('#p307 .lab-review.pt pre code').last).to_contain_text('class PaymentContractLab')
+                page.locator('#p307 .lab-review.pt summary').click()
+                expect(page.locator('#p307 .lab-review.pt pre code').last).to_be_visible()
+                if javascript:
+                    assert page.locator('#p307 .lab-review.pt').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                page.locator('#p307 .lab-review.pt summary').click()
                 expect(page.locator('#p56 .technical-note.pt')).to_contain_text("8% e 5%")
                 expect(page.locator('#p56 .technical-note.pt a')).to_have_attribute('href', 'https://dora.dev/guides/dora-metrics/')
                 expect(page.locator('#p56 .technical-note.en')).to_be_hidden()
@@ -173,7 +184,17 @@ def main():
                 expect(page.locator('#p52 .page-text.en .terminal')).to_be_visible()
                 expect(page.locator('#p32 .duplicate-copy.en summary')).to_be_visible()
                 expect(page.locator('#p10 .lesson-visual.en')).to_be_visible()
-                assert page.locator('.technical-note.en').count() == 4
+                assert page.locator('.technical-note.en').count() == 10
+                assert page.locator('.lab-review.en').count() == 6
+                expect(page.locator('#p295 .lab-review.en')).to_be_visible()
+                expect(page.locator('#p307 .lab-review.pt')).to_be_hidden()
+                expect(page.locator('#p307 .lab-review.en')).to_contain_text('assert may be disabled')
+                expect(page.locator('#p307 .lab-review.en pre code').last).to_contain_text('class PaymentContractLab')
+                page.locator('#p307 .lab-review.en summary').click()
+                expect(page.locator('#p307 .lab-review.en pre code').last).to_be_visible()
+                if javascript:
+                    assert page.locator('#p307 .lab-review.en').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                page.locator('#p307 .lab-review.en summary').click()
                 expect(page.locator('#p56 .technical-note.en')).to_contain_text("8% and 5%")
                 expect(page.locator('#p56 .technical-note.en')).to_be_visible()
                 expect(page.locator('#p56 .technical-note.pt')).to_be_hidden()
