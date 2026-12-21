@@ -6,6 +6,34 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
 
+def check_map(page, language, width, javascript):
+    link = page.locator("#jump-to-map")
+    expect(link).to_be_visible()
+    expect(link).to_contain_text("Mapa mental" if language == "pt" else "Mind map")
+    link.click()
+    assert page.url.endswith("#p2"), page.url
+    active = page.locator(f"#p2 .mind-map.{language}")
+    heading = active.locator(".map-heading")
+    expect(active).to_be_visible()
+    expect(heading).to_be_in_viewport(ratio=0.5)
+    assert active.locator(".map-topic").count() == 12
+    assert active.locator(".map-topic li").count() == 60
+    if javascript:
+        expect(page.locator("#p2")).to_be_focused()
+        assert active.evaluate("e => e.getBoundingClientRect().height > 200")
+    if width < 600:
+        toggle = active.locator(".map-overview")
+        expect(toggle).to_be_visible()
+        toggle.check()
+        expect(toggle).to_be_checked()
+        if javascript:
+            assert active.locator(".map-network").evaluate("e => getComputedStyle(e).display === 'grid'")
+            assert active.locator(".map-scroll").evaluate("e => e.scrollWidth > e.clientWidth")
+        toggle.uncheck()
+    page.locator("#back-to-toc").click()
+    assert page.url.endswith("#sumario"), page.url
+
+
 def main():
     bilingual = Path(sys.argv[1]).resolve().as_uri()
     direct = Path(sys.argv[2]).resolve().as_uri()
@@ -44,6 +72,7 @@ def main():
                 expect(page.locator('#p1 img.pt')).to_be_visible()
                 expect(page.locator('#p2 .mind-map.pt')).to_be_visible()
                 assert page.locator('#p2 .mind-map.pt .map-topic li').count() == 60
+                check_map(page, "pt", width, javascript)
                 for number in (131, 145, 317, 318):
                     expect(page.locator(f'#p{number} .visual-diagram.pt')).to_be_visible()
                     expect(page.locator(f'#p{number} .visual-diagram.en')).to_be_hidden()
@@ -90,6 +119,7 @@ def main():
                 expect(page.locator('#p2 .mind-map.en')).to_be_visible()
                 expect(page.locator('#p2 .mind-map.pt')).to_be_hidden()
                 assert page.locator('#p2 .mind-map.en .map-topic li').count() == 60
+                check_map(page, "en", width, javascript)
                 if javascript:
                     page.locator('#p1 .cover-art').scroll_into_view_if_needed()
                     page.wait_for_function("document.querySelector('#p1 .cover-art').naturalWidth > 0")
@@ -214,6 +244,7 @@ def main():
                 assert page.locator("nav#sumario").count() == 1
                 assert page.locator("#sumario a[href^='#p']").count() == 88
                 assert page.locator("#p2 .map-topic").count() == 12
+                check_map(page, "en", width, javascript)
                 for number in (131, 145, 317, 318):
                     expect(page.locator(f'#p{number} .visual-diagram.en')).to_be_visible()
 
