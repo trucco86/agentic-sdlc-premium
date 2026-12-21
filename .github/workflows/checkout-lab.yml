@@ -24,9 +24,12 @@ jobs:
         run: |
           java reference-project/CheckoutDemo.java --test
           python reference-project/test_checkout.py
+          python reference-project/test_fulfillment.py
       - name: Install Chromium
         run: |
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium
       - name: Browser checkout PT/EN desktop and mobile
-        run: python reference-project/test_browser.py
+        run: |
+          python reference-project/test_browser.py
+          python reference-project/test_fulfillment_browser.py
