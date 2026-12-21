@@ -88,6 +88,10 @@ def main():
                 expect(pt_lesson).to_be_visible()
                 expect(page.locator('#p10 .study-lesson.en')).to_be_hidden()
                 expect(pt_lesson.locator('.chapter-illustration img')).to_be_visible()
+                expect(pt_lesson.locator('.lesson-example:not(.lesson-evidence)')).to_contain_text('Exemplo fictício: serviço de lembretes')
+                expect(pt_lesson.locator('.lesson-evidence')).to_contain_text('Evidências e limitações')
+                expect(pt_lesson.locator('.lesson-evidence a')).to_have_attribute('href', 'https://dora.dev/research/2025/dora-report/')
+                assert page.locator('.study-lesson.pt .lesson-evidence').count() == 6
                 assert page.locator('.study-lesson.pt').count() == 17
                 expect(pt_lesson.locator('.lesson-source')).not_to_have_attribute("open", "")
                 expect(pt_lesson.locator('.lesson-answer')).not_to_have_attribute("open", "")
@@ -166,7 +170,10 @@ def main():
                 expect(en_lesson).to_be_visible()
                 expect(pt_lesson).to_be_hidden()
                 expect(en_lesson.locator('.chapter-illustration img')).to_be_visible()
-                expect(en_lesson.locator('.lesson-example')).to_contain_text("Fictional reminder-service example")
+                expect(en_lesson.locator('.lesson-example:not(.lesson-evidence)')).to_contain_text("Fictional reminder-service example")
+                expect(en_lesson.locator('.lesson-evidence')).to_contain_text("Evidence and limitations")
+                expect(en_lesson.locator('.lesson-evidence a')).to_have_attribute('href', 'https://dora.dev/research/2025/dora-report/')
+                assert page.locator('.study-lesson.en .lesson-evidence').count() == 6
                 assert page.locator('.study-lesson.en').count() == 17
                 en_lesson.locator('.lesson-answer summary').click()
                 expect(en_lesson.locator('.lesson-answer p')).to_be_visible()
