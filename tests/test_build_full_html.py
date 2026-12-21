@@ -217,6 +217,13 @@ class FullHtmlTests(unittest.TestCase):
                         self.assertIn('class="terminal"', reader)
                         self.assertIn('class="duplicate-copy ', reader)
                         self.assertIn('class="lesson-visual ', reader)
+                        self.assertEqual(reader.count('class="study-lesson '), 17 if english_only else 34)
+                        self.assertEqual(reader.count('class="lesson-source"'), 17 if english_only else 34)
+                        self.assertEqual(reader.count('class="lesson-answer"'), 17 if english_only else 34)
+                        self.assertEqual(reader.count('src="data:image/webp;base64,'), 2 if english_only else 4)
+                        self.assertIn('Fictional reminder-service example', reader)
+                        if not english_only:
+                            self.assertIn('Exemplo fictício: serviço de lembretes', reader)
                         self.assertNotIn('V0.6 | Agentic QA visual lab', reader)
                     if english_only:
                         self.assertNotIn('lang="pt-BR"', reader)
