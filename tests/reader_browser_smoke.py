@@ -88,7 +88,7 @@ def main():
                     terminal=page.locator('#p52 .page-text.pt .terminal pre')
                     assert terminal.evaluate("e => getComputedStyle(e).whiteSpace === 'pre'")
                     assert terminal.evaluate("e => e.scrollWidth >= e.clientWidth")
-                    assert page.locator('#p5 .route-grid').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                    assert page.locator('#p5 .reading-roadmap.pt .route-grid').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
 
                 for number in (131, 145, 317, 318):
                     expect(page.locator(f'#p{number} .visual-diagram.pt')).to_be_visible()
