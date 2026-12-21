@@ -277,10 +277,154 @@ TECHNICAL_NOTES = {
 
 def technical_note(number, lang):
     if number not in TECHNICAL_NOTES:
-        return ""
+        return applied_lab_note(number, lang)
     english = lang == "en"
     content, references = TECHNICAL_NOTES[number]
     links = "".join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label, url in references)
     title = "Technical context and sources" if english else "Contexto técnico e fontes"
     return (f'<aside class="technical-note {"en" if english else "pt"}" lang="{lang}">'
             f'<h3>{title}</h3><p>{esc(content[int(english)])}</p><ul>{links}</ul></aside>')
+
+# Corrective examples for existing labs, not additional lessons. The exact Java
+# displayed to both readers is executed by test_applied_lab_review.py.
+VERIFIED_JAVA_EXAMPLES = {
+    295: ("ReleaseEvidenceLab.java", """import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.HexFormat;
+
+class ReleaseEvidenceLab {
+    record Evidence(String commit, String approvedDigest,
+                    String observedDigest, boolean trustedSigner,
+                    boolean contractsOk, boolean securityOk,
+                    boolean canaryHealthy, boolean readbackOk) {}
+
+    static boolean hex(String value, int length) {
+        return value != null && value.matches("[a-f0-9]{" + length + "}");
+    }
+
+    static boolean eligible(Evidence e) {
+        return e != null && hex(e.commit(), 40)
+            && hex(e.approvedDigest(), 64)
+            && hex(e.observedDigest(), 64)
+            && e.approvedDigest().equals(e.observedDigest())
+            && e.trustedSigner() && e.contractsOk()
+            && e.securityOk() && e.canaryHealthy() && e.readbackOk();
+    }
+
+    static String sha256(String text) throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256")
+            .digest(text.getBytes(StandardCharsets.UTF_8)));
+    }
+
+    static void check(String name, boolean actual, boolean expected) {
+        if (actual != expected) throw new AssertionError(name);
+        System.out.println("PASS: " + name);
+    }
+
+    public static void main(String[] args) throws Exception {
+        String c = "a".repeat(40);
+        String d = sha256("approved artifact");
+        String different = sha256("different artifact");
+        check("valid evidence", eligible(new Evidence(c,d,d,true,true,true,true,true)), true);
+        check("missing evidence", eligible(null), false);
+        check("empty digests", eligible(new Evidence(c,"","",true,true,true,true,true)), false);
+        check("null digest", eligible(new Evidence(c,null,d,true,true,true,true,true)), false);
+        check("malformed digest", eligible(new Evidence(c,"same","same",true,true,true,true,true)), false);
+        check("digest mismatch", eligible(new Evidence(c,d,different,true,true,true,true,true)), false);
+        check("untrusted signer", eligible(new Evidence(c,d,d,false,true,true,true,true)), false);
+        check("contract failure", eligible(new Evidence(c,d,d,true,false,true,true,true)), false);
+        check("security failure", eligible(new Evidence(c,d,d,true,true,false,true,true)), false);
+        check("unhealthy canary", eligible(new Evidence(c,d,d,true,true,true,false,true)), false);
+        check("readback failure", eligible(new Evidence(c,d,d,true,true,true,true,false)), false);
+        check("missing commit", eligible(new Evidence(null,d,d,true,true,true,true,true)), false);
+    }
+}"""),
+    307: ("PaymentContractLab.java", """import java.util.Map;
+
+class PaymentContractLab {
+    record Response(int httpStatus, Map<String, String> body) {}
+
+    // Fictional consumer contract: only a successful authorization.
+    static boolean matches(Response actual) {
+        if (actual == null || actual.httpStatus() != 201
+                || actual.body() == null) return false;
+        String id = actual.body().get("paymentId");
+        return id != null && !id.isBlank()
+            && "AUTHORIZED".equals(actual.body().get("status"));
+    }
+
+    static void check(String name, boolean actual, boolean expected) {
+        if (actual != expected) throw new AssertionError(name);
+        System.out.println("PASS: " + name);
+    }
+
+    public static void main(String[] args) {
+        check("authorized", matches(new Response(201,
+            Map.of("paymentId","pay-873","status","AUTHORIZED"))), true);
+        check("missing id", matches(new Response(201,
+            Map.of("status","AUTHORIZED"))), false);
+        check("blank id", matches(new Response(201,
+            Map.of("paymentId"," ","status","AUTHORIZED"))), false);
+        check("wrong status value", matches(new Response(201,
+            Map.of("paymentId","pay-873","status","DECLINED"))), false);
+        check("missing status", matches(new Response(201,
+            Map.of("paymentId","pay-873"))), false);
+        check("wrong HTTP status", matches(new Response(200,
+            Map.of("paymentId","pay-873","status","AUTHORIZED"))), false);
+        check("null body", matches(new Response(201,null)), false);
+        check("null response", matches(null), false);
+        check("extra unrelated field", matches(new Response(201,
+            Map.of("paymentId","pay-873","status","AUTHORIZED","extra","ok"))), true);
+    }
+}"""),
+}
+
+LAB_REVIEW_NOTES = {
+    220: (
+        ("O teste acima verifica uma duplicação sequencial e uma chamada de ativação. Não demonstra captura única, concorrência nem persistência após reinício. Acrescente dois workers, entrega fora de ordem e uma falha entre o efeito e o registro de deduplicação; confira o estado durável e o número de efeitos, não só o mock.",
+         "The test above checks sequential duplication and one activation call. It does not establish single capture, concurrency safety, or persistence across restarts. Add two workers, out-of-order delivery, and a failure between the side effect and deduplication record; verify durable state and effect counts, not just the mock."),
+        (("Stripe: Webhooks (duplicate events and ordering)", "https://docs.stripe.com/webhooks"),)),
+    225: (
+        ("O snippet deixa persistência de DECLINED e concorrência entre workers em aberto. Antes de reinvocar authorize, trate estados terminais e mantenha a mesma chave para a mesma intenção, considerando escopo e janela de retenção do PSP. Timeout significa resultado desconhecido; reconcilie segundo o contrato específico do provedor. O índice único local sozinho não impede duas chamadas externas.",
+         "The snippet leaves DECLINED persistence and worker concurrency open. Before calling authorize again, handle terminal states and preserve the same key for the same intent, considering PSP scope and retention window. A timeout means the result is unknown; reconcile according to the specific provider contract. A local unique index alone does not prevent two external calls."),
+        (("Stripe: Idempotent requests (provider-specific example)", "https://docs.stripe.com/api/idempotent_requests"),)),
+    235: (
+        ("Clock.fixed torna o relógio do fixture determinístico, mas o ReplayEngine também deve receber esse Clock e usá-lo em toda decisão temporal. Controle dependências, ordenação e respostas externas. A afirmação de execução do material original é histórica; a presença do trecho não comprova novo replay.",
+         "Clock.fixed makes the fixture clock deterministic, but ReplayEngine must also receive that Clock and use it for every time-dependent decision. Control dependencies, ordering, and external responses. The original material's execution claim is historical; the snippet does not establish a new replay."),
+        (("Java SE 21: Clock", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Clock.html"),)),
+    295: (
+        ("Correção do predicado acima: dois digests vazios ou malformados iguais poderiam passar, e campos nulos poderiam causar exceção. Valide formato e presença antes de comparar SHA-256. O exemplo executável abaixo bloqueia esses casos e calcula digests reais de strings fictícias. Os sinais de assinatura, contratos, segurança e canary são simulados; não é um verificador de atestados nem uma política de promoção completa. O formato do commit é uma hipótese deste repositório SHA-1, não uma regra universal.",
+         "Correction to the predicate above: two identical empty or malformed digests could pass, and null fields could cause an exception. Validate format and presence before comparing SHA-256. The executable example below blocks these cases and computes actual digests of fictional strings. Signer, contract, security, and canary signals are simulated; this is not an attestation verifier or complete promotion policy. The commit format is an assumption for this SHA-1 repository, not a universal rule."),
+        (("SLSA v1.2: Verifying artifacts", "https://slsa.dev/spec/v1.2/verifying-artifacts"),)),
+    307: (
+        ("Correção do verificador acima: presença de campos não valida valores. Uma resposta 201 com status DECLINED poderia passar, e assert pode estar desabilitado na JVM. O exemplo abaixo verifica a autorização hipotética, rejeita ID vazio, respostas ausentes e valores incompatíveis, e falha explicitamente sem depender de -ea. Não cobre todos os contratos, idempotência, HTTP real ou Pact. Use testes de consumidor e verificação do provedor em pipeline para essas garantias.",
+         "Correction to the verifier above: field presence does not validate values. A 201 response with DECLINED status could pass, and assert may be disabled in the JVM. The example below checks the fictional authorization, rejects blank IDs, missing responses and incompatible values, and fails explicitly without relying on -ea. It does not cover all contracts, idempotency, real HTTP or Pact. Use consumer tests and provider verification in a pipeline for those checks."),
+        (("Java Language Specification 21, §14.10", "https://docs.oracle.com/javase/specs/jls/se21/html/jls-14.html#jls-14.10"),
+         ("Pact JVM: JUnit consumer tests", "https://docs.pact.io/implementation_guides/jvm/consumer/junit5"),
+         ("Pact Broker: Can I Deploy", "https://docs.pact.io/pact_broker/can_i_deploy"))),
+    315: (
+        ("A repetição segura vale dentro do escopo e prazo contratados com o PSP. Na API v1 da Stripe, por exemplo, as chaves podem ser removidas após 24 horas e reutilização após remoção cria nova requisição; parâmetros divergentes levam a erro. Não generalize esse prazo para outros PSPs. Após expirar a janela, consulte o estado da intenção e não dispare uma cobrança com nova chave automaticamente.",
+         "Safe retries apply within the scope and retention window contracted with the PSP. In Stripe API v1, for example, keys may be removed after 24 hours and reuse after removal creates a new request; differing parameters cause an error. Do not generalize this window to other PSPs. Once the window expires, query the intent state rather than automatically initiating a charge with a new key."),
+        (("Stripe: Idempotent requests (provider-specific example)", "https://docs.stripe.com/api/idempotent_requests"),)),
+}
+
+
+def applied_lab_note(number, lang):
+    if number not in LAB_REVIEW_NOTES:
+        return ""
+    english = lang == "en"
+    content, refs = LAB_REVIEW_NOTES[number]
+    title = "Technical review of this lab" if english else "Revisão técnica deste laboratório"
+    links = "".join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label, url in refs)
+    example = ""
+    if number in VERIFIED_JAVA_EXAMPLES:
+        filename, code = VERIFIED_JAVA_EXAMPLES[number]
+        label = "Open corrected Java example" if english else "Abrir exemplo corrigido em Java"
+        command = f"java {filename}"
+        instruction = (f"Save as {filename}, then run:" if english
+                       else f"Salve como {filename} e execute:")
+        example = (f'<details><summary>{esc(label)}</summary><p>{esc(instruction)}</p>'
+                   f'{terminal_markup(command, "Shell (JDK 21+)")}'
+                   f'{terminal_markup(code, "Java 21+")}</details>')
+    return (f'<aside class="technical-note lab-review {"en" if english else "pt"}" lang="{lang}">'
+            f'<h3>{esc(title)}</h3><p>{esc(content[int(english)])}</p>{example}<ul>{links}</ul></aside>')
