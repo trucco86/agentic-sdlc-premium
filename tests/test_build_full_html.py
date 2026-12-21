@@ -200,19 +200,24 @@ class FullHtmlTests(unittest.TestCase):
                         self.assertTrue({27,31,35,42,89,159,195,315}.issubset(compacted))
                         self.assertNotIn(1, compacted)
                         self.assertNotIn(2, compacted)
-                        self.assertEqual(reader.count('class="page-image pt"'), 270)
-                        self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 270 + len(compacted))
+                        self.assertEqual(reader.count('class="page-image pt"'), 267)
+                        self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 267 + len(compacted))
                     else:
                         self.assertEqual(reader.count('src="data:image/svg+xml;base64,'), 0 if english_only else 321)
                     self.assertIn('href="https://linkedin.com/in/cristiantrucco"', reader)
                     self.assertIn('href="https://medium.com/@cristianvitortrucco"', reader)
-                    page8 = reader.split('id="p8"', 1)[1].split("</section>", 1)[0]
+                    page8 = reader.split('id="p8"', 1)[1].split('<section class="page" id="p9"', 1)[0]
                     self.assertNotIn("Harness Engineering", page8)
                     if not english_only:
                         self.assertIn("Pipeline emite evento estruturado.", page8)
                     if draft:
                         self.assertIn("The pipeline emits a structured event.", page8)
                         self.assertIn("From assistive AI to Agentic SDLC", reader)
+                        self.assertIn('class="editorial-panel study-recap ', reader)
+                        self.assertIn('class="terminal"', reader)
+                        self.assertIn('class="duplicate-copy ', reader)
+                        self.assertIn('class="lesson-visual ', reader)
+                        self.assertNotIn('V0.6 | Agentic QA visual lab', reader)
                     if english_only:
                         self.assertNotIn('lang="pt-BR"', reader)
                     self.assertEqual(reader.count('id="back-to-toc"'), 1)
