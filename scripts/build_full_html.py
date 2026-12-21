@@ -13,12 +13,14 @@ if __package__:
     from .reader_layout import blank_band, compact_svg, adaptive_text, compact_text
     from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
+    from .reader_lessons import study_lesson
     from .reader_polish import (CODE_RANGES, clean_svg, clean_web_text, article_markup, code_blocks,
         reading_roadmap, reading_model, orientation_flows, study_recap, lesson_visual, DUPLICATE_PAGES, duplicate_view)
 else:
     from reader_layout import blank_band, compact_svg, adaptive_text, compact_text
     from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
+    from reader_lessons import study_lesson
     from reader_polish import (CODE_RANGES, clean_svg, clean_web_text, article_markup, code_blocks,
         reading_roadmap, reading_model, orientation_flows, study_recap, lesson_visual, DUPLICATE_PAGES, duplicate_view)
 
@@ -357,8 +359,9 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                 if polished and number > 2:
                     blocks = code_blocks(number, raw_pt, translations[number], "pt")
                     pt_article = article_markup(revised_pt, blocks)
-                    pt_text = (lesson_visual(number, "pt-BR") + image
-                               + f'<div class="page-text pt polished-text" lang="pt-BR">{pt_article}</div>')
+                    pt_text = study_lesson(number, "pt-BR",
+                        image + f'<div class="page-text pt polished-text" lang="pt-BR">{pt_article}</div>',
+                        lesson_visual(number, "pt-BR"))
                 else:
                     pt_text = image + f'<div class="page-text pt" lang="pt-BR">{html.escape(compact_text(revised_pt))}</div>' 
             en_text = render_english_page(number, revise_text(translations[number], edits, "en"), v06) if has_english else ""
@@ -367,8 +370,9 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
             elif polished and number > 2:
                 revised_en = revise_text(translations[number], edits, "en")
                 blocks = code_blocks(number, page.get_text(sort=True), translations[number], "en")
-                en_text = (lesson_visual(number, "en")
-                    + f'<div class="page-text en polished-text" lang="en">{article_markup(revised_en, blocks)}</div>')
+                en_text = study_lesson(number, "en",
+                    f'<div class="page-text en polished-text" lang="en">{article_markup(revised_en, blocks)}</div>',
+                    lesson_visual(number, "en"))
             if polished and number in DUPLICATE_PAGES:
                 pt_text, en_text = duplicate_view(number, pt_text, en_text, english_only)
             reader_pages.append(
@@ -615,6 +619,33 @@ body.legacy-reader.text-mode .page img{{display:none}}body.legacy-reader.text-mo
 .visual-sequence{{display:flex;align-items:stretch;gap:20px;list-style:none;padding:0;margin:12px 0;flex-wrap:wrap}}
 .visual-sequence li{{flex:1;min-width:100px;position:relative;padding:14px 10px;border:1px solid #acd2d7;border-radius:10px;background:#f0f8f9;color:#153b50;font-size:15px;font-weight:650;text-align:center;align-content:center;overflow-wrap:anywhere}}
 .visual-sequence li:not(:last-child)::after{{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:#53ccc8;font-weight:800}}
+
+.study-lesson{{padding:clamp(20px,4vw,42px);background:#fff;color:#183249;border-bottom:1px solid #c8d9e1;overflow-wrap:anywhere}}
+.study-lesson.pt{{display:block}}.study-lesson.en{{display:none}}
+#language-en:checked ~ main .study-lesson.pt{{display:none}}#language-en:checked ~ main .study-lesson.en,body.english-only .study-lesson.en{{display:block}}
+.study-lesson h2{{font-size:clamp(25px,4vw,39px);line-height:1.16;letter-spacing:-.035em;margin:0 0 22px;color:#102e47}}
+.study-lesson h3{{font-size:clamp(16px,2.5vw,20px);line-height:1.3;margin:0 0 8px;color:#146477}}
+.study-lesson p{{font-size:18px;line-height:1.6;margin:0;max-width:76ch}}
+.chapter-illustration{{margin:0 0 24px;background:#112b43;color:white;border-radius:12px;overflow:hidden}}
+.chapter-illustration img{{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}}
+.chapter-illustration figcaption{{padding:14px 18px;font-size:16px;line-height:1.4;color:#eff9ff}}
+.lesson-key{{margin:0 0 20px}}.lesson-key p{{font-size:clamp(18px,2.6vw,20px)}}
+.study-lesson .lesson-visual{{border-radius:12px;margin:18px 0 24px}}
+.lesson-contrast{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}}
+.lesson-contrast>div{{background:#f0f7fa;border:1px solid #c9dce5;border-radius:10px;padding:16px;min-width:0}}
+.lesson-contrast>div:last-child{{background:#eaf6f2;border-color:#b3d8cf}}
+.lesson-contrast p{{font-size:16px;line-height:1.45}}
+.lesson-example{{background:#f8f9f7;border-left:4px solid #148b89;border-radius:0 10px 10px 0;padding:18px 20px;margin:22px 0}}
+.lesson-practice{{padding:18px 20px;border:1px solid #b9d2dc;border-radius:12px;margin:18px 0}}
+.lesson-practice h3{{color:#123b57}}.lesson-practice .lesson-answer{{margin-top:12px;padding:10px 12px;background:#eaf5f8;border-radius:8px}}
+.lesson-answer summary,.lesson-source summary{{cursor:pointer;font-weight:650;color:#165e7c;line-height:1.45;font-size:16px;min-height:30px}}
+.lesson-answer p{{font-size:16px;margin:12px 0 2px}}
+.lesson-source{{border-top:1px solid #d6e3e9;padding:14px 0;margin:18px 0}}
+.lesson-source .page-text.en,.lesson-source .page-text.pt{{position:static;width:auto;height:auto;clip-path:none;padding:16px 0;overflow:visible;font-size:18px;line-height:1.65}}
+body.responsive-reader:not(.visual-mode) .lesson-source .page-image{{display:none}}
+body.visual-mode .lesson-source .page-text.pt{{display:none}}
+.lesson-next a{{display:inline-block;color:#075e85;text-underline-offset:3px;font-weight:650;padding:8px 0}}
+@media(max-width:600px){{.study-lesson{{padding:20px 16px}}.lesson-contrast{{grid-template-columns:1fr}}.lesson-practice,.lesson-example{{padding:14px}}.chapter-illustration figcaption{{font-size:14px}}}}
 .article-prose{{white-space:normal;font-size:18px;line-height:1.65;overflow-wrap:anywhere;max-width:72ch;margin:auto}}
 .article-prose h3{{font-size:clamp(17px,2.4vw,23px);color:#0d526e;line-height:1.3;margin:20px 0 8px}}
 .article-prose h3:first-child{{margin-top:0}}
