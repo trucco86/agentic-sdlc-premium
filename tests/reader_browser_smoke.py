@@ -73,6 +73,23 @@ def main():
                 expect(page.locator('#p2 .mind-map.pt')).to_be_visible()
                 assert page.locator('#p2 .mind-map.pt .map-topic li').count() == 60
                 check_map(page, "pt", width, javascript)
+                expect(page.locator('#p5 .reading-roadmap.pt')).to_be_visible()
+                assert page.locator('#p5 .reading-roadmap.pt .route-tile').count() == 8
+                expect(page.locator('#p6 .reading-model.pt .reader-matrix')).to_be_visible()
+                assert page.locator('#p8 .orientation-flow.pt .study-flow').count() == 2
+                expect(page.locator('#p9 .recap-group').first).to_be_visible()
+                assert page.locator('#p9 .study-recap.pt .recap-group li').count() == 31
+                expect(page.locator('#p52 .page-text.pt .terminal')).to_be_visible()
+                expect(page.locator('#p52 .page-text.pt .terminal pre code')).to_contain_text("record Request")
+                expect(page.locator('#p32 .duplicate-copy.pt summary')).to_be_visible()
+                expect(page.locator('#p32 .duplicate-copy.pt details')).not_to_have_attribute("open", "")
+                expect(page.locator('#p10 .lesson-visual.pt')).to_be_visible()
+                if javascript:
+                    terminal=page.locator('#p52 .page-text.pt .terminal pre')
+                    assert terminal.evaluate("e => getComputedStyle(e).whiteSpace === 'pre'")
+                    assert terminal.evaluate("e => e.scrollWidth >= e.clientWidth")
+                    assert page.locator('#p5 .route-grid').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+
                 for number in (131, 145, 317, 318):
                     expect(page.locator(f'#p{number} .visual-diagram.pt')).to_be_visible()
                     expect(page.locator(f'#p{number} .visual-diagram.en')).to_be_hidden()
@@ -120,6 +137,14 @@ def main():
                 expect(page.locator('#p2 .mind-map.pt')).to_be_hidden()
                 assert page.locator('#p2 .mind-map.en .map-topic li').count() == 60
                 check_map(page, "en", width, javascript)
+                expect(page.locator('#p5 .reading-roadmap.en')).to_be_visible()
+                expect(page.locator('#p6 .reading-model.en .reader-matrix')).to_be_visible()
+                expect(page.locator('#p8 .orientation-flow.en')).to_be_visible()
+                assert page.locator('#p9 .study-recap.en .recap-group li').count() == 31
+                expect(page.locator('#p52 .page-text.en .terminal')).to_be_visible()
+                expect(page.locator('#p32 .duplicate-copy.en summary')).to_be_visible()
+                expect(page.locator('#p10 .lesson-visual.en')).to_be_visible()
+
                 if javascript:
                     page.locator('#p1 .cover-art').scroll_into_view_if_needed()
                     page.wait_for_function("document.querySelector('#p1 .cover-art').naturalWidth > 0")
@@ -153,7 +178,10 @@ def main():
                     if javascript:
                         assert lab.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"Lab {number} overflows"
                         for node in lab.locator('.diagram-node, .lab-code, .lab-matrix').all():
-                            assert node.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), f"Lab {number} content overflows"
+                            if "lab-code" in (node.get_attribute("class") or ""):
+                                assert node.evaluate("e => getComputedStyle(e).whiteSpace === 'pre' && getComputedStyle(e).overflowX === 'auto'")
+                            else:
+                                assert node.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), f"Lab {number} content overflows"
                 assert page.locator('#p51 .visual-lab.en .lab-matrix tbody tr').count() == 4
                 expect(page.locator('#p319 .visual-lab.en .lab-code')).to_contain_text("assertEquals")
                 expect(page.locator('#p320 .visual-lab.en')).to_contain_text("NO: block and correct")
@@ -173,7 +201,10 @@ def main():
                     if javascript:
                         assert study.evaluate("e => e.scrollWidth <= e.clientWidth + 1"), f"Study {number} overflows"
                         for node in study.locator('.diagram-node, .lab-code, .lab-matrix').all():
-                            assert node.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), f"Study {number} content overflows"
+                            if "lab-code" in (node.get_attribute("class") or ""):
+                                assert node.evaluate("e => getComputedStyle(e).whiteSpace === 'pre' && getComputedStyle(e).overflowX === 'auto'")
+                            else:
+                                assert node.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), f"Study {number} content overflows"
                 expect(page.locator('#p17 .study-page.en')).to_contain_text("record audit trail")
                 expect(page.locator('#p137 .study-page.en')).to_contain_text("Budget Gate")
                 assert page.locator('#p214 .study-page.en .budget-matrix tr').count() == 4
@@ -203,8 +234,8 @@ def main():
                 expect(page.locator('#p12 .page-text.en')).to_contain_text("Technical references")
                 expect(page.locator('#p323 .page-text.en')).to_contain_text("Key concepts")
                 expect(page.locator('#sumario h2 .pt')).to_be_hidden()
-                expect(page.locator('#p8 .source-excerpt.en')).to_contain_text("The pipeline emits a structured event.")
-                expect(page.locator('#p8 .source-excerpt.en')).not_to_contain_text("Harness Engineering")
+                expect(page.locator('#p8 .orientation-flow.en')).to_contain_text("The pipeline emits a structured event.")
+                expect(page.locator('#p8 .orientation-flow.en')).not_to_contain_text("Harness Engineering")
                 for target in ("p10", "p82", "p160", "p247", "p255", "p304", "p309", "p311", "p313"):
                     page.locator(f'#sumario a[href="#{target}"]').first.click()
                     assert page.url.endswith("#" + target), page.url
