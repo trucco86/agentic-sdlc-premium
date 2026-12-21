@@ -347,6 +347,9 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
             f'<label for="language-en">English{" (beta)" if public_beta else " (draft)" if preview else ""}</label></div>'
             if can_switch else "")
         mode_button = '<button type="button" id="mode" aria-pressed="false">Modo texto</button>' if not english_only else ""
+        map_link = (
+            '<a id="jump-to-map" href="#p2">' + bilingual("Mapa mental", "Mind map") + '</a>'
+            if v06 else "")
         doc_lang = "en" if english_only else "pt-BR"
         body_attrs = ' class="english-only"' if english_only else ' class="responsive-reader"' if v06 and preview else ' class="legacy-reader"'
         toc_label = "Table of contents" if english_only else "Sumário"
@@ -395,6 +398,9 @@ body.text-mode .page[data-reader-layout] .page-text.pt,#language-en:checked ~ ma
 .visual-transcript{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap}}
 .mind-map.pt{{display:block}}
 #language-en:checked ~ main .mind-map.en,body.english-only .mind-map.en{{display:block}}
+#jump-to-map{{display:inline-flex;align-items:center;padding:8px 12px;min-height:40px;border:1px solid #81a6c3;border-radius:8px;text-decoration:underline;text-underline-offset:3px}}
+.map-overview,.map-overview-label{{display:none}}
+.map-scroll{{min-width:0}}
 .mind-map{{background:#f8fbfd;padding:clamp(14px,3vw,32px);color:#102b45}}
 .map-heading{{text-align:center;margin-bottom:22px}}
 .map-heading h2{{font-size:clamp(30px,5vw,56px);letter-spacing:-.04em;margin:0;color:#07192e}}
@@ -416,7 +422,7 @@ body.text-mode .page[data-reader-layout] .page-text.pt,#language-en:checked ~ ma
 .map-footer strong{{display:inline-block;background:#07192e;color:#fff;border-radius:8px;padding:9px 16px;font-size:13px;text-transform:uppercase}}
 .map-footer p{{margin:8px 0;font-size:12px;font-style:italic}}
 @media(min-width:701px){{.map-topic[style*="--col:1"]::after,.map-topic[style*="--col:3"]::before{{content:"";position:absolute;top:50%;width:13px;border-top:2px solid var(--accent)}}.map-topic[style*="--col:1"]::after{{left:100%}}.map-topic[style*="--col:3"]::before{{right:100%}}}}
-@media(max-width:700px){{.map-network{{display:flex;flex-direction:column;gap:10px}}.map-core{{order:-1;width:100%;padding:16px}}.map-core strong{{font-size:32px}}.map-core span{{font-size:12px}}.mind-map .map-topic h3{{font-size:15px}}.mind-map .map-topic ol{{font-size:14px;line-height:1.5}}.map-outcome ul{{font-size:14px}}}}
+@media(max-width:700px){{.map-overview{{display:inline-block;width:auto;vertical-align:middle}}.map-overview-label{{display:inline-block;margin:0 0 12px;font-size:15px;color:#17467a;cursor:pointer;text-decoration:underline;text-underline-offset:3px}}.map-overview:checked ~ .map-scroll{{overflow-x:auto;padding:0 0 12px}}.map-overview:checked ~ .map-scroll .map-network{{display:grid;min-width:740px;gap:14px}}.map-overview:checked ~ .map-scroll .map-core{{order:0;width:auto;padding:26px 7px}}.map-network{{display:flex;flex-direction:column;gap:10px}}.map-core{{order:-1;width:100%;padding:16px}}.map-core strong{{font-size:32px}}.map-core span{{font-size:12px}}.mind-map .map-topic h3{{font-size:15px}}.mind-map .map-topic ol{{font-size:14px;line-height:1.5}}.map-outcome ul{{font-size:14px}}}}
 
 .visual-guide.en{{display:none}}
 #language-en:checked ~ main .visual-guide.en,body.english-only .visual-guide.en{{display:block}}
@@ -537,7 +543,7 @@ body.legacy-reader.text-mode .page img{{display:none}}body.legacy-reader.text-mo
 @media print{{header,footer,#back-to-toc,.page-zoom{{display:none!important}}.page-image.zoomed img{{width:100%}}.page-image{{overflow:visible}}body.responsive-reader .page[data-reader-layout] .page-image{{display:block}}body.responsive-reader .page[data-reader-layout] .page-text.pt{{display:none}}#language-en:checked ~ main .page-image.pt{{display:none}}#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}main{{padding:0;max-width:none}}.page{{break-after:auto;box-shadow:none;margin:0}}.page-image img,.visual-guide{{break-inside:avoid}}}}
 </style><noscript><style>#mode,.page-zoom{{display:none!important}}</style></noscript></head>
 <body{body_attrs}>{language_inputs}<header><h1>Agentic SDLC Premium · V0.6 · {count} {bilingual('páginas','pages')}</h1>
-{selector}{mode_button}<form id="jump"><label for="page">{bilingual('Ir à página','Go to page')}</label><input id="page" type="number" min="1" max="{count}" value="1" required><button>{bilingual('Ir','Go')}</button></form></header>
+{selector}{mode_button}{map_link}<form id="jump"><label for="page">{bilingual('Ir à página','Go to page')}</label><input id="page" type="number" min="1" max="{count}" value="1" required><button>{bilingual('Ir','Go')}</button></form></header>
 <main>{notice}{index_markup}{pages}</main>
 <a id="back-to-toc" href="#sumario">↑ {bilingual('Sumário','Contents')}</a>
 <script>
@@ -576,6 +582,8 @@ document.getElementById("sumario").addEventListener("click",event=>{{
  if(!link)return;
  event.preventDefault();navigateTo(link.hash.slice(1));
 }});
+const mapLink=document.getElementById("jump-to-map");
+if(mapLink)mapLink.addEventListener("click",event=>{{event.preventDefault();navigateTo("p2");}});
 document.getElementById("back-to-toc").addEventListener("click",event=>{{event.preventDefault();navigateTo("sumario");}});
 document.getElementById('jump').addEventListener('submit',event=>{{event.preventDefault();navigateTo("p"+document.getElementById("page").value);}});
 const choices=[...document.querySelectorAll('input[name="language"]')];

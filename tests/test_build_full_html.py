@@ -216,6 +216,11 @@ class FullHtmlTests(unittest.TestCase):
                     if english_only:
                         self.assertNotIn('lang="pt-BR"', reader)
                     self.assertEqual(reader.count('id="back-to-toc"'), 1)
+                    self.assertEqual(reader.count('id="jump-to-map" href="#p2"'), 1)
+                    if draft:
+                        self.assertIn('id="map-overview-en"', reader)
+                        if not english_only:
+                            self.assertIn('id="map-overview-pt-BR"', reader)
 
     def test_v06_corrected_bookmark_destinations(self):
         self.assertEqual(V06_FIXES["Parte VII · Integração, métricas e governança"], 160)
