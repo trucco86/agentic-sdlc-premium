@@ -79,6 +79,13 @@ def main():
                 assert page.locator('#p8 .orientation-flow.pt .study-flow').count() == 2
                 expect(page.locator('#p9 .recap-group').first).to_be_visible()
                 assert page.locator('#p9 .study-recap.pt .recap-group li').count() == 31
+                assert page.locator('.technical-note.pt').count() == 4
+                expect(page.locator('#p56 .technical-note.pt')).to_contain_text("8% e 5%")
+                expect(page.locator('#p56 .technical-note.pt a')).to_have_attribute('href', 'https://dora.dev/guides/dora-metrics/')
+                expect(page.locator('#p56 .technical-note.en')).to_be_hidden()
+                expect(page.locator('#p56 .technical-note.pt')).to_be_visible()
+                expect(page.locator('#p56 .page-text.pt')).to_contain_text("intervenção imediata")
+                assert page.locator('#p46 .technical-note.pt').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
                 expect(page.locator('#p52 .page-text.pt .terminal')).to_be_visible()
                 expect(page.locator('#p52 .page-text.pt .terminal pre code')).to_contain_text("record Request")
                 expect(page.locator('#p32 .duplicate-copy.pt summary')).to_be_visible()
@@ -166,6 +173,12 @@ def main():
                 expect(page.locator('#p52 .page-text.en .terminal')).to_be_visible()
                 expect(page.locator('#p32 .duplicate-copy.en summary')).to_be_visible()
                 expect(page.locator('#p10 .lesson-visual.en')).to_be_visible()
+                assert page.locator('.technical-note.en').count() == 4
+                expect(page.locator('#p56 .technical-note.en')).to_contain_text("8% and 5%")
+                expect(page.locator('#p56 .technical-note.en')).to_be_visible()
+                expect(page.locator('#p56 .technical-note.pt')).to_be_hidden()
+                expect(page.locator('#p56 .page-text.en')).to_contain_text("percentage of deployments requiring immediate intervention")
+                assert page.locator('#p46 .technical-note.en').evaluate("e => e.scrollWidth <= e.clientWidth + 1")
                 en_lesson = page.locator('#p10 .study-lesson.en')
                 expect(en_lesson).to_be_visible()
                 expect(pt_lesson).to_be_hidden()

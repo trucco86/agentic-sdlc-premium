@@ -250,3 +250,37 @@ def duplicate_view(number, pt, en, english_only):
         return (f'<div class="duplicate-copy {lang}" lang="{"en" if english else "pt-BR"}"><div class="repeat-label"><a href="#p{target}">{esc(msg)}</a></div>'
                 f'<details><summary>{esc(label)}</summary>{body}</details></div>')
     return ("" if english_only else wrap(pt,"pt")), wrap(en,"en")
+
+
+# Source-bound verification notes for the original chapters; neither a new
+# lesson nor a claim of independent review. Concentrate references on the
+# earliest pages; repeated pages already link back to them.
+TECHNICAL_NOTES = {
+    30: (
+        ("Prompt injection não é resolvido por um único controle. Teste permissões negativas, revise o acesso indireto por tools e não coloque a decisão final de autorização no modelo.",
+         "Prompt injection is not solved by a single control. Test denied permissions, review indirect tool access, and keep final authorization outside the model."),
+        (("OWASP LLM01:2025 Prompt Injection", "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"),)),
+    46: (
+        ("Caso de mercado (2025): a Anthropic relatou que seu sistema de pesquisa multiagente consumia cerca de 15 vezes os tokens de uma interação de chat, em seus dados. O produto tinha tarefas de pesquisa paralelizáveis; a própria equipe alerta que tarefas de programação costumam ter mais dependências. Não use esse número como estimativa de custo ou ganho para SDLC.",
+         "Market case (2025): Anthropic reported that its multi-agent research system used around 15 times the tokens of a chat interaction in its data. The product had parallelizable research tasks; the team cautions that coding tasks often have more dependencies. Do not use this figure as an SDLC cost or performance estimate."),
+        (("Anthropic: How we built our multi-agent research system", "https://www.anthropic.com/research/multi-agent-research-system"),)),
+    56: (
+        ("Exemplo didático, não benchmark: se um serviço tem 100 deploys em um período, 8 exigem intervenção imediata e 5 são deploys não planejados em resposta a incidentes de produção, as taxas são 8% e 5%, respectivamente. Use o mesmo escopo e janela de medição para o denominador; não some as taxas, pois medem eventos diferentes.",
+         "Illustrative example, not a benchmark: if one service has 100 deployments in a period, 8 require immediate intervention and 5 are unplanned deployments responding to production incidents, the rates are 8% and 5%, respectively. Use the same measurement scope and window for the denominator; do not add the rates because they measure different events."),
+        (("DORA: Software delivery performance metrics", "https://dora.dev/guides/dora-metrics/"),)),
+    58: (
+        ("Ao comparar custos, inclua todas as tentativas, inclusive as rejeitadas. Divida o custo do período pelas tarefas aceitas no mesmo escopo; se nenhuma for aceita, o custo por tarefa aceita não é definido. Registre separadamente revisão humana, retrabalho e incidentes para avaliar o custo total.",
+         "When comparing costs, include all attempts, including rejected ones. Divide period costs by accepted tasks in the same scope; if none are accepted, cost per accepted task is undefined. Record human review, rework and incidents separately to assess total cost."),
+        (("DORA: State of AI-assisted Software Development 2025", "https://dora.dev/research/2025/dora-report/"),)),
+}
+
+
+def technical_note(number, lang):
+    if number not in TECHNICAL_NOTES:
+        return ""
+    english = lang == "en"
+    content, references = TECHNICAL_NOTES[number]
+    links = "".join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label, url in references)
+    title = "Technical context and sources" if english else "Contexto técnico e fontes"
+    return (f'<aside class="technical-note {"en" if english else "pt"}" lang="{lang}">'
+            f'<h3>{title}</h3><p>{esc(content[int(english)])}</p><ul>{links}</ul></aside>')

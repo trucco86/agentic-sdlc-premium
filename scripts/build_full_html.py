@@ -15,14 +15,14 @@ if __package__:
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
     from .reader_lessons import study_lesson
     from .reader_polish import (CODE_RANGES, clean_svg, clean_web_text, article_markup, code_blocks,
-        reading_roadmap, reading_model, orientation_flows, study_recap, lesson_visual, DUPLICATE_PAGES, duplicate_view)
+        reading_roadmap, reading_model, orientation_flows, study_recap, lesson_visual, DUPLICATE_PAGES, duplicate_view, technical_note)
 else:
     from reader_layout import blank_band, compact_svg, adaptive_text, compact_text
     from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
     from reader_lessons import study_lesson
     from reader_polish import (CODE_RANGES, clean_svg, clean_web_text, article_markup, code_blocks,
-        reading_roadmap, reading_model, orientation_flows, study_recap, lesson_visual, DUPLICATE_PAGES, duplicate_view)
+        reading_roadmap, reading_model, orientation_flows, study_recap, lesson_visual, DUPLICATE_PAGES, duplicate_view, technical_note)
 
 # The canonical V0.6 PDF contains outdated bookmark destinations. These
 # page numbers were checked against the headings in the approved source.
@@ -373,6 +373,10 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                 en_text = study_lesson(number, "en",
                     f'<div class="page-text en polished-text" lang="en">{article_markup(revised_en, blocks)}</div>',
                     lesson_visual(number, "en"))
+            if polished:
+                if not english_only:
+                    pt_text += technical_note(number, "pt-BR")
+                en_text += technical_note(number, "en")
             if polished and number in DUPLICATE_PAGES:
                 pt_text, en_text = duplicate_view(number, pt_text, en_text, english_only)
             reader_pages.append(
@@ -646,6 +650,10 @@ body.responsive-reader:not(.visual-mode) .lesson-source .page-image{{display:non
 body.visual-mode .lesson-source .page-text.pt{{display:none}}
 .lesson-next a{{display:inline-block;color:#075e85;text-underline-offset:3px;font-weight:650;padding:8px 0}}
 @media(max-width:600px){{.study-lesson{{padding:20px 16px}}.lesson-contrast{{grid-template-columns:1fr}}.lesson-practice,.lesson-example{{padding:14px}}.chapter-illustration figcaption{{font-size:14px}}}}
+ #language-en:checked ~ main .technical-note.en,body.english-only .technical-note.en{{display:block}}
+ .technical-note{{margin:20px clamp(16px,4vw,32px);padding:18px;border:1px solid #c9dce5;border-left:4px solid #148b89;border-radius:8px;background:#f0f7fa;color:#142c43;overflow-wrap:anywhere;font-size:16px;line-height:1.55}}
+.technical-note h3{{margin:0 0 8px;color:#0d526e;font-size:18px}}
+.technical-note p{{margin:0 0 10px}}.technical-note ul{{margin:0;padding-left:20px}}
 .article-prose{{white-space:normal;font-size:18px;line-height:1.65;overflow-wrap:anywhere;max-width:72ch;margin:auto}}
 .article-prose h3{{font-size:clamp(17px,2.4vw,23px);color:#0d526e;line-height:1.3;margin:20px 0 8px}}
 .article-prose h3:first-child{{margin-top:0}}

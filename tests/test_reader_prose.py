@@ -21,7 +21,7 @@ class ReaderProseTests(unittest.TestCase):
         self.translations = Path("editorial/translations/en")
 
     def test_all_editorial_edits_match_source_and_render(self):
-        self.assertEqual(Counter(e["kind"] for e in self.edits), {"label": 163, "paragraph": 14})
+        self.assertEqual(Counter(e["kind"] for e in self.edits), {"label": 163, "paragraph": 13, "prose": 20})
         self.assertEqual(len({e["page"] for e in self.edits}), 102)
         self.assertEqual(load_prose("bad-hash"), [])
         translations = {unit["page"]: unit["translated_text"]
