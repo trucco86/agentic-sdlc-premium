@@ -29,7 +29,7 @@ COLORS = ["#147d54","#1764a5","#a45a20","#6941b8","#9b6a15","#bb3155","#13798a",
 
 def visual_snapshot():
     digest = hashlib.sha256()
-    for asset in (COVER, Path(__file__), Path(__file__).with_name("reader_layout.py"), Path(__file__).with_name("build_full_html.py"), Path(__file__).with_name("reader_polish.py")):
+    for asset in (COVER, Path(__file__), Path(__file__).with_name("reader_layout.py"), Path(__file__).with_name("build_full_html.py"), Path(__file__).with_name("reader_polish.py"), Path(__file__).with_name("reader_lessons.py"), COVER.with_name("foundation.webp.b64"), COVER.with_name("harness.webp.b64")):
         digest.update(asset.read_bytes())
     return digest.hexdigest()
 
