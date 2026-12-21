@@ -1,0 +1,32 @@
+name: Checkout Lab verification
+on:
+  pull_request:
+    paths:
+      - 'reference-project/**'
+      - '.github/workflows/checkout-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Java and HTTP contract checks
+        run: |
+          java reference-project/CheckoutDemo.java --test
+          python reference-project/test_checkout.py
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Browser checkout PT/EN desktop and mobile
+        run: python reference-project/test_browser.py

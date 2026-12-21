@@ -83,3 +83,7 @@ Execução local: 10 verificações positivas/negativas passaram; retry retornou
 P0: construir a demonstração final de referência e os controles primeiro, começando pelo incremento executável. P1: produzir abertura visual e navegação do projeto, com evidências reais. P2: migrar a trilha incremental em PT/EN por etapas, preservando o conteúdo atual como biblioteca técnica. P3: capítulos avançados e cases de mercado vinculados a riscos e decisões do projeto, com fontes primárias verificadas. Não publicar novas aulas automaticamente.
 
 Decisões propostas neste draft: domínio de checkout fictício e Java; janela de 10 minutos como meta. O provedor de modelos, ferramentas, orçamento e infraestrutura de demonstração ainda não foram acordados. Não há avaliação independente nem prova de alta maturidade neste ponto.
+
+## Incremento 2: baseline web / Web baseline
+
+O PR contém agora aplicação local PT/EN conectada a servidor Java real (catálogo de três itens, preço determinado no backend, checkout simulado, retry e conflito). 12 checks Java e 13 checks HTTP passaram localmente, inclusive 16 retries concorrentes no mesmo processo. A validação de navegador foi implementada; a execução local ficou bloqueada pelo binário Chromium ausente. Workflow dedicado sem deploy verifica contrato e navegador. Não há execução real de agentes, persistência ou ambiente público. Agora o próximo passo é versionar a spec e implementar um fluxo de mudança com agente real e gates independentes.

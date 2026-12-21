@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout Lab</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="brand">Checkout<span>Lab</span></div><button id="language" type="button" aria-label="English">EN</button></header>
+<main>
+  <section class="intro"><p class="eyebrow" data-i="lab">LABORATÓRIO LOCAL</p><h1 data-i="headline">Experimente uma compra.</h1><p data-i="intro">Escolha um produto, simule o pagamento e veja como a API trata uma tentativa repetida.</p></section>
+  <div class="layout">
+  <section class="panel"><h2 data-i="catalog">Catálogo</h2><div id="catalog" class="products" role="group" aria-label="Catalog"></div>
+    <label for="quantity" data-i="qty">Quantidade</label><input id="quantity" type="number" min="1" max="5" value="1">
+    <div class="total"><span data-i="total">Total</span><strong id="total">...</strong></div>
+    <label for="outcome" data-i="payment">Resultado do pagamento simulado</label><select id="outcome"><option value="approved" data-i="approve">Aprovado</option><option value="declined" data-i="decline">Recusado</option></select>
+    <button class="primary" id="purchase" disabled data-i="buy">Finalizar compra</button><button id="retry" disabled data-i="retry">Repetir requisição</button><button id="conflict" disabled data-i="conflict">Testar conflito</button>
+  </section>
+  <section class="panel"><h2 data-i="evidence">Evidências da API</h2><p data-i="evidenceDesc">Resposta real do servidor Java. Não é uma simulação visual.</p>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="counts"><div><span data-i="requests">Requisições nesta tela</span><strong id="requests">0</strong></div><div><span data-i="orders">Tentativas registradas no servidor</span><strong id="orders">...</strong></div></div>
+    <h3 data-i="response">Última resposta HTTP</h3><pre id="response" tabindex="0">...</pre>
+    <p class="note" data-i="note">O reenvio deve manter o mesmo resultado. Um carrinho diferente com a mesma chave deve ser rejeitado.</p>
+  </section>
+  </div>
+  <footer data-i="disclaimer">Dados fictícios. Não há cobrança, persistência ou agentes de IA conectados nesta versão.</footer>
+</main>
+</body></html>
