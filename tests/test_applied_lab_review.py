@@ -1,6 +1,7 @@
 """Run the exact Java shown in the localized source-page correction notes."""
 import html
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,8 +13,8 @@ from scripts.reader_polish import LAB_REVIEW_NOTES, VERIFIED_JAVA_EXAMPLES, tech
 
 class AppliedLabTests(unittest.TestCase):
     def test_localized_notes_preserve_links_and_code(self):
-        self.assertEqual(set(LAB_REVIEW_NOTES), {220, 225, 235, 295, 307, 315})
-        self.assertEqual(set(VERIFIED_JAVA_EXAMPLES), {295, 307})
+        self.assertEqual(set(LAB_REVIEW_NOTES), {220, 225, 235, 244, 259, 271, 295, 302, 307, 315})
+        self.assertEqual(set(VERIFIED_JAVA_EXAMPLES), {244, 259, 271, 295, 307})
         for n, (copy, refs) in LAB_REVIEW_NOTES.items():
             self.assertEqual(len(copy), 2)
             for lang in ("pt-BR", "en"):
@@ -39,6 +40,9 @@ class AppliedLabTests(unittest.TestCase):
                 self.fail("Java source-file launcher required in CI")
             self.skipTest("Java runtime unavailable locally")
         expected = {
+            244: ["fresh", "missing evidence", "equal blank identifiers", "different merge group", "different policy", "expired at boundary", "future timestamp", "older than local policy", "missing timestamp", "failed invariant", "failed tests", "nonpositive maximum age"],
+            259: ["independent proofs", "missing control", "duplicate control", "self approval", "unrecognized approver", "author verifies own change", "wrong verifier role", "unbound policy", "missing run", "signature rejected", "failed control"],
+            271: ["baseline weak suite passes", "baseline boundary suite passes", "mutant survives weak suite", "boundary suite kills mutant"],
             295: ["valid evidence", "missing evidence", "empty digests", "null digest",
                   "malformed digest", "digest mismatch", "untrusted signer", "contract failure",
                   "security failure", "unhealthy canary", "readback failure", "missing commit"],
@@ -55,7 +59,7 @@ class AppliedLabTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     self.assertEqual(result.stdout.splitlines(), [f"PASS: {name}" for name in expected[n]])
                     # Mutate the first positive expectation: failure must surface even without -ea.
-                    mutant = code.replace(")), true);", ")), false);", 1)
+                    mutant = re.sub(r"(?ms)(^[ \t]+check\(.*?), true\);", r"\1, false);", code, count=1)
                     self.assertNotEqual(mutant, code)
                     path.write_text(mutant, encoding="utf-8")
                     result = subprocess.run([java, str(path)], capture_output=True, text=True, timeout=60)
