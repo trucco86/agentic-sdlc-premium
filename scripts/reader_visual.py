@@ -68,11 +68,14 @@ def mind_map(content, lang):
         f'<div class="mind-map {"en" if en else "pt"}" lang="{lang}">'
         '<div class="map-heading"><h2>Agentic SDLC</h2><strong>' + bi("Mapa mental", "Mind map") +
         '</strong><p>' + bi("Uma visão completa da jornada, do conceito à produção em escala.", "A complete view of the journey, from concept to production at scale.") + '</p></div>'
-        '<div class="map-network"><div class="map-core"><div class="core-symbol">AI</div><strong>Agentic<br>SDLC</strong><span>' +
+        f'<input type="checkbox" class="map-overview" id="map-overview-{lang}">' +
+        f'<label class="map-overview-label" for="map-overview-{lang}">' +
+        bi("Ver mapa completo (deslize para os lados)", "View full map (scroll sideways)") + '</label>' +
+        '<div class="map-scroll"><div class="map-network"><div class="map-core"><div class="core-symbol">AI</div><strong>Agentic<br>SDLC</strong><span>' +
         bi("Pessoas + agentes", "People + agents") + '</span><span>' + bi("Melhores softwares", "Better software") +
         '</span><span>' + bi("Maior impacto", "Greater impact") + '</span></div>' + "".join(cards) +
         '<div class="map-outcome"><h3>' + bi("Resultado final", "Final outcome") + '</h3><ul>' +
-        "".join(f'<li>{html.escape(x)}</li>' for x in outcomes) + '</ul></div></div>'
+        "".join(f'<li>{html.escape(x)}</li>' for x in outcomes) + '</ul></div></div></div>'
         '<div class="map-footer"><strong>' + bi("Do aprendizado ao impacto real", "From learning to real impact") +
         '</strong><p>' + bi("Tecnologia habilita, pessoas transformam.", "Technology enables; people transform.") +
         '</p><p>' + bi("O futuro do desenvolvimento de software é colaborativo: pessoas, agentes e sistemas trabalhando juntos.", "The future of software development is collaborative: people, agents and systems working together.") + '</p></div></div>'
