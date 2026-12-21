@@ -13,10 +13,14 @@ if __package__:
     from .reader_layout import blank_band, compact_svg, adaptive_text, compact_text
     from .reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from .reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
+    from .reader_polish import (CODE_RANGES, clean_svg, clean_web_text, article_markup, code_blocks,
+        reading_roadmap, reading_model, orientation_flows, study_recap, lesson_visual, DUPLICATE_PAGES, duplicate_view)
 else:
     from reader_layout import blank_band, compact_svg, adaptive_text, compact_text
     from reader_visual import cover_image, mind_map, DECISION_GUIDES, decision_guide, DIAGRAM_PAGES, diagram_page, LAB_PAGES, lab_page, CONCEPT_MAPS, concept_map, FLOW_LABS, flow_lab, STUDY_PAGES, study_page
     from reader_titles import load_titles, load_prose, revise_text, revise_svg, revise_index
+    from reader_polish import (CODE_RANGES, clean_svg, clean_web_text, article_markup, code_blocks,
+        reading_roadmap, reading_model, orientation_flows, study_recap, lesson_visual, DUPLICATE_PAGES, duplicate_view)
 
 # The canonical V0.6 PDF contains outdated bookmark destinations. These
 # page numbers were checked against the headings in the approved source.
@@ -215,6 +219,11 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
         bookmarks, pt_notes, en_notes = reader_structure(
             doc, v06, translations.get(8) if has_english else None)
         bookmarks = revise_index(bookmarks, title_edits)
+        polished = v06 and preview
+        if polished:
+            bookmarks = [(level, re.sub(r"^V0\.6\s*\|\s*", "", pt),
+                          re.sub(r"^V0\.6\s*\|\s*", "", en), destination)
+                         for level,pt,en,destination in bookmarks]
         def bilingual(pt, en):
             if english_only:
                 return f'<span lang="en" class="en">{html.escape(en)}</span>'
@@ -231,6 +240,20 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
             # Page 4 becomes the canonical index itself; page 8 keeps instructional notes only.
             # Keep both page IDs, and preserve the canonical source and translation units.
             if v06 and number == 4:
+                continue
+            if polished and number in (5,6,8,9):
+                def panel(lang):
+                    en = lang == "en"
+                    if number == 5:
+                        return reading_roadmap(lang)
+                    if number == 6:
+                        return reading_model(lang)
+                    if number == 8:
+                        return orientation_flows(en_notes if en else pt_notes, lang)
+                    return study_recap(en_notes if en else pt_notes,
+                        translations[9] if en else page.get_text(sort=True), lang)
+                contents = (panel("pt-BR") if not english_only else "") + panel("en")
+                reader_pages.append(f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}">{contents}</section>')
                 continue
             if v06 and number == 8:
                 pt_excerpt = (f'<div lang="pt-BR" class="pt source-excerpt">{html.escape(chr(10).join(pt_notes))}</div>'
@@ -304,11 +327,16 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
             page_classes = "page"
             if not english_only:
                 svg = revise_svg(page.get_svg_image(text_as_path=False), edits)
-                revised_pt = revise_text(page.get_text(sort=True), edits, "pt")
+                if polished:
+                    svg = clean_svg(svg)
+                raw_pt = page.get_text(sort=True)
+                revised_pt = revise_text(raw_pt, edits, "pt")
                 reading = v06 and preview and number > 2 and bool(revised_pt.strip())
                 adaptive = reading and adaptive_text(page, number)
                 if reading:
                     page_classes += " has-reading-text"
+                if polished and number in CODE_RANGES:
+                    page_classes += " code-reading"
                 if adaptive:
                     page_classes += " adaptive-text"
                     adaptive_pages.append(number)
@@ -326,10 +354,23 @@ def build(source: Path, manifest: Path, output: Path, preview_translations: Path
                 if v06 and preview:
                     zoom = ('<button type="button" class="page-zoom" aria-pressed="false">Ampliar página</button>' if reading else "")
                     image = f'<div class="page-image pt">{zoom}{image}</div>'
-                pt_text = image + f'<div class="page-text pt" lang="pt-BR">{html.escape(compact_text(revised_pt))}</div>' 
+                if polished and number > 2:
+                    blocks = code_blocks(number, raw_pt, translations[number], "pt")
+                    pt_article = article_markup(revised_pt, blocks)
+                    pt_text = (lesson_visual(number, "pt-BR") + image
+                               + f'<div class="page-text pt polished-text" lang="pt-BR">{pt_article}</div>')
+                else:
+                    pt_text = image + f'<div class="page-text pt" lang="pt-BR">{html.escape(compact_text(revised_pt))}</div>' 
             en_text = render_english_page(number, revise_text(translations[number], edits, "en"), v06) if has_english else ""
             if v06 and preview and number == 1:
                 en_text = cover_image(translations[number])
+            elif polished and number > 2:
+                revised_en = revise_text(translations[number], edits, "en")
+                blocks = code_blocks(number, page.get_text(sort=True), translations[number], "en")
+                en_text = (lesson_visual(number, "en")
+                    + f'<div class="page-text en polished-text" lang="en">{article_markup(revised_en, blocks)}</div>')
+            if polished and number in DUPLICATE_PAGES:
+                pt_text, en_text = duplicate_view(number, pt_text, en_text, english_only)
             reader_pages.append(
                 f'<section class="page" id="p{number}" tabindex="-1" aria-label="{page_label} {number}"'
                 + (f' data-reader-layout="{page_classes}"' if page_classes != "page" else "")
@@ -377,8 +418,8 @@ header a{{color:white}}#sumario{{background:white;padding:16px;margin-bottom:12p
 #language-en:checked ~ main .source-excerpt.en,body.english-only .source-excerpt.en{{display:block}}
 main{{max-width:1000px;margin:auto;padding:12px 12px 80px}}.page{{margin:0 auto;background:white;position:relative}}
 .page-text{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:pre-wrap;overflow-wrap:anywhere}}
-body.text-mode .page[data-reader-layout] .page-text.pt,#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:clamp(18px,4vw,32px);overflow:visible;line-height:1.65;font-size:18px}}
-.page img{{display:block;width:100%;height:auto}}body.text-mode .page[data-reader-layout] .page-image,.en{{display:none}}
+body.text-mode .page[data-reader-layout] .page-text.pt,body.responsive-reader:not(.visual-mode) .page[data-reader-layout*="code-reading"] .page-text.pt,#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{position:static;width:auto;height:auto;clip-path:none;padding:clamp(18px,4vw,32px);overflow:visible;line-height:1.65;font-size:18px}}
+.page img{{display:block;width:100%;height:auto}}body.text-mode .page[data-reader-layout] .page-image,body.responsive-reader:not(.visual-mode) .page[data-reader-layout*="code-reading"] .page-image,.en{{display:none}}
 #language-en:checked ~ header .pt,#language-en:checked ~ main .pt,#language-en:checked ~ #back-to-toc .pt,#language-en:checked ~ header #mode{{display:none}}
 #language-en:checked ~ header .en,#language-en:checked ~ main .en,#language-en:checked ~ #back-to-toc .en,body.english-only .en{{display:inline}}
 #language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}
@@ -536,13 +577,68 @@ body.legacy-reader.text-mode .page img{{display:none}}body.legacy-reader.text-mo
  .state-graph .diagram-node span{{font-size:13px}}
 }}
 
+/* Reader-facing editorial system, shared PT/EN. */
+.editorial-panel,.lesson-visual,.article-prose{{color:#142c43}}
+.editorial-panel{{padding:clamp(18px,4vw,40px);background:#f7fafc;border-bottom:1px solid #ccdce6}}
+.editorial-panel h2{{font-size:clamp(25px,4vw,40px);line-height:1.15;margin:0 0 16px;color:#102b46;letter-spacing:-.025em}}
+.editorial-panel h3{{font-size:clamp(17px,2vw,22px);margin:0 0 12px;color:#173b55}}
+.study-lead{{font-size:18px;color:#365773;line-height:1.55;margin:0 0 22px}}
+.editorial-panel.pt,.lesson-visual.pt{{display:block}}
+.editorial-panel.en,.lesson-visual.en{{display:none}}
+#language-en:checked ~ main .editorial-panel.en,#language-en:checked ~ main .lesson-visual.en,body.english-only .editorial-panel.en,body.english-only .lesson-visual.en{{display:block}}
+#language-en:checked ~ main .editorial-panel.pt,#language-en:checked ~ main .lesson-visual.pt{{display:none}}
+.route-grid,.study-flow-grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+.route-tile{{display:block;position:relative;background:#fff;border:1px solid #c1d6df;border-top:4px solid #007e88;border-radius:14px;padding:18px 20px;text-decoration:none;color:#173b55;box-shadow:0 3px 9px #123b5010}}
+.route-tile:hover,.route-tile:focus-visible{{border-color:#007e88;background:#eefafb}}
+.route-index{{font-size:12px;color:#007e88;font-weight:750;letter-spacing:.14em}}
+.route-tile h3{{margin:8px 20px 8px 0}}.route-tile p{{margin:0;color:#365773;line-height:1.5}}
+.route-arrow{{position:absolute;right:16px;top:16px;font-size:20px;color:#007e88}}
+.study-next{{border-top:1px solid #c7dbe4;margin:20px 0 0;padding:14px 0 0;color:#30536d;font-size:16px;line-height:1.5}}
+.study-next a,.recap-group a,.duplicate-copy a{{color:#075e85;font-weight:650;text-underline-offset:3px}}
+.study-flow{{background:white;border:1px solid #bed0db;border-radius:14px;padding:20px}}
+.study-flow ol{{list-style:none;padding:0;margin:0}}
+.study-flow li{{display:grid;grid-template-columns:20px 1fr;gap:10px;position:relative;padding:12px 0;line-height:1.5;font-size:16px}}
+.flow-dot{{width:15px;height:15px;background:#007e88;border:3px solid #d8f0f0;border-radius:100%;margin-top:5px}}
+.study-flow li:not(:last-child)::after{{content:"";position:absolute;left:7px;top:31px;bottom:-14px;width:2px;background:#c2dce1}}
+.recap-group{{background:white;border:1px solid #c5d8e1;border-radius:10px;margin:10px 0;padding:10px 16px}}
+.recap-group summary{{cursor:pointer;min-height:44px;line-height:1.6;padding:6px;color:#124665}}
+.recap-group summary span{{font-size:13px;color:#526b7e;margin-left:14px}}
+.recap-group ul{{padding-left:24px;line-height:1.6;font-size:16px}}
+.recap-group li{{margin:10px 0}}.recap-group a{{display:inline-block;margin:0 0 10px}}
+.reader-table-wrap{{overflow:auto;margin:18px 0 26px}}
+.reader-matrix{{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5;min-width:510px}}
+.reader-matrix th{{background:#132f49;color:#fff;text-align:left;padding:14px}}
+.reader-matrix td{{padding:14px;border:1px solid #d2e0e7;background:white}}
+.reader-matrix td:last-child{{background:#e6f3f3;color:#104a58;font-weight:650}}
+.lesson-visual{{margin:0;padding:22px clamp(16px,3vw,32px);background:linear-gradient(120deg,#112b43,#184f63);color:white;border-bottom:4px solid #47c1bd}}
+.lesson-visual figcaption{{font-size:clamp(17px,2.5vw,24px);font-weight:750;margin-bottom:16px;letter-spacing:-.015em}}
+.visual-sequence{{display:flex;align-items:stretch;gap:20px;list-style:none;padding:0;margin:12px 0;flex-wrap:wrap}}
+.visual-sequence li{{flex:1;min-width:100px;position:relative;padding:14px 10px;border:1px solid #acd2d7;border-radius:10px;background:#f0f8f9;color:#153b50;font-size:15px;font-weight:650;text-align:center;align-content:center;overflow-wrap:anywhere}}
+.visual-sequence li:not(:last-child)::after{{content:"→";position:absolute;right:-18px;top:50%;transform:translateY(-50%);color:#53ccc8;font-weight:800}}
+.article-prose{{white-space:normal;font-size:18px;line-height:1.65;overflow-wrap:anywhere;max-width:72ch;margin:auto}}
+.article-prose h3{{font-size:clamp(17px,2.4vw,23px);color:#0d526e;line-height:1.3;margin:20px 0 8px}}
+.article-prose h3:first-child{{margin-top:0}}
+.article-prose p{{white-space:pre-line;margin:0 0 16px}}
+.terminal{{margin:20px 0 26px;background:#091b2a;border:1px solid #24465c;border-radius:12px;overflow:hidden;color:#e7f3ff;box-shadow:0 3px 12px #102b4533}}
+.terminal figcaption{{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #29465a;background:#183247;font:600 13px system-ui;color:#d7e8f2}}
+.terminal-indicator{{height:9px;width:9px;border-radius:100%;background:#4bc7b6;box-shadow:14px 0 #eab45d,28px 0 #ed8585;margin-right:28px}}
+.terminal pre,.lab-code{{font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;overflow-x:auto;overflow-wrap:normal;tab-size:2}}
+.terminal pre{{padding:18px;margin:0;color:#e5f3fb}}
+.terminal pre code{{font:inherit}}
+.lab-code{{background:#091b2a;border-top:12px solid #28465d;max-width:100%;color:#e5f3fb}}
+.duplicate-copy{{background:#f5f9fb;border-bottom:1px solid #cadce6;padding:10px 20px}}
+.duplicate-copy.en{{display:none}}#language-en:checked ~ main .duplicate-copy.en,body.english-only .duplicate-copy.en{{display:block}}#language-en:checked ~ main .duplicate-copy.pt{{display:none}}
+.duplicate-copy summary{{cursor:pointer;color:#365773;font-size:15px;line-height:1.5;padding:6px}}
+.duplicate-copy .page-text,.duplicate-copy .page-image{{margin-top:10px}}
+.duplicate-copy .repeat-label{{font-size:15px;line-height:1.4;color:#365773}}
+@media(max-width:600px){{.route-grid,.study-flow-grid{{grid-template-columns:1fr}}.visual-sequence{{flex-direction:column;gap:16px}}.visual-sequence li{{width:100%}}.visual-sequence li:not(:last-child)::after{{content:"↓";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}}.terminal pre,.lab-code{{font-size:13px}}.article-prose{{font-size:18px}}}}
 .profiles,[data-replaced-index],.draft{{padding:16px;background:#fff;border-bottom:1px solid #cbd5e1}}.profiles a{{margin-left:12px;color:#17467a}}.draft{{background:#fff6d5;margin-bottom:12px}}
 #back-to-toc{{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:3;background:#17467a;color:white;padding:12px 16px;border-radius:24px;text-decoration:none;box-shadow:0 2px 8px #0004}}
 .sr-only{{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}.language-choice{{position:fixed;top:0;left:0;opacity:0}}
 @media(max-width:600px){{html{{scroll-padding-top:var(--header-offset, 160px)}}header h1{{flex-basis:100%}}header{{padding:8px 12px}}main{{padding:4px 4px 80px}}.page{{margin-bottom:0}}#sumario li{{padding-left:calc(var(--depth,0)*6px)}}}}
 @media print{{header,footer,#back-to-toc,.page-zoom{{display:none!important}}.page-image.zoomed img{{width:100%}}.page-image{{overflow:visible}}body.responsive-reader .page[data-reader-layout] .page-image{{display:block}}body.responsive-reader .page[data-reader-layout] .page-text.pt{{display:none}}#language-en:checked ~ main .page-image.pt{{display:none}}#language-en:checked ~ main .page-text.en,body.english-only .page-text.en{{display:block}}main{{padding:0;max-width:none}}.page{{break-after:auto;box-shadow:none;margin:0}}.page-image img,.visual-guide{{break-inside:avoid}}}}
 </style><noscript><style>#mode,.page-zoom{{display:none!important}}</style></noscript></head>
-<body{body_attrs}>{language_inputs}<header><h1>Agentic SDLC Premium · V0.6 · {count} {bilingual('páginas','pages')}</h1>
+<body{body_attrs}>{language_inputs}<header><h1>Agentic SDLC Premium · {count} {bilingual('páginas','pages')}</h1>
 {selector}{mode_button}{map_link}<form id="jump"><label for="page">{bilingual('Ir à página','Go to page')}</label><input id="page" type="number" min="1" max="{count}" value="1" required><button>{bilingual('Ir','Go')}</button></form></header>
 <main>{notice}{index_markup}{pages}</main>
 <a id="back-to-toc" href="#sumario">↑ {bilingual('Sumário','Contents')}</a>
@@ -577,7 +673,7 @@ function navigateTo(target){{
  try{{history.pushState(null,"","#"+target);}}catch(_){{location.hash=target;}}
  node.focus({{preventScroll:true}});
 }}
-document.getElementById("sumario").addEventListener("click",event=>{{
+document.querySelector("main").addEventListener("click",event=>{{
  const link=event.target.closest("a[href^='#p']");
  if(!link)return;
  event.preventDefault();navigateTo(link.hash.slice(1));
