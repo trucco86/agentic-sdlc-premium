@@ -409,6 +409,157 @@ LAB_REVIEW_NOTES = {
 }
 
 
+VERIFIED_JAVA_EXAMPLES.update({
+    244: ("EvidenceFreshnessLab.java", """import java.time.*;
+
+class EvidenceFreshnessLab {
+    record Candidate(String commit, String mergeGroup, String artifact, String policy) {}
+    record Evidence(Candidate subject, Instant checked, Instant expires,
+                    boolean testsOk, boolean financialOk) {}
+
+    static boolean hex(String v, int n) {
+        return v != null && v.matches("[a-f0-9]{" + n + "}");
+    }
+    static boolean valid(Candidate c) {
+        return c != null && hex(c.commit(),40) && hex(c.mergeGroup(),40)
+            && hex(c.artifact(),64) && hex(c.policy(),64);
+    }
+    // current, clock and maximum age must come from trusted policy/services.
+    static boolean allow(Candidate current, Evidence e, Clock clock, Duration age) {
+        if (!valid(current) || e == null || !valid(e.subject()) || clock == null
+                || age == null || age.isNegative() || age.isZero()
+                || e.checked() == null || e.expires() == null) return false;
+        Instant now = clock.instant();
+        return current.equals(e.subject()) && e.testsOk() && e.financialOk()
+            && !e.checked().isAfter(now) && e.expires().isAfter(e.checked())
+            && now.isBefore(e.expires())
+            && Duration.between(e.checked(),now).compareTo(age) <= 0;
+    }
+    static void check(String name, boolean actual, boolean expected) {
+        if (actual != expected) throw new AssertionError(name);
+        System.out.println("PASS: " + name);
+    }
+    public static void main(String[] args) {
+        Instant now = Instant.parse("2026-12-01T12:00:00Z");
+        Clock clock = Clock.fixed(now,ZoneOffset.UTC);
+        Duration age = Duration.ofMinutes(5);
+        Candidate c = new Candidate("a".repeat(40),"b".repeat(40),"c".repeat(64),"d".repeat(64));
+        Evidence fresh = new Evidence(c,now.minusSeconds(60),now.plusSeconds(60),true,true);
+        check("fresh",allow(c,fresh,clock,age), true);
+        check("missing evidence",allow(c,null,clock,age), false);
+        Candidate blank = new Candidate("","","","");
+        check("equal blank identifiers",allow(blank,new Evidence(blank,now,now.plusSeconds(1),true,true),clock,age), false);
+        Candidate other = new Candidate(c.commit(),"e".repeat(40),c.artifact(),c.policy());
+        check("different merge group",allow(other,fresh,clock,age), false);
+        Candidate policy = new Candidate(c.commit(),c.mergeGroup(),c.artifact(),"f".repeat(64));
+        check("different policy",allow(policy,fresh,clock,age), false);
+        check("expired at boundary",allow(c,new Evidence(c,now.minusSeconds(1),now,true,true),clock,age), false);
+        check("future timestamp",allow(c,new Evidence(c,now.plusSeconds(1),now.plusSeconds(60),true,true),clock,age), false);
+        check("older than local policy",allow(c,new Evidence(c,now.minusSeconds(301),now.plusSeconds(60),true,true),clock,age), false);
+        check("missing timestamp",allow(c,new Evidence(c,null,now.plusSeconds(60),true,true),clock,age), false);
+        check("failed invariant",allow(c,new Evidence(c,now,now.plusSeconds(60),true,false),clock,age), false);
+        check("failed tests",allow(c,new Evidence(c,now,now.plusSeconds(60),false,true),clock,age), false);
+        check("nonpositive maximum age",allow(c,fresh,clock,Duration.ZERO), false);
+    }
+}"""),
+    259: ("IndependentControlLab.java", """import java.util.*;
+
+class IndependentControlLab {
+    enum Control { FINANCIAL, AUDIT }
+    record Candidate(String digest,String policy,String author,String approver) {}
+    record Proof(Control control,String digest,String policy,String verifier,
+                 String runId,boolean passed,boolean signatureVerified) {}
+
+    // Fictional trusted policy. Identity authentication and signature
+    // verification are external assumptions, not implemented by this example.
+    static final Set<String> APPROVERS = Set.of("release-owner");
+    static final Map<Control,Set<String>> VERIFIERS = Map.of(
+        Control.FINANCIAL,Set.of("finance-qa"),Control.AUDIT,Set.of("audit-qa"));
+    static boolean nonblank(String s) { return s != null && !s.isBlank(); }
+    static boolean digest(String s) { return s != null && s.matches("[a-f0-9]{64}"); }
+
+    static boolean allow(Candidate c,List<Proof> proofs) {
+        if (c == null || proofs == null || !digest(c.digest()) || !digest(c.policy())
+                || !nonblank(c.author()) || !nonblank(c.approver())
+                || !APPROVERS.contains(c.approver()) || c.author().equals(c.approver())) return false;
+        Set<Control> covered = EnumSet.noneOf(Control.class);
+        for (Proof p : proofs) {
+            if (p == null || p.control() == null || !p.passed() || !p.signatureVerified()
+                    || !c.digest().equals(p.digest()) || !c.policy().equals(p.policy())
+                    || !nonblank(p.verifier()) || !nonblank(p.runId())
+                    || !VERIFIERS.get(p.control()).contains(p.verifier())
+                    || c.author().equals(p.verifier()) || c.approver().equals(p.verifier())
+                    || !covered.add(p.control())) return false;
+        }
+        return covered.containsAll(VERIFIERS.keySet());
+    }
+    static void check(String name,boolean actual,boolean expected) {
+        if (actual != expected) throw new AssertionError(name);
+        System.out.println("PASS: " + name);
+    }
+    public static void main(String[] args) {
+        String d = "a".repeat(64), p = "b".repeat(64);
+        Candidate c = new Candidate(d,p,"agent-author","release-owner");
+        Proof f = new Proof(Control.FINANCIAL,d,p,"finance-qa","run-1",true,true);
+        Proof a = new Proof(Control.AUDIT,d,p,"audit-qa","run-2",true,true);
+        check("independent proofs",allow(c,List.of(f,a)), true);
+        check("missing control",allow(c,List.of(f)), false);
+        check("duplicate control",allow(c,List.of(f,a,a)), false);
+        check("self approval",allow(new Candidate(d,p,"release-owner","release-owner"),List.of(f,a)), false);
+        check("unrecognized approver",allow(new Candidate(d,p,"agent-author","unknown"),List.of(f,a)), false);
+        check("author verifies own change",allow(new Candidate(d,p,"finance-qa","release-owner"),List.of(f,a)), false);
+        check("wrong verifier role",allow(c,List.of(f,new Proof(Control.AUDIT,d,p,"finance-qa","run-2",true,true))), false);
+        check("unbound policy",allow(c,List.of(f,new Proof(Control.AUDIT,d,"c".repeat(64),"audit-qa","run-2",true,true))), false);
+        check("missing run",allow(c,List.of(f,new Proof(Control.AUDIT,d,p,"audit-qa","",true,true))), false);
+        check("signature rejected",allow(c,List.of(f,new Proof(Control.AUDIT,d,p,"audit-qa","run-2",true,false))), false);
+        check("failed control",allow(c,List.of(f,new Proof(Control.AUDIT,d,p,"audit-qa","run-2",false,true))), false);
+    }
+}"""),
+    271: ("MutationBoundaryLab.java", """import java.util.function.IntPredicate;
+
+class MutationBoundaryLab {
+    // Fictional policy: discount 0 through 2000 basis points inclusive.
+    static boolean correct(int bps) { return bps >= 0 && bps <= 2000; }
+    static boolean mutant(int bps) { return bps >= 0 && bps < 2000; }
+    static boolean weak(IntPredicate impl) {
+        return impl.test(1000) && !impl.test(-1) && !impl.test(2001);
+    }
+    static boolean boundary(IntPredicate impl) {
+        return weak(impl) && impl.test(0) && impl.test(2000);
+    }
+    static void check(String name,boolean actual,boolean expected) {
+        if (actual != expected) throw new AssertionError(name);
+        System.out.println("PASS: " + name);
+    }
+    public static void main(String[] args) {
+        check("baseline weak suite passes",weak(MutationBoundaryLab::correct), true);
+        check("baseline boundary suite passes",boundary(MutationBoundaryLab::correct), true);
+        check("mutant survives weak suite",weak(MutationBoundaryLab::mutant), true);
+        check("boundary suite kills mutant",boundary(MutationBoundaryLab::mutant), false);
+    }
+}"""),
+})
+
+LAB_REVIEW_NOTES.update({
+    244: (
+        ("Correção do gate acima: igualdade não comprova presença e formato. Dois identificadores vazios podem coincidir; nulos podem causar exceção. Valide identificadores, timestamps, idade máxima e vínculo ao candidato atual. Os formatos SHA-1/SHA-256 são hipóteses do laboratório. Relógio, candidato e política devem vir de serviços confiáveis; o predicado não autentica assinaturas nem torna a promoção atômica.",
+         "Correction to the gate above: equality does not establish presence and format. Two empty identifiers can match; nulls may throw. Validate identifiers, timestamps, maximum age and binding to the current candidate. SHA-1/SHA-256 formats are lab assumptions. Clock, candidate and policy must come from trusted services; the predicate does not authenticate signatures or make promotion atomic."),
+        (("GitHub: Merge group workflow event", "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#merge_group"),("SLSA v1.2: Verifying artifacts", "https://slsa.dev/spec/v1.2/verifying-artifacts"))),
+    259: (
+        ("Um verificador não nulo pode ser desconhecido, desautorizado ou o próprio autor. Vincule cada controle ao artefato, à política e à execução; confira identidade e atribuição fora do agente. O exemplo abaixo simula dois controles e rejeita proofs duplicadas nesta política específica. Identidade e assinatura são pressupostos externos simulados; não constituem verificação criptográfica nem avaliação OSCAL completa.",
+         "A non-null verifier may be unknown, unauthorized or the author. Bind each control to the artifact, policy and run; verify identity and assignment outside the agent. The example below simulates two controls and rejects duplicate proofs under this specific policy. Identity and signature are simulated external assumptions, not cryptographic verification or a complete OSCAL assessment."),
+        (("NIST: Separation of Duty", "https://csrc.nist.gov/glossary/term/separation_of_duty"),("SLSA v1.2: Verifying artifacts", "https://slsa.dev/spec/v1.2/verifying-artifacts"))),
+    271: (
+        ("O placar de seis mutantes do material original é histórico e manual, não um relatório PIT nem prova de cobertura universal. Neste exemplo menor, a suíte fraca deixa sobreviver uma alteração do limite inclusivo de 20%; o teste de fronteira detecta o erro. É um único mutante manual, sem PIT ou PSP. Na regra monetária original, defina o valor máximo aceito e trate ArithmeticException de Math.multiplyExact em caso de overflow.",
+         "The original six-mutant score is historical and manual, not a PIT report or proof of universal coverage. In this smaller example, the weak suite lets a mutation of the inclusive 20% limit survive; the boundary test detects it. This is one manual mutant, without PIT or a PSP. In the original monetary rule, define the maximum accepted amount and handle Math.multiplyExact ArithmeticException on overflow."),
+        (("PIT: Basic Concepts", "https://pitest.org/quickstart/basic_concepts/"),("Java SE 21: Math", "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html"))),
+    302: (
+        ("O gate compara igualdade, mas IDs vazios iguais e campos nulos precisam ser rejeitados; idade não comprova origem. A versão candidata precisa representar o contexto atual, com política e relógio confiáveis. Confira o exemplo corrigido da página 244. Para evitar TOCTOU (mudança entre checagem e ação), vincule a promoção ao candidato imutável e reavalie condições mutáveis no momento da ação por mecanismo atômico ou controle equivalente de versão.",
+         "The gate compares equality, but equal empty IDs and null fields must be rejected; age does not establish provenance. The candidate must represent the current context, with trusted policy and clock. See the corrected lab on page 244. To avoid TOCTOU (change between check and action), bind promotion to the immutable candidate and reevaluate mutable conditions at action time through an atomic mechanism or equivalent version control."),
+        (("GitHub: About protected branches", "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"),("GitHub: Merge group workflow event", "https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#merge_group"))),
+})
+
+
 def applied_lab_note(number, lang):
     if number not in LAB_REVIEW_NOTES:
         return ""
