@@ -79,9 +79,13 @@ def main():
                 assert page.locator('#p8 .orientation-flow.pt .study-flow').count() == 2
                 expect(page.locator('#p9 .recap-group').first).to_be_visible()
                 assert page.locator('#p9 .study-recap.pt .recap-group li').count() == 31
-                assert page.locator('.technical-note.pt').count() == 10
-                assert page.locator('.lab-review.pt').count() == 6
+                assert page.locator('.technical-note.pt').count() == 14
+                assert page.locator('.lab-review.pt').count() == 10
                 expect(page.locator('#p295 .lab-review.pt')).to_be_visible()
+                for lab_page, class_name in ((244, 'EvidenceFreshnessLab'), (259, 'IndependentControlLab'), (271, 'MutationBoundaryLab')):
+                    expect(page.locator(f'#p{lab_page} .lab-review.pt')).to_be_visible()
+                    expect(page.locator(f'#p{lab_page} .lab-review.pt pre code').last).to_contain_text(class_name)
+                expect(page.locator('#p302 .lab-review.pt')).to_be_visible()
                 expect(page.locator('#p307 .lab-review.en')).to_be_hidden()
                 expect(page.locator('#p307 .lab-review.pt')).to_contain_text('assert pode estar desabilitado')
                 expect(page.locator('#p307 .lab-review.pt details')).not_to_have_attribute('open', '')
@@ -184,9 +188,13 @@ def main():
                 expect(page.locator('#p52 .page-text.en .terminal')).to_be_visible()
                 expect(page.locator('#p32 .duplicate-copy.en summary')).to_be_visible()
                 expect(page.locator('#p10 .lesson-visual.en')).to_be_visible()
-                assert page.locator('.technical-note.en').count() == 10
-                assert page.locator('.lab-review.en').count() == 6
+                assert page.locator('.technical-note.en').count() == 14
+                assert page.locator('.lab-review.en').count() == 10
                 expect(page.locator('#p295 .lab-review.en')).to_be_visible()
+                for lab_page, class_name in ((244, 'EvidenceFreshnessLab'), (259, 'IndependentControlLab'), (271, 'MutationBoundaryLab')):
+                    expect(page.locator(f'#p{lab_page} .lab-review.en')).to_be_visible()
+                    expect(page.locator(f'#p{lab_page} .lab-review.en pre code').last).to_contain_text(class_name)
+                expect(page.locator('#p302 .lab-review.en')).to_be_visible()
                 expect(page.locator('#p307 .lab-review.pt')).to_be_hidden()
                 expect(page.locator('#p307 .lab-review.en')).to_contain_text('assert may be disabled')
                 expect(page.locator('#p307 .lab-review.en pre code').last).to_contain_text('class PaymentContractLab')
