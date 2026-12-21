@@ -650,6 +650,7 @@ body.responsive-reader:not(.visual-mode) .lesson-source .page-image{{display:non
 body.visual-mode .lesson-source .page-text.pt{{display:none}}
 .lesson-next a{{display:inline-block;color:#075e85;text-underline-offset:3px;font-weight:650;padding:8px 0}}
 @media(max-width:600px){{.study-lesson{{padding:20px 16px}}.lesson-contrast{{grid-template-columns:1fr}}.lesson-practice,.lesson-example{{padding:14px}}.chapter-illustration figcaption{{font-size:14px}}}}
+ #language-en:checked ~ main .technical-note.en,body.english-only .technical-note.en{{display:block}}
  .technical-note{{margin:20px clamp(16px,4vw,32px);padding:18px;border:1px solid #c9dce5;border-left:4px solid #148b89;border-radius:8px;background:#f0f7fa;color:#142c43;overflow-wrap:anywhere;font-size:16px;line-height:1.55}}
 .technical-note h3{{margin:0 0 8px;color:#0d526e;font-size:18px}}
 .technical-note p{{margin:0 0 10px}}.technical-note ul{{margin:0;padding-left:20px}}
