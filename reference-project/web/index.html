@@ -11,6 +11,8 @@
   <div class="layout">
   <section class="panel"><h2 data-i="catalog">Catálogo</h2><div id="catalog" class="products" role="group" aria-label="Catalog"></div>
     <label for="quantity" data-i="qty">Quantidade</label><input id="quantity" type="number" min="1" max="5" value="1">
+    <label for="fulfillment" data-i="fulfillment">Entrega ou retirada</label><select id="fulfillment" disabled><option value="pickup" data-i="pickup">Retirada</option><option value="delivery" data-i="delivery">Entrega</option></select>
+    <div class="total"><span data-i="fee">Frete</span><strong id="delivery-fee">...</strong></div>
     <div class="total"><span data-i="total">Total</span><strong id="total">...</strong></div>
     <label for="outcome" data-i="payment">Resultado do pagamento simulado</label><select id="outcome"><option value="approved" data-i="approve">Aprovado</option><option value="declined" data-i="decline">Recusado</option></select>
     <button class="primary" id="purchase" disabled data-i="buy">Finalizar compra</button><button id="retry" disabled data-i="retry">Repetir requisição</button><button id="conflict" disabled data-i="conflict">Testar conflito</button>

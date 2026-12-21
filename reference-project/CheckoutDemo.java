@@ -20,6 +20,7 @@ class CheckoutDemo {
         "keyboard", new Product("keyboard", 21990),
         "mouse", new Product("mouse", 8990)
     );
+    static final Map<String, Long> FULFILLMENT = Map.of("pickup", 0L, "delivery", 1290L);
     static final class Conflict extends IllegalArgumentException {}
 
     static final class Checkout {
@@ -139,6 +140,12 @@ class CheckoutDemo {
                             .map(p -> "{\"sku\":\"" + p.sku() + "\",\"cents\":" + p.cents() + "}")
                             .collect(java.util.stream.Collectors.joining(",")) + "]"); return;
                 }
+                if (path.equals("/api/fulfillment") && method.equals("GET")) {
+                    reply(x, 200, "application/json", "[" +
+                        FULFILLMENT.entrySet().stream().sorted(Map.Entry.comparingByKey())
+                            .map(e -> "{\"code\":\"" + e.getKey() + "\",\"cents\":" + e.getValue() + "}")
+                            .collect(java.util.stream.Collectors.joining(",")) + "]"); return;
+                }
                 if (path.equals("/api/checkout") && method.equals("POST")) {
                     String type = x.getRequestHeaders().getFirst("Content-Type");
                     if (type == null || !type.split(";", 2)[0].trim().equalsIgnoreCase("application/x-www-form-urlencoded")) {
@@ -146,26 +153,30 @@ class CheckoutDemo {
                     }
                     try {
                         var values = form(x);
-                        if (!values.keySet().equals(java.util.Set.of("key", "sku", "quantity", "outcome"))) {
+                        if (!values.keySet().equals(java.util.Set.of("key", "sku", "quantity", "outcome")) &&
+                            !values.keySet().equals(java.util.Set.of("key", "sku", "quantity", "outcome", "fulfillment"))) {
                             throw new IllegalArgumentException();
                         }
                         var product = CATALOG.get(values.get("sku"));
                         int qty = Integer.parseInt(values.get("quantity"));
                         String outcome = values.get("outcome");
-                        if (product == null || qty < 1 || qty > 5 ||
+                        String fulfillment = values.getOrDefault("fulfillment", "pickup");
+                        Long deliveryCents = FULFILLMENT.get(fulfillment);
+                        if (product == null || deliveryCents == null || qty < 1 || qty > 5 ||
                             !java.util.Set.of("approved", "declined").contains(outcome)) {
                             throw new IllegalArgumentException();
                         }
-                        var receipt = checkout.pay(values.get("key"), product.cents() * qty,
-                            outcome.equals("approved"), product.sku() + ":" + qty);
+                        var receipt = checkout.pay(values.get("key"), product.cents() * qty + deliveryCents,
+                            outcome.equals("approved"), product.sku() + ":" + qty + ":" + fulfillment);
                         reply(x, 200, "application/json", "{\"key\":\"" + receipt.key() +
-                            "\",\"cents\":" + receipt.cents() + ",\"status\":\"" + receipt.status() +
+                            "\",\"cents\":" + receipt.cents() + ",\"fulfillment\":\"" + fulfillment +
+                            "\",\"deliveryCents\":" + deliveryCents + ",\"status\":\"" + receipt.status() +
                             "\",\"orderCount\":" + checkout.count() + "}");
                     } catch (Conflict e) { error(x, 409, "IDEMPOTENCY_CONFLICT"); }
                     catch (IllegalArgumentException e) { error(x, 400, "INVALID_CHECKOUT"); }
                     return;
                 }
-                if (path.equals("/api/catalog") || path.equals("/api/checkout")) {
+                if (path.equals("/api/catalog") || path.equals("/api/fulfillment") || path.equals("/api/checkout")) {
                     error(x, 405, "METHOD_NOT_ALLOWED"); return;
                 }
                 error(x, 404, "NOT_FOUND");
