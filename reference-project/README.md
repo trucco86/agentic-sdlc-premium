@@ -51,6 +51,25 @@ python scripts/project_first_preview.py --input build/local-reader/preview.html 
 
 Open `build/project-first-draft/project-first-preview.html`. An English-only draft can be created using `--english-only` with the existing reader builder, then passing `english-preview.html` to the project-first script in a separate empty output directory. The project-first draft preserves the existing page IDs and table of contents; it does not run the Java backend in GitHub Pages. Public beta manifests and release flows remain unchanged.
 
+## Model context bridge / Ponte de contexto
+
+The operator chooses an immutable baseline and one file. The context packet contains the pinned repository rules, CL-001 specification, target source and blob hash. It is not an agent run. Review the packet before sharing it with any model, and use only the synthetic lab.
+
+O operador escolhe o commit-base e um único arquivo, revisa o contexto e solicita ao modelo uma proposta JSON. Sem chamada externa automática.
+
+```sh
+BASE=$(git rev-parse HEAD)
+TARGET=reference-project/web/app.js
+TASK="Improve the localized checkout feedback without changing the contract"
+python reference-project/agent_bridge.py context "$BASE" "$TARGET" "$TASK" > context.json
+# Review context.json; send it to an authorized model outside this tool.
+# Save the response as proposal.json; do not execute model-provided commands.
+python reference-project/agent_bridge.py candidate "$BASE" "$TARGET" "$TASK" < proposal.json
+python reference-project/test_agent_bridge.py
+```
+
+The candidate command verifies the selected file and exact baseline blob and emits an unattached commit; no branch moves. A successful scope check is not a functional test, sandbox, independent policy decision or publication approval. The response origin is operator-supplied and unverified. No provider, credentials, or paid APIs are configured by this bridge.
+
 ## Next / Próximo
 
 Integrated model executor, independently protected policy gate, technical/editorial reviews and explicit authorization of the project-based edition remain pending. No new publication is authorized by a passing test.
