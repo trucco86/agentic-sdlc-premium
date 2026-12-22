@@ -24,6 +24,8 @@ jobs:
         run: python reference-project/test_verify_scope.py
       - name: Candidate preparation regression fixtures
         run: python reference-project/test_prepare_candidate.py
+      - name: Model context bridge regression fixtures
+        run: python reference-project/test_agent_bridge.py
       - name: Java and HTTP contract checks
         run: |
           java reference-project/CheckoutDemo.java --test
