@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Scope verifier regression fixtures
+        run: python reference-project/test_verify_scope.py
       - name: Java and HTTP contract checks
         run: |
           java reference-project/CheckoutDemo.java --test
