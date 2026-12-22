@@ -37,3 +37,4 @@ jobs:
         run: |
           python reference-project/test_browser.py
           python reference-project/test_fulfillment_browser.py
+          python reference-project/test_replay_browser.py
