@@ -24,6 +24,17 @@
     <p class="note" data-i="note">O reenvio deve manter o mesmo resultado. Um carrinho diferente com a mesma chave deve ser rejeitado.</p>
   </section>
   </div>
+  <details class="panel replay" id="engineering-replay">
+    <summary><span data-i="replayTitle">Como esta aplicação evoluiu</span><small data-i="replayLabel">Registro histórico</small></summary>
+    <p class="replay-description" data-i="replayDescription">Uma mudança real, registrada no GitHub. Não é uma execução ao vivo de agentes.</p>
+    <ol class="replay-steps">
+      <li><h3 data-i="replayIntent">Intenção</h3><p data-i="replayIntentText">Distinguir o carregamento do catálogo da disponibilidade do checkout em PT/EN.</p></li>
+      <li><h3 data-i="replayChange">Implementação com IA</h3><p data-i="replayChangeText">O ChatGPT propôs uma alteração em app.js; o harness criou um candidato local isolado.</p><a id="replay-commit" href="https://github.com/trucco86/agentic-sdlc-premium/commit/f3405b1e214f2210f93d0a2271edde18ab9c8e03" data-i="replayDiff">Ver commit enviado</a></li>
+      <li><h3 data-i="replayGate">Controle de escopo</h3><div class="replay-result"><span class="pass" data-i="replayPass">Permitido: app.js</span><span class="block" data-i="replayBlock">Bloqueado: AGENTS.md</span></div><p data-i="replayGateText">O verificador autorizou a proposta de código e rejeitou a tentativa local de editar as regras.</p></li>
+      <li><h3 data-i="replayVerify">Validação</h3><p data-i="replayVerifyText">15 testes do harness, contratos Java/HTTP e navegador PT/EN passaram na CI deste commit.</p><a id="replay-ci" href="https://github.com/trucco86/agentic-sdlc-premium/actions/runs/50954254927" data-i="replayRun">Ver execução da CI</a></li>
+      <li><h3 data-i="replayRelease">Publicação pendente</h3><p data-i="replayReleaseText">A validação não equivale a autorização de release. O executor de IA integrado e a revisão independente ainda estão pendentes.</p><a id="replay-pr" href="https://github.com/trucco86/agentic-sdlc-premium/pull/39" data-i="replayPR">Ver PR e evidências</a></li>
+    </ol>
+  </details>
   <footer data-i="disclaimer">Dados fictícios. Não há cobrança, persistência ou agentes de IA conectados nesta versão.</footer>
 </main>
 </body></html>
