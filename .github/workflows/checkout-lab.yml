@@ -26,6 +26,12 @@ jobs:
         run: python reference-project/test_prepare_candidate.py
       - name: Model context bridge regression fixtures
         run: python reference-project/test_agent_bridge.py
+      - name: Quality routing policy checks (synthetic evidence)
+        run: |
+          java reference-project/QualityRouterDemo.java
+          mkdir -p /tmp/checkout-router-classes
+          javac -d /tmp/checkout-router-classes reference-project/QualityRouterDemo.java reference-project/QualityRouterChecks.java
+          java -cp /tmp/checkout-router-classes QualityRouterChecks
       - name: Java and HTTP contract checks
         run: |
           java reference-project/CheckoutDemo.java --test
