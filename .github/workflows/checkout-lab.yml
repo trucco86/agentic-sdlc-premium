@@ -1,0 +1,48 @@
+name: Checkout Lab verification
+on:
+  pull_request:
+    paths:
+      - 'reference-project/**'
+      - '.github/workflows/checkout-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scope verifier regression fixtures
+        run: python reference-project/test_verify_scope.py
+      - name: Candidate preparation regression fixtures
+        run: python reference-project/test_prepare_candidate.py
+      - name: Model context bridge regression fixtures
+        run: python reference-project/test_agent_bridge.py
+      - name: Quality routing policy checks (synthetic evidence)
+        run: |
+          java reference-project/QualityRouterDemo.java
+          mkdir -p /tmp/checkout-router-classes
+          javac -d /tmp/checkout-router-classes reference-project/QualityRouterDemo.java reference-project/QualityRouterChecks.java
+          java -cp /tmp/checkout-router-classes QualityRouterChecks
+      - name: Java and HTTP contract checks
+        run: |
+          java reference-project/CheckoutDemo.java --test
+          python reference-project/test_checkout.py
+          python reference-project/test_fulfillment.py
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+      - name: Browser checkout PT/EN desktop and mobile
+        run: |
+          python reference-project/test_browser.py
+          python reference-project/test_fulfillment_browser.py
+          python reference-project/test_replay_browser.py
