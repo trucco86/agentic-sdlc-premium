@@ -70,6 +70,19 @@ python reference-project/test_agent_bridge.py
 
 The candidate command verifies the selected file and exact baseline blob and emits an unattached commit; no branch moves. A successful scope check is not a functional test, sandbox, independent policy decision or publication approval. The response origin is operator-supplied and unverified. No provider, credentials, or paid APIs are configured by this bridge.
 
+## Quality-aware routing / Roteamento por qualidade e custo
+
+```sh
+java reference-project/QualityRouterDemo.java
+mkdir -p /tmp/checkout-router-classes
+javac -d /tmp/checkout-router-classes reference-project/QualityRouterDemo.java reference-project/QualityRouterChecks.java
+java -cp /tmp/checkout-router-classes QualityRouterChecks
+```
+
+This independent policy exercise uses fictional model registrations, externally supplied quality lower bounds and estimated costs in micro-units. For the sample payment slice, a 95% floor selects the eligible stronger model; an 85% floor permits a cheaper model; a budget below the eligible cost blocks selection. Invalid or duplicate evidence fails closed. Ties use stable identity ordering. It does not calculate statistical confidence, measure real model quality or call a model. The threshold and minimum sample of 100 are exercise assumptions, not universal requirements.
+
+Neste exercício, qualidade mínima, custo estimado, segmento avaliado e autorização são requisitos simultâneos. Se nenhum candidato for elegível ou o registro estiver inconsistente, o fluxo deve escalar, não escolher um modelo sem evidência. Os números são fictícios, não resultados de mercado.
+
 ## Next / Próximo
 
 Integrated model executor, independently protected policy gate, technical/editorial reviews and explicit authorization of the project-based edition remain pending. No new publication is authorized by a passing test.
