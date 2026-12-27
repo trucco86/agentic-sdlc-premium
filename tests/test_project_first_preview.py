@@ -50,6 +50,18 @@ class ProjectFirstTests(unittest.TestCase):
         self.assertIn("Recorded history", text)
         self.assertIn('href="#p22"', text)
 
+    def test_routing_exercise(self):
+        text = transform(self.src, self.root / "routing").read_text()
+        for case in ("strict", "relaxed", "blocked"):
+            self.assertEqual(text.count(f'id="route-{case}"'), 1)
+        self.assertIn("Bloquear e escalar", text)
+        self.assertIn("Block and escalate", text)
+        self.assertIn("51866786793", text)
+        self.assertIn("QualityRouterChecks.java", text)
+        self.assertIn("não chama um modelo", text)
+        self.assertEqual(text.count('class="routing-model"'), 3)
+        self.assertNotIn('<details class="routing-scenario" open', text)
+
     def test_reject_public(self):
         self.manifest["public_beta"] = True
         self.write()
