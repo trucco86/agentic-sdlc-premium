@@ -15,6 +15,8 @@ REPO = "https://github.com/trucco86/agentic-sdlc-premium"
 LAB_COMMIT = "1a2c33065d56224744f12e3ce99c997ba96b56c5"
 CHANGE_COMMIT = "f3405b1e214f2210f93d0a2271edde18ab9c8e03"
 CI_RUN = "50955843606"
+ROUTER_COMMIT = "b4a18a84bdd8b0cd1bca93476ce6ab92691a5cf4"
+ROUTER_CI_RUN = "51866786793"
 ROUTE = (
     (10, "O que muda com agentes", "What changes with agents"),
     (14, "Intenção e especificação", "Intent and specification"),
@@ -35,6 +37,15 @@ STYLE = """<style>
 #project-first .project-note{padding:12px;border-left:4px solid #f5cb73;background:#25384a}
 #project-first .project-draft{color:#f5cb73;font-weight:700}
 #project-first .project-links{display:flex;gap:8px 24px;flex-wrap:wrap}
+#project-first .routing-exercise{margin:22px 0;padding:16px;background:#18364b;border:1px solid #42647b;border-radius:12px}
+#project-first .routing-models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+#project-first .routing-model{padding:12px;background:#10253a;border-radius:8px;min-width:0}
+#project-first .routing-model strong{display:block;font-size:20px;margin:3px 0}
+#project-first .routing-scenario{border-top:1px solid #42647b;padding:12px 0}
+#project-first .routing-scenario summary{cursor:pointer;padding:6px 0;font-weight:650}
+#project-first .routing-scenario summary:focus-visible{outline:2px solid #f5cb73;outline-offset:3px}
+#project-first .routing-scenario p{margin:8px 0 0}
+@media(max-width:600px){#project-first .routing-models{grid-template-columns:1fr}}
 #project-first .project-route{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;list-style:none;padding:0}
 @media(max-width:600px){#project-first .project-grid,#project-first .project-route{grid-template-columns:1fr}}
 </style>"""
@@ -48,6 +59,47 @@ def opening(english_only):
 
     def link(url, pt, en):
         return f'<a href="{html.escape(url, quote=True)}">{bi(pt, en)}</a>'
+
+    def routing_exercise():
+        # Values and outcomes are the fixture in QualityRouterDemo.java at ROUTER_COMMIT.
+        models = [
+            ("small v1", "89%", "0,40", "0.40", "Autorizado", "Authorized"),
+            ("large v2", "97%", "2,00", "2.00", "Autorizado", "Authorized"),
+            ("unknown v1", "99%", "0,10", "0.10", "Não autorizado", "Not authorized"),
+        ]
+        model_cards = "".join(
+            f'<div class="routing-model"><b>{html.escape(name)}</b>'
+            f'<strong>{quality}</strong><span>{bi("Custo: "+pt, "Cost: "+en)}</span><p>{bi(status_pt,status_en)}</p></div>'
+            for name, quality, pt, en, status_pt, status_en in models
+        )
+        cases = [
+            ("strict", "95% | orçamento 3,00", "95% | budget 3.00",
+             "large v2. O small não atinge a qualidade mínima; o unknown não tem autorização.",
+             "large v2. The small model misses the quality floor; unknown is not authorized."),
+            ("relaxed", "85% | orçamento 3,00", "85% | budget 3.00",
+             "small v1. Entre candidatos elegíveis, é o de menor custo.",
+             "small v1. It is the lowest-cost eligible candidate."),
+            ("blocked", "95% | orçamento 1,00", "95% | budget 1.00",
+             "Bloquear e escalar. Não há candidato que cumpra todos os requisitos.",
+             "Block and escalate. No candidate satisfies all requirements."),
+        ]
+        scenarios = "".join(
+            f'<details class="routing-scenario" id="route-{key}"><summary>{bi(pt,en)}</summary>'
+            f'<p>{bi(answer_pt,answer_en)}</p></details>'
+            for key,pt,en,answer_pt,answer_en in cases
+        )
+        return (
+            '<section class="routing-exercise" aria-labelledby="routing-title">'
+            f'<h3 id="routing-title">{bi("Exercício: qual modelo pode executar?", "Exercise: which model may execute?")}</h3>'
+            f'<p>{bi("No Checkout Lab, escolha um modelo para uma tarefa de pagamento fictícia. Todos têm 200 avaliações no segmento; os percentuais são limites inferiores fornecidos, não acurácia medida aqui. Custos em unidades fictícias.", "In Checkout Lab, choose a model for a fictional payment task. All have 200 evaluations in the slice; percentages are supplied lower bounds, not accuracy measured here. Costs are fictional units.")}</p>'
+            f'<div class="routing-models">{model_cards}</div>'
+            f'<p>{bi("Para cada cenário, escolha antes de revelar a resposta. Qualidade, autorização, amostra mínima de 100 e orçamento são filtros obrigatórios neste exemplo.", "For each scenario, choose before revealing the answer. Quality, authorization, a minimum sample of 100 and budget are mandatory filters in this example.")}</p>'
+            f'{scenarios}'
+            f'<p>{bi("O roteador Java passou em 5 cenários e 19 verificações adicionais. Este exercício reproduz três resultados históricos; não chama um modelo nem mede custos reais.", "The Java router passed 5 scenarios and 19 additional checks. This exercise reproduces three recorded outcomes; it does not call a model or measure real costs.")}</p>'
+            f'<div class="project-links">{link(REPO+"/blob/"+ROUTER_COMMIT+"/reference-project/QualityRouterDemo.java","Ver código Java","View Java source")}'
+            f'{link(REPO+"/blob/"+ROUTER_COMMIT+"/reference-project/QualityRouterChecks.java","Ver verificações","View checks")}'
+            f'{link(REPO+"/actions/runs/"+ROUTER_CI_RUN,"Ver CI do roteamento","View routing CI")}</div></section>'
+        )
 
     steps = [
         ("Intenção", "Intent", "Separar o carregamento do catálogo do estado pronto para comprar.", "Distinguish catalog loading from checkout readiness."),
@@ -68,6 +120,7 @@ def opening(english_only):
         f'{link(REPO+"/actions/runs/"+CI_RUN,"Consultar CI aprovada","Inspect passing CI")}'
         f'{link(REPO+"/pull/39","Consultar PR e evidências","Inspect PR and evidence")}</div>'
         f'<p class="project-note">{bi("Não é execução ao vivo: o laboratório roda localmente. O modelo integrado, revisão independente e publicação do projeto ainda estão pendentes.", "This is not a live run: the lab runs locally. Integrated model, independent review and project publication are still pending.")}</p>'
+        f'{routing_exercise()}'
         f'<h3>{bi("Reconstrua o projeto por camadas", "Rebuild the project layer by layer")}</h3>'
         f'<ul class="project-route">{routes}</ul>'
         f'<p>{bi("A apostila completa continua disponível no sumário abaixo.", "The complete guide remains available in the contents below.")}</p></section>'
