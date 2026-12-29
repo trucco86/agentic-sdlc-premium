@@ -13,6 +13,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -48,3 +50,5 @@ jobs:
           python reference-project/test_replay_browser.py
       - name: Regression AC-03 fulfillment conflict in browser
         run: python reference-project/test_fulfillment_conflict_browser.py
+      - name: Reproduce historical AC-03 failure and fix
+        run: python reference-project/test_fulfillment_history.py
