@@ -22,6 +22,23 @@ def check_routing(panel, language):
         details.locator("summary").click()
         expect(answer).to_be_hidden()
 
+def check_evidence(panel, language):
+    case = panel.locator(".evidence-compare")
+    expect(case).to_be_visible()
+    assert case.evaluate("e => e.scrollWidth <= e.clientWidth")
+    expected = ("Antes: falha reproduzida", "Depois: teste aprovado") if language == "pt" else (
+        "Before: failure reproduced", "After: test passed")
+    for key, title, code in (
+        ("before", expected[0], "fulfillment=pickup\nquantity=5"),
+        ("after", expected[1], "fulfillment=delivery\nquantity=2"),
+    ):
+        card = case.locator("#ac03-" + key)
+        expect(card.locator("h3 ." + language)).to_have_text(title)
+        expect(card.locator("h3 ." + language)).to_be_visible()
+        expect(card.locator("pre code")).to_have_text(code)
+    assert panel.locator('a[href$="/actions/runs/52414803967"]').count() == 1
+
+
 def main():
     bilingual, english = (Path(arg).resolve().as_uri() for arg in sys.argv[1:])
     with sync_playwright() as p:
@@ -37,10 +54,12 @@ def main():
                 assert page.locator("section.page").count() == 323
                 assert page.locator("nav#sumario").count() == 1
                 assert panel.evaluate("e => e.scrollWidth <= e.clientWidth")
+                check_evidence(panel, "pt")
                 check_routing(panel, "pt")
                 page.locator('label[for="language-en"]').click()
                 expect(panel.locator("h2 .en")).to_be_visible()
                 expect(panel.locator("h2 .pt")).to_be_hidden()
+                check_evidence(panel, "en")
                 check_routing(panel, "en")
                 panel.locator('a[href="#p22"]').click()
                 assert page.url.endswith("#p22")
@@ -51,6 +70,7 @@ def main():
                 expect(panel.locator("h2 .en")).to_be_visible()
                 assert panel.locator(".pt").count() == 0
                 assert panel.evaluate("e => e.scrollWidth <= e.clientWidth")
+                check_evidence(panel, "en")
                 check_routing(panel, "en")
                 context.close()
                 print(f"PASS project-first {width}x{height}, JS={javascript}")
