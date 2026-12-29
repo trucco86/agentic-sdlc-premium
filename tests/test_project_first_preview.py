@@ -36,7 +36,7 @@ class ProjectFirstTests(unittest.TestCase):
         self.assertEqual(text.count('<nav id="sumario"'), 1)
         self.assertIn('lang="pt-BR"', text)
         self.assertIn('lang="en"', text)
-        self.assertIn('50955843606', text)
+        self.assertIn('52414803967', text)
         self.assertIn("Não é execução ao vivo", text)
         self.assertEqual(self.src.read_text(), self.reader)
         self.assertFalse((out.parent / "index.html").exists())
@@ -49,6 +49,17 @@ class ProjectFirstTests(unittest.TestCase):
         self.assertNotIn('lang="pt-BR"', text)
         self.assertIn("Recorded history", text)
         self.assertIn('href="#p22"', text)
+
+    def test_actual_change_evidence(self):
+        text = transform(self.src, self.root / "case").read_text()
+        self.assertIn('id="ac03-before"', text)
+        self.assertIn('id="ac03-after"', text)
+        self.assertIn("fulfillment=pickup\nquantity=5", text)
+        self.assertIn("fulfillment=delivery\nquantity=2", text)
+        self.assertIn("1302b24c804d8c8b81e09c4738ecc885aa6d2570...ea2c89a31b83f3dbadc4ec3731b8f7dd717144df", text)
+        self.assertIn("test_fulfillment_history.py", text)
+        self.assertIn("CL-001/AC-03", text)
+        self.assertIn("52414803967", text)
 
     def test_routing_exercise(self):
         text = transform(self.src, self.root / "routing").read_text()
