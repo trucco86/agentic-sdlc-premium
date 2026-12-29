@@ -12,9 +12,10 @@ import re
 
 SOURCE_SHA = "8507e6a5652d0b63ed35a41b6f876c0d31acb40a7d490b7a6660e2d041df8f1f"
 REPO = "https://github.com/trucco86/agentic-sdlc-premium"
-LAB_COMMIT = "1a2c33065d56224744f12e3ce99c997ba96b56c5"
-CHANGE_COMMIT = "f3405b1e214f2210f93d0a2271edde18ab9c8e03"
-CI_RUN = "50955843606"
+LAB_COMMIT = "0dbb59d8c0c6c9e3f579cb6cfd35b49cb0dbca63"
+BASE_COMMIT = "1302b24c804d8c8b81e09c4738ecc885aa6d2570"
+CHANGE_COMMIT = "ea2c89a31b83f3dbadc4ec3731b8f7dd717144df"
+CI_RUN = "52414803967"
 ROUTER_COMMIT = "b4a18a84bdd8b0cd1bca93476ce6ab92691a5cf4"
 ROUTER_CI_RUN = "51866786793"
 ROUTE = (
@@ -34,6 +35,10 @@ STYLE = """<style>
 #project-first .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
 #project-first .project-step{padding:16px;border:1px solid #42647b;border-radius:12px;background:#18364b;min-width:0}
 #project-first .project-step p{margin:8px 0}
+#project-first .evidence-compare{margin:18px 0}
+#project-first .evidence-compare pre{font:14px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:#eef7fa;background:#0b1d2c;border:1px solid #42647b;border-radius:8px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#project-first .evidence-compare .expected-fail{border-top:4px solid #f5a5a0}
+#project-first .evidence-compare .verified-pass{border-top:4px solid #a6e8df}
 #project-first .project-note{padding:12px;border-left:4px solid #f5cb73;background:#25384a}
 #project-first .project-draft{color:#f5cb73;font-weight:700}
 #project-first .project-links{display:flex;gap:8px 24px;flex-wrap:wrap}
@@ -102,12 +107,27 @@ def opening(english_only):
         )
 
     steps = [
-        ("Intenção", "Intent", "Separar o carregamento do catálogo do estado pronto para comprar.", "Distinguish catalog loading from checkout readiness."),
-        ("Implementação", "Implementation", "O ChatGPT propôs a alteração em app.js. O harness preparou um candidato isolado.", "ChatGPT proposed a change to app.js. The harness prepared an isolated candidate."),
-        ("Controle", "Control", "A alteração permitida passou no verificador; a tentativa de editar AGENTS.md foi bloqueada localmente.", "The allowed change passed scope verification; a local attempt to edit AGENTS.md was blocked."),
-        ("Verificação", "Verification", "A CI do painel passou: testes do harness, Java, HTTP e navegador PT/EN.", "Panel CI passed: harness, Java, HTTP and PT/EN browser tests."),
+        ("Especificação", "Specification", "CL-001/AC-03: repetir a compra com a mesma chave deve preservar o resultado; alterar a entrega deve gerar conflito.", "CL-001/AC-03: a retry with the same key must preserve the result; changing fulfillment must produce a conflict."),
+        ("Implementação", "Implementation", "O ChatGPT corrigiu app.js: o botão de conflito passou a enviar a modalidade escolhida. O teste de quantidade foi preservado.", "ChatGPT fixed app.js: the conflict button now sends the selected method. The quantity conflict test was preserved."),
+        ("Controle de escopo", "Scope control", "O candidato alterou apenas app.js. A comparação dos commits confirmou que regras, testes e configuração não mudaram nessa correção.", "The candidate changed only app.js. Commit comparison confirmed that rules, tests and configuration were unchanged in this fix."),
+        ("Validação", "Validation", "A CI reproduziu a falha antiga e aprovou o mesmo teste na correção: quatro cenários desktop/mobile PT/EN.", "CI reproduced the old failure and passed the same test on the fix: four desktop/mobile PT/EN scenarios."),
     ]
     cards = "".join(f'<div class="project-step"><h3>{bi(pt,en)}</h3><p>{bi(p,e)}</p></div>' for pt,en,p,e in steps)
+    comparison = (
+        '<section class="evidence-compare" aria-labelledby="compare-title">'
+        f'<h3 id="compare-title">{bi("O que mudou na requisição?", "What changed in the request?")}</h3>'
+        f'<p>{bi("Compra original: retirada, quantidade 2. Depois, o aluno escolhe entrega e testa o conflito com a mesma chave. Campos selecionados do cenário real de regressão.", "Original purchase: pickup, quantity 2. The student then selects delivery and tests the conflict with the same key. Selected fields from the actual regression scenario.")}</p>'
+        '<div class="project-grid">'
+        '<div class="project-step expected-fail" id="ac03-before">'
+        f'<h3>{bi("Antes: falha reproduzida", "Before: failure reproduced")}</h3>'
+        '<pre><code>fulfillment=pickup\nquantity=5</code></pre>'
+        f'<p>{bi("O retorno 409 era possível, mas a entrega não tinha sido alterada. O teste falha ao conferir o conteúdo enviado.", "A 409 response was possible, but fulfillment had not changed. The test fails when checking the sent payload.")}</p></div>'
+        '<div class="project-step verified-pass" id="ac03-after">'
+        f'<h3>{bi("Depois: teste aprovado", "After: test passed")}</h3>'
+        '<pre><code>fulfillment=delivery\nquantity=2</code></pre>'
+        f'<p>{bi("A requisição muda somente a entrega, recebe HTTP 409 e mantém a tentativa original intacta.", "The request changes only fulfillment, receives HTTP 409 and leaves the original attempt unchanged.")}</p></div></div>'
+        f'<p>{bi("Aprendizado: verificar apenas o código HTTP não prova o comportamento correto. Valide a requisição, a resposta e o estado.", "Takeaway: checking only the HTTP status does not prove correct behavior. Validate the request, response and state.")}</p></section>'
+    )
     routes = "".join(f'<li>{link("#p"+str(p),t,e)}</li>' for p,t,e in ROUTE)
     return (
         '<section id="project-first" aria-labelledby="project-first-title">'
@@ -115,8 +135,11 @@ def opening(english_only):
         f'<h2 id="project-first-title">{bi("Do requisito ao código validado", "From requirement to verified code")}</h2>'
         f'<p>{bi("Comece pelo Checkout Lab: uma aplicação Java fictícia com checkout, entrega ou retirada, pagamento simulado e evidências da API. Veja uma mudança real antes de estudar as camadas.", "Start with Checkout Lab: a fictional Java application with checkout, delivery or pickup, simulated payment and API evidence. Explore a real change before studying the layers.")}</p>'
         f'<div class="project-grid">{cards}</div>'
+        f'{comparison}'
         f'<div class="project-links">{link(REPO+"/blob/"+LAB_COMMIT+"/reference-project/README.md","Executar o projeto localmente","Run the project locally")}'
-        f'{link(REPO+"/commit/"+CHANGE_COMMIT,"Ver alteração real","View actual change")}'
+        f'{link(REPO+"/blob/"+BASE_COMMIT+"/reference-project/specs/CL-001-fulfillment.md","Ler especificação","Read specification")}'
+        f'{link(REPO+"/compare/"+BASE_COMMIT+"..."+CHANGE_COMMIT,"Comparar antes/depois","Compare before/after")}'
+        f'{link(REPO+"/blob/"+LAB_COMMIT+"/reference-project/test_fulfillment_history.py","Ver teste reproduzível","View reproducible test")}'
         f'{link(REPO+"/actions/runs/"+CI_RUN,"Consultar CI aprovada","Inspect passing CI")}'
         f'{link(REPO+"/pull/39","Consultar PR e evidências","Inspect PR and evidence")}</div>'
         f'<p class="project-note">{bi("Não é execução ao vivo: o laboratório roda localmente. O modelo integrado, revisão independente e publicação do projeto ainda estão pendentes.", "This is not a live run: the lab runs locally. Integrated model, independent review and project publication are still pending.")}</p>'
