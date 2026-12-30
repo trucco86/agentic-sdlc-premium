@@ -56,6 +56,112 @@ STYLE = """<style>
 </style>"""
 
 
+# Draft-only: preserve the source artwork and make its companion text readable.
+# Pages identified by the canonical PDF: >50% of characters below 14 CSS px
+# when scaled to a 950px reader, excluding pages already rendered as HTML.
+READING_PRIORITY = frozenset((52,125,126,127,159,207,212,224,225,234,235,238,242,243,258,264,270,271,272,278,285,289,291,295,301,306,308,310,323))
+READABLE_STYLE = """<style>
+body.responsive-reader:not(.visual-mode) .page[data-reading-priority] .page-image.pt{display:none}
+body.responsive-reader:not(.visual-mode) .page[data-reading-priority] .page-text.pt{position:static;width:auto;height:auto;clip-path:none;overflow:visible;padding:clamp(18px,4vw,32px);font-size:18px;line-height:1.65}
+.article-prose,.page-text.en,.source-excerpt,.study-lesson p{font-size:18px;line-height:1.65}
+.guide-example p,.guide-flow li,.lab-scenarios p,.study-prose,.study-checks,.lab-rule{font-size:18px;line-height:1.6}
+.diagram-node,.diagram-node span,.sequence-label,.lab-matrix,.lab-steps li p,.map-outcome ul,.map-footer p,.map-footer strong,.mind-map .map-topic ol{font-size:16px;line-height:1.5}
+.terminal pre,.lab-code,#project-first .evidence-compare pre{font-size:15px;line-height:1.65}
+.terminal figcaption,.chapter-illustration figcaption,.guide-author,.recap-group summary span,.duplicate-copy summary{font-size:15px}
+#project-first p{font-size:18px}
+.concept-illustration{margin:20px clamp(10px,3vw,30px);padding:clamp(16px,3vw,28px);border:1px solid #a7cbd1;border-radius:16px;background:#eff7f8;color:#143044;overflow-wrap:anywhere}
+.concept-illustration.pt{display:block}.concept-illustration.en{display:none}
+#language-en:checked ~ main .concept-illustration.en,body.english-only .concept-illustration.en{display:block}
+#language-en:checked ~ main .concept-illustration.pt{display:none}
+.concept-illustration figcaption{font-size:clamp(21px,3vw,28px);font-weight:750;line-height:1.2;margin:0 0 20px}
+.concept-lanes{display:grid;gap:12px}
+.concept-lane{min-width:0;background:white;border:1px solid #b5cfd4;border-radius:12px;padding:14px}
+.concept-lane h3{font-size:18px;line-height:1.3;margin:0 0 12px;color:#12636b}
+.concept-steps{display:flex;align-items:stretch;gap:10px;list-style:none;margin:0;padding:0}
+.concept-steps li{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:650;font-size:17px;line-height:1.4;color:#18394d;background:#e1eff1;border-radius:8px;padding:12px}
+.concept-steps li+li::before{content:"→";color:#12636b;font-size:20px;margin-right:9px}
+.concept-illustration.compare .concept-lane:first-child{border-left:5px solid #bc804a}
+.concept-illustration.compare .concept-lane:last-child{border-left:5px solid #14786e}
+.concept-illustration.layers .concept-steps{flex-direction:column}
+.concept-illustration.layers .concept-steps li+li::before{content:"↓"}
+.concept-caption{font-size:17px;line-height:1.55;margin:14px 0 0;color:#35566b}
+@media(max-width:900px){
+ body.responsive-reader:not(.visual-mode) .page[data-reader-layout*="has-reading-text"] .page-image.pt{display:none}
+ body.responsive-reader:not(.visual-mode) .page[data-reader-layout*="has-reading-text"] .page-text.pt{position:static;width:auto;height:auto;clip-path:none;overflow:visible;padding:18px;font-size:18px;line-height:1.65}
+ .concept-steps{flex-direction:column}.concept-steps li+li::before{content:"↓"}
+}
+@media(max-width:600px){
+ .state-graph .diagram-node,.state-graph .diagram-node span,.sequence-participants .diagram-node{font-size:15px}
+ .sequence-label{font-size:15px}
+ .terminal pre,.lab-code{font-size:15px}
+}
+</style>"""
+
+# Captions and labels summarize the existing source lesson; no new empirical claims.
+# Each lane is intentionally editable HTML, not rasterized lettering.
+ILLUSTRATIONS = {
+ 11: ("compare",("Workflow ou agente?","Workflow or agent?"),
+      [(("Workflow: caminho definido","Workflow: predefined path"),[("Entrada","Input"),("Etapa definida","Predefined step"),("Saída","Output")]),
+       (("Agente: decisão condicionada ao estado","Agent: state-dependent decision"),[("Objetivo + contexto","Goal + context"),("Escolher ação","Choose action"),("Observar e ajustar","Observe and adjust")])],
+      ("Um workflow segue uma sequência prevista; um agente escolhe ações dentro dos limites definidos.","A workflow follows a predefined sequence; an agent chooses actions within defined boundaries.")),
+ 18: ("flow",("Como o contexto chega ao agente","How context reaches the agent"),
+      [(("Preparação do contexto","Context preparation"),[("Tarefa e requisitos","Task and requirements"),("Selecionar fontes relevantes","Select relevant sources"),("Contexto com limites","Bounded context"),("Agente executa","Agent executes")])],
+      ("Nem todo dado disponível precisa entrar no contexto de execução.","Not all available data belongs in the execution context.")),
+ 21: ("layers",("Quatro elementos, quatro responsabilidades","Four elements, four responsibilities"),
+      [(("Contratos de trabalho","Working contracts"),[("Spec: comportamento da tarefa","Spec: task behavior"),("AGENTS.md: regras persistentes","AGENTS.md: persistent rules"),("Skill: procedimento reutilizável","Skill: reusable procedure"),("Tool: ação disponível","Tool: available action")])],
+      ("As responsabilidades se complementam; nenhum desses elementos sozinho constitui um harness.","These responsibilities complement each other; none alone constitutes a harness.")),
+ 23: ("compare",("O mesmo pedido em dois ambientes","The same request in two environments"),
+      [(("Sem preparação","Unprepared"),[("Adicionar PIX","Add PIX"),("Contexto incerto","Unclear context"),("Validação frágil","Weak validation")]),
+       (("Com preparação","Prepared"),[("Adicionar PIX","Add PIX"),("Spec + instruções + testes","Spec + instructions + tests"),("Evidência revisável","Reviewable evidence")])],
+      ("Exemplo didático: preparar a execução diminui ambiguidades, mas não garante sucesso.","Teaching example: preparation reduces ambiguity but does not guarantee success.")),
+ 48: ("flow",("Recuperação controlada de uma falha","Controlled failure recovery"),
+      [(("Quando uma tool falha","When a tool fails"),[("Detectar falha","Detect failure"),("Classificar e limitar retry","Classify and bound retry"),("Validar resultado","Validate result"),("Escalar se necessário","Escalate if necessary")])],
+      ("Repetir indefinidamente não é resiliência. A recuperação deve respeitar os limites do sistema.","Unbounded retries are not resilience. Recovery must respect system limits.")),
+ 56: ("compare",("Atividade não equivale a resultado","Activity is not outcome"),
+      [(("Sinais de atividade","Activity signals"),[("Tokens","Tokens"),("Chamadas de tools","Tool calls"),("PRs criados","PRs created")]),
+       (("Resultado a observar","Outcomes to observe"),[("Fluxo de entrega","Delivery flow"),("Qualidade e confiabilidade","Quality and reliability"),("Experiência do time","Team experience")])],
+      ("Combine sinais operacionais e resultados; volume de atividade não prova valor entregue.","Combine operational signals with outcomes; activity volume does not prove delivered value.")),
+ 61: ("layers",("Arquitetura de referência em camadas","Layered reference architecture"),
+      [(("Da intenção à operação","From intent to operations"),[("Intent e spec","Intent and spec"),("Contexto e agente","Context and agent"),("Harness: tools e limites","Harness: tools and limits"),("Testes, evals e gates","Tests, evals and gates"),("Entrega e feedback","Delivery and feedback")])],
+      ("Representação didática, não uma arquitetura universal. Governança e segurança atravessam todas as camadas.","Teaching model, not a universal architecture. Governance and security span every layer.")),
+ 151: ("flow",("Da especificação à evidência","From specification to evidence"),
+      [(("Três contratos complementares","Three complementary contracts"),[("Executable spec: comportamento","Executable spec: behavior"),("Task contract: escopo e limites","Task contract: scope and boundaries"),("Evidence contract: como provar","Evidence contract: how to prove")])],
+      ("A tarefa delimita a execução; a evidência demonstra se os critérios foram atendidos.","The task bounds execution; evidence demonstrates whether criteria were met.")),
+ 205: ("flow",("Desempenho também precisa de evidência","Performance also requires evidence"),
+      [(("Da intenção ao resultado medido","From intent to measured result"),[("Orçamento de performance","Performance budget"),("Carga realista","Realistic load"),("Medir latência de cauda","Measure tail latency"),("Comparar com o limite","Compare against the limit")])],
+      ("Testes funcionais não substituem a validação das restrições não funcionais.","Functional tests do not replace validation of non-functional constraints.")),
+}
+
+
+def concept_illustration(number, english_only):
+    layout, title, lanes, caption = ILLUSTRATIONS[number]
+    result = []
+    for lang, i in (("pt", 0), ("en", 1)):
+        if english_only and not i:
+            continue
+        chunks = []
+        for heading, nodes in lanes:
+            steps = "".join(f'<li>{html.escape(node[i])}</li>' for node in nodes)
+            chunks.append(f'<div class="concept-lane"><h3>{html.escape(heading[i])}</h3><ol class="concept-steps">{steps}</ol></div>')
+        result.append(f'<figure class="concept-illustration {layout} {lang}" lang="{"en" if i else "pt-BR"}" data-concept="{number}">'
+                      f'<figcaption>{html.escape(title[i])}</figcaption><div class="concept-lanes">{"".join(chunks)}</div>'
+                      f'<p class="concept-caption">{html.escape(caption[i])}</p></figure>')
+    return "".join(result)
+
+
+def enhance_readability(text, english_only):
+    # Canonical section boundaries are unique and verified before transformation.
+    pattern = r'(<section class="page" id="p(\d+)"[^>]*>)'
+    def insert(match):
+        tag, number = match.group(1), int(match.group(2))
+        if not english_only and number in READING_PRIORITY and "data-reader-layout" in tag:
+            tag = tag[:-1] + ' data-reading-priority="true">'
+        if number in ILLUSTRATIONS:
+            tag += concept_illustration(number, english_only)
+        return tag
+    return re.sub(pattern, insert, text)
+
+
 def opening(english_only):
     def bi(pt, en):
         pt_markup = f'<span class="pt" lang="pt-BR">{html.escape(pt)}</span>'
@@ -171,8 +277,9 @@ def transform(input_file: Path, output: Path):
         raise ValueError("Draft reader shape does not match expected canonical structure")
     if english and 'lang="pt-BR"' in text:
         raise ValueError("English reader contains Portuguese markup")
-    result = text.replace("</head>", STYLE + "</head>", 1).replace(
+    result = text.replace("</head>", STYLE + READABLE_STYLE + "</head>", 1).replace(
         "<main>", "<main>" + opening(english), 1)
+    result = enhance_readability(result, english)
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         raise ValueError("Use an empty output directory dedicated to this draft")

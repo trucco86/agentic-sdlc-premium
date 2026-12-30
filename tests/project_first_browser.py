@@ -44,7 +44,7 @@ VISUAL_CLASSES = (
     "mind-map", "reading-roadmap", "reading-model", "orientation-flow",
     "study-recap", "visual-guide", "visual-diagram", "visual-lab",
     "concept-map", "flow-lab", "study-page", "lesson-visual",
-    "technical-note", "lab-review",
+    "technical-note", "lab-review", "concept-illustration",
 )
 
 
@@ -68,6 +68,27 @@ def check_reader(page, language):
         active = page.locator(f"#p{number} .{cls}.{language}")
         expect(active).to_be_visible()
         assert active.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), (number, language)
+    concepts = page.locator(f".concept-illustration.{language}")
+    assert concepts.count() == 9
+    for concept in concepts.all():
+        expect(concept).to_be_visible()
+        assert concept.evaluate("e => e.scrollWidth <= e.clientWidth + 2")
+        assert concept.locator(".concept-steps li").first.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 17
+    # Dense original artwork remains available, but readable text is primary.
+    if language == "pt":
+        for number in (52, 125):
+            content = page.locator(f"#p{number} .page-text.pt")
+            expect(content).to_be_visible()
+            assert content.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 18
+            expect(page.locator(f"#p{number} .page-image.pt")).to_be_hidden()
+        if page.viewport_size["width"] <= 900:
+            content = page.locator("#p300 .page-text.pt")
+            expect(content).to_be_visible()
+            assert content.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 18
+    else:
+        content = page.locator("#p151 .page-text.en")
+        expect(content).to_be_visible()
+        assert content.evaluate("e => parseFloat(getComputedStyle(e).fontSize)") >= 18
     result = {}
     for cls in VISUAL_CLASSES:
         pages = page.locator(f".{cls}.{language}").evaluate_all(
