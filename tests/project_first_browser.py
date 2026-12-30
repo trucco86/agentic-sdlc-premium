@@ -1,4 +1,4 @@
-"""Check project-first drafts in Chromium without publishing them."""
+"""Check project-first drafts in Chromium and WebKit without publishing them."""
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -39,42 +39,89 @@ def check_evidence(panel, language):
     assert panel.locator('a[href$="/actions/runs/52414803967"]').count() == 1
 
 
+# Every structured visual must be on the same canonical page in all editions.
+VISUAL_CLASSES = (
+    "mind-map", "reading-roadmap", "reading-model", "orientation-flow",
+    "study-recap", "visual-guide", "visual-diagram", "visual-lab",
+    "concept-map", "flow-lab", "study-page", "lesson-visual",
+    "technical-note", "lab-review",
+)
+
+
+def check_reader(page, language):
+    assert page.locator("section.page").count() == 323
+    assert page.locator("nav#sumario").count() == 1
+    ids = page.locator("section.page").evaluate_all("nodes => nodes.map(n => n.id)")
+    assert set(ids) == {f"p{i}" for i in range(1, 324)}
+    selector = "#p1 img.pt" if language == "pt" else "#p1 .cover-art"
+    cover = page.locator(selector)
+    expect(cover).to_be_visible()
+    cover.scroll_into_view_if_needed()
+    page.wait_for_function("selector => { const img = document.querySelector(selector); return img && img.complete && img.naturalWidth > 0; }", arg=selector)
+    mind_map = page.locator(f"#p2 .mind-map.{language}")
+    expect(mind_map).to_be_visible()
+    assert mind_map.locator(".map-topic").count() == 12
+    assert mind_map.locator(".map-topic li").count() == 60
+    for number, cls in ((19, "visual-guide"), (131, "visual-diagram"),
+                        (163, "concept-map"), (229, "study-page"),
+                        (239, "flow-lab"), (319, "visual-lab")):
+        active = page.locator(f"#p{number} .{cls}.{language}")
+        expect(active).to_be_visible()
+        assert active.evaluate("e => e.scrollWidth <= e.clientWidth + 2"), (number, language)
+    result = {}
+    for cls in VISUAL_CLASSES:
+        pages = page.locator(f".{cls}.{language}").evaluate_all(
+            "nodes => nodes.map(node => node.closest('section.page')?.id || '')"
+        )
+        assert pages and all(pages), (language, cls, pages)
+        result[cls] = sorted(pages)
+    return result
+
+
 def main():
     bilingual, english = (Path(arg).resolve().as_uri() for arg in sys.argv[1:])
     with sync_playwright() as p:
-        browser = p.chromium.launch()
-        for width,height in ((1366,900),(390,844)):
-            for javascript in (True, False):
-                context = browser.new_context(viewport={"width":width,"height":height}, java_script_enabled=javascript)
-                page = context.new_page()
-                page.goto(bilingual, wait_until="domcontentloaded")
-                panel = page.locator("#project-first")
-                expect(panel.locator("h2 .pt")).to_be_visible()
-                expect(panel.locator("h2 .en")).to_be_hidden()
-                assert page.locator("section.page").count() == 323
-                assert page.locator("nav#sumario").count() == 1
-                assert panel.evaluate("e => e.scrollWidth <= e.clientWidth")
-                check_evidence(panel, "pt")
-                check_routing(panel, "pt")
-                page.locator('label[for="language-en"]').click()
-                expect(panel.locator("h2 .en")).to_be_visible()
-                expect(panel.locator("h2 .pt")).to_be_hidden()
-                check_evidence(panel, "en")
-                check_routing(panel, "en")
-                panel.locator('a[href="#p22"]').click()
-                assert page.url.endswith("#p22")
-                page.locator("#back-to-toc").click()
-                assert page.url.endswith("#sumario")
-                page.goto(english, wait_until="domcontentloaded")
-                panel = page.locator("#project-first")
-                expect(panel.locator("h2 .en")).to_be_visible()
-                assert panel.locator(".pt").count() == 0
-                assert panel.evaluate("e => e.scrollWidth <= e.clientWidth")
-                check_evidence(panel, "en")
-                check_routing(panel, "en")
-                context.close()
-                print(f"PASS project-first {width}x{height}, JS={javascript}")
-        browser.close()
+        for engine in (p.chromium, p.webkit):
+            run_engine(engine, bilingual, english)
+
+
+def run_engine(engine, bilingual, english):
+    browser = engine.launch()
+    for width,height in ((1366,900),(390,844)):
+        for javascript in (True, False):
+            context = browser.new_context(viewport={"width":width,"height":height}, java_script_enabled=javascript)
+            page = context.new_page()
+            page.goto(bilingual, wait_until="domcontentloaded")
+            panel = page.locator("#project-first")
+            expect(panel.locator("h2 .pt")).to_be_visible()
+            expect(panel.locator("h2 .en")).to_be_hidden()
+            assert page.locator("section.page").count() == 323
+            assert page.locator("nav#sumario").count() == 1
+            assert panel.evaluate("e => e.scrollWidth <= e.clientWidth")
+            pt_visuals = check_reader(page, "pt")
+            check_evidence(panel, "pt")
+            check_routing(panel, "pt")
+            page.locator('label[for="language-en"]').click()
+            expect(panel.locator("h2 .en")).to_be_visible()
+            expect(panel.locator("h2 .pt")).to_be_hidden()
+            assert check_reader(page, "en") == pt_visuals
+            check_evidence(panel, "en")
+            check_routing(panel, "en")
+            panel.locator('a[href="#p22"]').click()
+            assert page.url.endswith("#p22")
+            page.locator("#back-to-toc").click()
+            assert page.url.endswith("#sumario")
+            page.goto(english, wait_until="domcontentloaded")
+            panel = page.locator("#project-first")
+            expect(panel.locator("h2 .en")).to_be_visible()
+            assert panel.locator(".pt").count() == 0
+            assert check_reader(page, "en") == pt_visuals
+            assert panel.evaluate("e => e.scrollWidth <= e.clientWidth")
+            check_evidence(panel, "en")
+            check_routing(panel, "en")
+            context.close()
+            print(f"PASS project-first {engine.name} {width}x{height}, JS={javascript}, visual parity")
+    browser.close()
 
 if __name__ == "__main__":
     main()
