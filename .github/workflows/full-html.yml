@@ -38,12 +38,18 @@ jobs:
         run: |
           python scripts/build_full_html.py --preview-translations editorial/translations/en --output build/bilingual
           python scripts/build_full_html.py --preview-translations editorial/translations/en --english-only --output build/english
+      - name: Build isolated project-first reader drafts (no upload or deploy)
+        run: |
+          python scripts/project_first_preview.py --input build/bilingual/preview.html --output build/project-first-pt
+          python scripts/project_first_preview.py --input build/english/english-preview.html --output build/project-first-en
       - name: Build the authorized public beta artifact without deploying
         run: python scripts/build_public_beta.py --output build/beta
       - name: Install Chromium and WebKit for interactive QA
         run: |
           python -m pip install playwright==1.62.0
           python -m playwright install --with-deps chromium webkit
+      - name: Validate isolated project-first draft in Chromium
+        run: python tests/project_first_browser.py build/project-first-pt/project-first-preview.html build/project-first-en/project-first-english-preview.html
       - name: Validate real PT/EN switching (desktop and mobile, with and without JS)
         run: python tests/reader_browser_smoke.py build/beta/index.html build/beta/english.html
       - name: Validate WebKit PT/EN switching (desktop and mobile, with and without JS)

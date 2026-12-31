@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout Lab</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="brand">Checkout<span>Lab</span></div><button id="language" type="button" aria-label="English">EN</button></header>
+<main>
+  <section class="intro"><p class="eyebrow" data-i="lab">LABORATÓRIO LOCAL</p><h1 data-i="headline">Experimente uma compra.</h1><p data-i="intro">Escolha um produto, simule o pagamento e veja como a API trata uma tentativa repetida.</p></section>
+  <div class="layout">
+  <section class="panel"><h2 data-i="catalog">Catálogo</h2><div id="catalog" class="products" role="group" aria-label="Catalog"></div>
+    <label for="quantity" data-i="qty">Quantidade</label><input id="quantity" type="number" min="1" max="5" value="1">
+    <label for="fulfillment" data-i="fulfillment">Entrega ou retirada</label><select id="fulfillment" disabled><option value="pickup" data-i="pickup">Retirada</option><option value="delivery" data-i="delivery">Entrega</option></select>
+    <div class="total"><span data-i="fee">Frete</span><strong id="delivery-fee">...</strong></div>
+    <div class="total"><span data-i="total">Total</span><strong id="total">...</strong></div>
+    <label for="outcome" data-i="payment">Resultado do pagamento simulado</label><select id="outcome"><option value="approved" data-i="approve">Aprovado</option><option value="declined" data-i="decline">Recusado</option></select>
+    <button class="primary" id="purchase" disabled data-i="buy">Finalizar compra</button><button id="retry" disabled data-i="retry">Repetir requisição</button><button id="conflict" disabled data-i="conflict">Testar conflito</button>
+  </section>
+  <section class="panel"><h2 data-i="evidence">Evidências da API</h2><p data-i="evidenceDesc">Resposta real do servidor Java. Não é uma simulação visual.</p>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="counts"><div><span data-i="requests">Requisições nesta tela</span><strong id="requests">0</strong></div><div><span data-i="orders">Tentativas registradas no servidor</span><strong id="orders">...</strong></div></div>
+    <h3 data-i="response">Última resposta HTTP</h3><pre id="response" tabindex="0">...</pre>
+    <p class="note" data-i="note">O reenvio deve manter o mesmo resultado. Um carrinho diferente com a mesma chave deve ser rejeitado.</p>
+  </section>
+  </div>
+  <details class="panel replay" id="engineering-replay">
+    <summary><span data-i="replayTitle">Como esta aplicação evoluiu</span><small data-i="replayLabel">Registro histórico</small></summary>
+    <p class="replay-description" data-i="replayDescription">Uma mudança real, registrada no GitHub. Não é uma execução ao vivo de agentes.</p>
+    <ol class="replay-steps">
+      <li><h3 data-i="replayIntent">Intenção</h3><p data-i="replayIntentText">Distinguir o carregamento do catálogo da disponibilidade do checkout em PT/EN.</p></li>
+      <li><h3 data-i="replayChange">Implementação com IA</h3><p data-i="replayChangeText">O ChatGPT propôs uma alteração em app.js; o harness criou um candidato local isolado.</p><a id="replay-commit" href="https://github.com/trucco86/agentic-sdlc-premium/commit/f3405b1e214f2210f93d0a2271edde18ab9c8e03" data-i="replayDiff">Ver commit enviado</a></li>
+      <li><h3 data-i="replayGate">Controle de escopo</h3><div class="replay-result"><span class="pass" data-i="replayPass">Permitido: app.js</span><span class="block" data-i="replayBlock">Bloqueado: AGENTS.md</span></div><p data-i="replayGateText">O verificador autorizou a proposta de código e rejeitou a tentativa local de editar as regras.</p></li>
+      <li><h3 data-i="replayVerify">Validação</h3><p data-i="replayVerifyText">15 testes do harness, contratos Java/HTTP e navegador PT/EN passaram na CI deste commit.</p><a id="replay-ci" href="https://github.com/trucco86/agentic-sdlc-premium/actions/runs/50954254927" data-i="replayRun">Ver execução da CI</a></li>
+      <li><h3 data-i="replayRelease">Publicação pendente</h3><p data-i="replayReleaseText">A validação não equivale a autorização de release. O executor de IA integrado e a revisão independente ainda estão pendentes.</p><a id="replay-pr" href="https://github.com/trucco86/agentic-sdlc-premium/pull/39" data-i="replayPR">Ver PR e evidências</a></li>
+    </ol>
+  </details>
+  <footer data-i="disclaimer">Dados fictícios. Não há cobrança, persistência ou agentes de IA conectados nesta versão.</footer>
+</main>
+</body></html>
