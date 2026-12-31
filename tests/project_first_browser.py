@@ -22,6 +22,35 @@ def check_routing(panel, language):
         details.locator("summary").click()
         expect(answer).to_be_hidden()
 
+def check_synthetic(panel, language):
+    lab = panel.locator(".synthetic-lab")
+    expect(lab).to_be_visible()
+    assert lab.evaluate("e => e.scrollWidth <= e.clientWidth + 2")
+    assert lab.locator(".journey-strip li").count() == 4
+    artwork = lab.locator(f".synthetic-art.{language} img")
+    expect(artwork).to_be_visible()
+    artwork.scroll_into_view_if_needed()
+    artwork.evaluate("img => img.decode()")
+    assert artwork.evaluate("img => img.naturalWidth == 1400")
+    assert lab.locator(".journey-evidence > div").count() == 3
+    cases = {
+        "repeat": ("mesmo resultado", "same result"),
+        "change": ("HTTP 409", "HTTP 409"),
+        "invalid": ("HTTP 400", "HTTP 400"),
+    }
+    for key, expected in cases.items():
+        case = lab.locator("#journey-" + key)
+        result = case.locator(".case-result")
+        expect(result).to_be_hidden()
+        case.locator("summary").click()
+        expect(result).to_be_visible()
+        assert expected[int(language == "en")] in result.inner_text()
+        case.locator("summary").click()
+        expect(result).to_be_hidden()
+    notice = lab.locator(".disclaimer")
+    expect(notice).to_contain_text("não executam compra" if language == "pt" else "do not place an order")
+
+
 def check_evidence(panel, language):
     case = panel.locator(".evidence-compare")
     expect(case).to_be_visible()
@@ -108,7 +137,7 @@ def main():
 
 def run_engine(engine, bilingual, english):
     browser = engine.launch()
-    for width,height in ((1366,900),(390,844)):
+    for width,height in ((1366,900),(768,1024),(390,844)):
         for javascript in (True, False):
             context = browser.new_context(viewport={"width":width,"height":height}, java_script_enabled=javascript)
             page = context.new_page()
@@ -122,12 +151,21 @@ def run_engine(engine, bilingual, english):
             pt_visuals = check_reader(page, "pt")
             check_evidence(panel, "pt")
             check_routing(panel, "pt")
+            check_synthetic(panel, "pt")
+            if width == 768 and javascript:
+                mode = page.locator("#mode")
+                expect(mode).to_have_attribute("aria-pressed", "true")
+                mode.click()
+                expect(page.locator("#p300 .page-image.pt")).to_be_visible()
+                mode.click()
+                expect(page.locator("#p300 .page-text.pt")).to_be_visible()
             page.locator('label[for="language-en"]').click()
             expect(panel.locator("h2 .en")).to_be_visible()
             expect(panel.locator("h2 .pt")).to_be_hidden()
             assert check_reader(page, "en") == pt_visuals
             check_evidence(panel, "en")
             check_routing(panel, "en")
+            check_synthetic(panel, "en")
             panel.locator('a[href="#p22"]').click()
             assert page.url.endswith("#p22")
             page.locator("#back-to-toc").click()
@@ -140,6 +178,7 @@ def run_engine(engine, bilingual, english):
             assert panel.evaluate("e => e.scrollWidth <= e.clientWidth")
             check_evidence(panel, "en")
             check_routing(panel, "en")
+            check_synthetic(panel, "en")
             context.close()
             print(f"PASS project-first {engine.name} {width}x{height}, JS={javascript}, visual parity")
     browser.close()

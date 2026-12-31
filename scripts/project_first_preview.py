@@ -162,6 +162,84 @@ def enhance_readability(text, english_only):
     return re.sub(pattern, insert, text)
 
 
+# Original generated illustration for this local learning draft (not a screenshot).
+# The WebP asset is independent of the frozen public beta asset manifest.
+SYNTHETIC_STYLE = """<style>
+#project-first .synthetic-lab{margin:28px 0;padding:clamp(14px,3vw,24px);background:#f1f7f7;color:#16394a;border-radius:15px;min-width:0}
+#project-first .synthetic-lab h3{font-size:clamp(22px,3vw,30px);line-height:1.25;color:#16394a}
+#project-first .synthetic-lab h4{font-size:18px;margin:0 0 8px;color:#12666e}
+#project-first .synthetic-lab p{font-size:17px;line-height:1.55;margin:10px 0}
+#project-first .synthetic-art{margin:16px 0;overflow:hidden;border-radius:11px;background:#e1ecec}
+#project-first .synthetic-art img{display:block;width:100%;height:auto}
+#project-first .synthetic-art figcaption{padding:12px 14px;font-size:16px;line-height:1.45}
+#project-first .synthetic-art.en{display:none}
+#language-en:checked ~ main #project-first .synthetic-art.en,body.english-only #project-first .synthetic-art.en{display:block}
+#language-en:checked ~ main #project-first .synthetic-art.pt{display:none}
+#project-first .journey-strip{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;gap:8px;margin:16px 0}
+#project-first .journey-strip li{min-width:0;padding:14px 10px;background:white;border:1px solid #b5ccd2;border-radius:9px;text-align:center;font-size:16px;font-weight:650}
+#project-first .journey-strip .step-marker{display:block;margin:auto auto 7px;width:32px;height:32px;border-radius:50%;background:#0f656c;color:white;line-height:32px;font-size:16px}
+#project-first .journey-case{border:1px solid #b5ccd2;border-radius:9px;background:white;margin:10px 0;padding:12px}
+#project-first .journey-case summary{font-size:17px;font-weight:700;line-height:1.4;cursor:pointer;padding:7px 2px}
+#project-first .journey-case summary:focus-visible{outline:2px solid #12666e;outline-offset:3px}
+#project-first .journey-case .case-result{border-left:4px solid #12666e;background:#e6f1f1;padding:9px 12px;margin-top:10px}
+#project-first .journey-case .case-result p{margin:5px 0}
+#project-first .journey-evidence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}
+#project-first .journey-evidence div{min-width:0;padding:14px 10px;border:1px solid #b5ccd2;border-radius:9px;background:white}
+#project-first .journey-evidence strong{display:block;font-size:17px;color:#12666e}
+#project-first .synthetic-lab .disclaimer{border-left:4px solid #ba7a2c;padding:12px;background:#fff5df}
+#project-first .synthetic-lab a{color:#07535e}
+@media(max-width:650px){#project-first .journey-strip{grid-template-columns:repeat(2,minmax(0,1fr))}#project-first .journey-evidence{grid-template-columns:1fr}}
+</style>"""
+
+
+def synthetic_lab(english_only, bi, link):
+    # The cases express CL-001 expected behavior, not an autonomous execution.
+    # Only the separate AC-03 recorded replay is asserted as historical evidence.
+    encoded = "".join((Path(__file__).resolve().parents[1] / "editorial/visual/checkout-synthetic.webp.b64").read_text(encoding="ascii").split())
+    if not re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", encoded):
+        raise ValueError("Invalid synthetic checkout visual payload")
+    figures = []
+    for lang, alt, caption in (
+        ("pt", "Avatar sintético explora rotas de compra em ambiente isolado; uma pessoa revisa os resultados.", "Ilustração conceitual gerada por IA: exploração simulada e revisão humana. Não é uma captura do Checkout Lab."),
+        ("en", "A synthetic avatar explores shopping paths in an isolated environment; a person reviews results.", "AI-generated conceptual illustration: simulated exploration and human review. Not a Checkout Lab screenshot."),
+    ):
+        if english_only and lang == "pt":
+            continue
+        figures.append(f'<figure class="synthetic-art {lang}" lang="{"en" if lang == "en" else "pt-BR"}"><img src="data:image/webp;base64,{encoded}" width="1400" height="788" loading="lazy" decoding="async" alt="{html.escape(alt, quote=True)}"><figcaption>{html.escape(caption)}</figcaption></figure>')
+    steps = (("Escolher produto","Choose product"),("Definir entrega","Choose fulfillment"),("Confirmar compra","Confirm checkout"),("Repetir ou mudar","Retry or change"))
+    strip = "".join(f'<li><span class="step-marker" aria-hidden="true">{i}</span>{bi(pt,en)}</li>' for i,(pt,en) in enumerate(steps,1))
+    cases = (
+        ("repeat","Repetir a mesma compra com a mesma chave","Retry the same purchase with the same key",
+         "AC-03: recuperar o mesmo resultado, sem criar outra compra.","AC-03: return the same result without creating another purchase.",
+         "Comparar o recibo e a contagem de registros.","Compare the receipt and record count."),
+        ("change","Mudar retirada para entrega e reutilizar a chave","Change pickup to delivery and reuse the key",
+         "AC-03: HTTP 409, preservando a compra original.","AC-03: HTTP 409, preserving the original purchase.",
+         "Conferir a modalidade enviada, a resposta e a ausência de novo registro.","Check the submitted fulfillment, response and absence of a new record."),
+        ("invalid","Enviar modalidade de entrega desconhecida","Submit an unknown fulfillment method",
+         "AC-04: HTTP 400, sem registrar uma compra.","AC-04: HTTP 400, without recording a purchase.",
+         "Conferir a rejeição e o estado depois da tentativa.","Check rejection and state after the attempt."),
+    )
+    card = "".join(
+        f'<details class="journey-case" id="journey-{key}"><summary>{bi(pt,en)}</summary>'
+        f'<div class="case-result"><p><strong>{bi("Resultado esperado:","Expected outcome:")}</strong> {bi(result_pt,result_en)}</p>'
+        f'<p><strong>{bi("Evidência necessária:","Required evidence:")}</strong> {bi(evidence_pt,evidence_en)}</p></div></details>'
+        for key,pt,en,result_pt,result_en,evidence_pt,evidence_en in cases
+    )
+    evidence = (("Exploração","Exploration","O usuário sintético propõe trajetórias e registra ações.","The synthetic user proposes paths and records actions."),
+        ("Oráculo independente","Independent oracle","A especificação e as verificações determinam o resultado correto.","The specification and checks determine the correct outcome."),
+        ("Revisão","Review","O responsável decide com base em evidências e limites.","The owner decides based on evidence and boundaries."))
+    tiles = "".join(f'<div><strong>{bi(pt,en)}</strong><p>{bi(a,b)}</p></div>' for pt,en,a,b in evidence)
+    return ('<section class="synthetic-lab" aria-labelledby="synthetic-title">'
+        f'<h3 id="synthetic-title">{bi("Usuários sintéticos: explore e valide a jornada", "Synthetic users: explore and validate the journey")}</h3>'
+        f'<p>{bi("Um usuário sintético pode simular caminhos de compra, inclusive tentativas inesperadas. A decisão de sucesso é separada do agente que explora.", "A synthetic user can simulate shopping paths, including unexpected attempts. Success judgment is separate from the exploring agent.")}</p>'
+        + "".join(figures) + f'<ol class="journey-strip">{strip}</ol>'
+        f'<h4>{bi("Escolha uma situação e revele o resultado esperado","Choose a situation and reveal its expected outcome")}</h4>'
+        + card + f'<div class="journey-evidence">{tiles}</div>'
+        f'<p class="disclaimer">{bi("Simulação didática de critérios CL-001. Os botões revelam o contrato: não executam compra, não acionam um modelo e não comprovam autonomia. A regressão AC-03 registrada permanece na seção anterior.", "Teaching simulation of CL-001 criteria. The controls reveal the contract: they do not place an order, invoke a model or prove autonomy. The recorded AC-03 regression remains in the preceding section.")}</p>'
+        f'<p>{link(REPO+"/blob/"+BASE_COMMIT+"/reference-project/specs/CL-001-fulfillment.md","Consultar contrato original CL-001","Read original CL-001 contract")}</p></section>')
+
+
+
 def opening(english_only):
     def bi(pt, en):
         pt_markup = f'<span class="pt" lang="pt-BR">{html.escape(pt)}</span>'
@@ -249,6 +327,7 @@ def opening(english_only):
         f'{link(REPO+"/actions/runs/"+CI_RUN,"Consultar CI aprovada","Inspect passing CI")}'
         f'{link(REPO+"/pull/39","Consultar PR e evidências","Inspect PR and evidence")}</div>'
         f'<p class="project-note">{bi("Não é execução ao vivo: o laboratório roda localmente. O modelo integrado, revisão independente e publicação do projeto ainda estão pendentes.", "This is not a live run: the lab runs locally. Integrated model, independent review and project publication are still pending.")}</p>'
+        f'{synthetic_lab(english_only, bi, link)}'
         f'{routing_exercise()}'
         f'<h3>{bi("Reconstrua o projeto por camadas", "Rebuild the project layer by layer")}</h3>'
         f'<ul class="project-route">{routes}</ul>'
@@ -277,9 +356,11 @@ def transform(input_file: Path, output: Path):
         raise ValueError("Draft reader shape does not match expected canonical structure")
     if english and 'lang="pt-BR"' in text:
         raise ValueError("English reader contains Portuguese markup")
-    result = text.replace("</head>", STYLE + READABLE_STYLE + "</head>", 1).replace(
+    result = text.replace("</head>", STYLE + READABLE_STYLE + SYNTHETIC_STYLE + "</head>", 1).replace(
         "<main>", "<main>" + opening(english), 1)
     result = enhance_readability(result, english)
+    # Match the CSS reading breakpoint so tablet mode toggles correctly.
+    result = result.replace('window.matchMedia("(max-width:700px)")', 'window.matchMedia("(max-width:900px)")', 1)
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()):
         raise ValueError("Use an empty output directory dedicated to this draft")
